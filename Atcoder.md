@@ -27,8 +27,12 @@ using ll = long long;
 
 
 # 思考のコツ
-##### 与式を変形
-$j-i=A[i]+A[j]$という与式を変形して$j-A[j]=i+A[i]$とすることで、文字を統一できる。
+##### 式・命題を変形
+問題文の式・命題を変形することで、実装が楽になる場合がある。
+
+【例】
+* $j-i=A[i]+A[j]$という与式を変形して$j-A[j]=i+A[i]$とすることで、文字を統一できる
+* 「$A_i \ne -1 \to P_i = A_i$」を「$A_i = -1 \cup P_i = A_i$」とする（$A\to B \Leftrightarrow \bar{A} \cup B$）
 
 # アルゴリズム
 
@@ -440,6 +444,13 @@ s = "abcdef"
 cout << next_permutation(s.begin(), s.end()); << endl; // abcdfe
 ```
 
+## 便利な文法
+* `iota`（イオタ）関数
+	* 配列を連番で埋める便利な関数
+	```C++
+	vector<int> p(n);
+	iota(p.begin(), p.end(), 1);
+	```
 
 
 # 数学
