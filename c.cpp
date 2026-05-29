@@ -7,17 +7,20 @@ using ll = long long;
 
 
 int main(){
-    int n, k, x; cin >> n >> k >> x;
-    vector<string> s(pow(n, k));
-    vector<string> S(n);
-
-    rep(i, n) cin >> S[i];
-
+    int n; cin >> n;
+    double x = 0.5;
+    int ans = 0;
     rep(i, n){
-        rep(j, n){
-            
+        double l; cin >> l;
+        if(x>0){
+            x -= l;
+            if(x<0) ans++;
+        }else{
+            x+=l;
+            if(x>0) ans++;
         }
     }
-
+    cout << ans << endl;
+    
     return 0;
 }

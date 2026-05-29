@@ -6,15 +6,14 @@ using ll = long long;
 #define INF 1010000000
 
 int main(){
-    int n; cin >> n;
+    int n, x; cin >> n;
     vector<int> a(n);
-    rep(i, n) cin >> a[i];
-    int x; cin >> x;
+
     rep(i, n){
-        if(a[i] ==x){
-            cout << "Yes" << endl;
-            return 0;
-        }
+        cin >> a[i];
     }
-    cout << "No" << endl;
+    cin >> x;
+    cout << a[x-1] << endl;
+
+    return 0;
 }
