@@ -6,8 +6,14 @@ using ll = long long;
 #define INF 1010000000
 
 int main(){
-    int n; cin >> n;
-    
+    string s, t = ""; cin >> s;
+    rep(i, 100000) t += "oxx";
+
+    if(t.find(s) != string::npos){
+        cout << "Yes" << endl;
+    }else{
+        cout << "No" << endl;
+    }
 
     return 0;
 }

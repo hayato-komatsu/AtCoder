@@ -6,14 +6,18 @@ using ll = long long;
 #define INF 1010000000
 
 int main(){
-    int n, x; cin >> n;
-    vector<int> a(n);
-
+    ll n, x; cin >> n >> x;
+    vector<vector<ll>> a(n);
+    vector<ll> l(n);
     rep(i, n){
-        cin >> a[i];
+        cin >> l[i];
+        rep(j, l[i]){
+            ll tmp; cin >> tmp;
+            a[i].push_back(tmp);
+        }
     }
-    cin >> x;
-    cout << a[x-1] << endl;
+
+    
 
     return 0;
 }

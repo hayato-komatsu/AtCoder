@@ -174,6 +174,11 @@ st.insert(x);
 
 // x を削除
 st.erase(x);
+
+// 要素全消し
+st.clear();
+
+// emplace
 ```
    
 ##### 要素の表示
@@ -310,6 +315,42 @@ while (!q.empty()) {
 cout << q.size() << endl;
 ```
 
+## priority_queue
+
+* 優先度付きキュー（ヒープ）
+
+```C++
+#include <vector>
+```
+
+##### 宣言
+```C++
+priority_queue<int, vector<int>, greater<int>> que;
+```
+
+##### 要素の追加・削除
+```C++
+// 要素の追加
+que.push(x);
+
+// 最初値の取り出し（削除）
+que.pop();
+```
+
+##### 要素の取得
+```C++
+// 最小値の取得
+cout << que.top() << endl;
+```
+
+##### サイズ
+```C++
+// サイズを表示
+cout << que.size() << endl;
+```
+
+
+
 ## pair
 * 2つの値をセットする型
 
@@ -319,7 +360,7 @@ cout << q.size() << endl;
 vector<pair<int, int>> points;
 
 sort(points.begin(), points.end(), [](const auto& a, const auto& b)
-return a.second > b.second; // 得点の高井淳
+{return a.second > b.second;} // 得点の高井淳
 )
 ```
 
@@ -442,7 +483,14 @@ cout << enpty(s) << endl; // false
 // 辞書順で文字列の次の順列を求める
 s = "abcdef"
 cout << next_permutation(s.begin(), s.end()); << endl; // abcdfe
+
+// 部分文字列を含むかどうか
+if(s.find(t) != string::npos) {
+	cout << "Yes\n";
+}
 ```
+
+
 
 ## 便利な文法
 * `iota`（イオタ）関数

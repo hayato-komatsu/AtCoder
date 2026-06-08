@@ -7,20 +7,16 @@ using ll = long long;
 
 
 int main(){
-    int n; cin >> n;
-    double x = 0.5;
-    int ans = 0;
-    rep(i, n){
-        double l; cin >> l;
-        if(x>0){
-            x -= l;
-            if(x<0) ans++;
-        }else{
-            x+=l;
-            if(x>0) ans++;
+    ll n; cin >> n;
+
+    ll ans = 0;
+    for(ll a=1;a*a*a<=n;a++) {
+        for(ll b=a;a*b*b<=n;b++) {
+            ans += (n/(a*b))-b+1;
         }
     }
+
     cout << ans << endl;
-    
+
     return 0;
 }
