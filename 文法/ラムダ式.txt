@@ -1,0 +1,85 @@
+ラムダ式
+関数の中にその場限りの名前のない関数を書ける便利な機能
+-----------------------------------------------------------------------------
+基本構文
+[キャプチャ] (引数) -> 戻り値の型 { 処理 };
+-----------------------------------------------------------------------------
+サンプル
+#include <iostream>
+using namespace std;
+
+int main() {
+    // 最もシンプルなラムダ式（変数 greet に代入）
+    auto greet = []() {
+        cout << "Hello, Komatsu" << endl;
+    };
+
+    greet(); // "Hello, Komatsu"
+
+    // 引数と戻り値があるラムダ式
+    auto add = [](int a, int b) -> int {
+        return a + b;
+    };
+
+    int result = add(3, 5); // result = 8
+}
+------------------------------------------------------------------------------
+キャプチャ []　とは？
+ラムダ式の外側にあるローカル変数を、ラムダ式の中で使いたい(閉じ込めたい)ときに使う。
+これをクロージャ(Closure)と呼ぶ。
+[x] (値コピー)：外の変数 x をコピーして取り込む（ラムダ内での変更は外に影響しない）。
+[&x] (参照渡し): 外の変数 x の参照を取り込む（ラムダ内で書き換えると外の変数も変わる）。
+[=] (すべて値コピー): 周りのローカル変数をすべてコピーして使えるようにする。
+[&] (すべて参照渡し): 周りのローカル変数をすべて参照として使えるようにする。
+
+サンプル
+int main() {
+    int total = 0;
+    int bonus = 10;
+
+    // totalは参照、bonusは値コピーで取り込む
+    auto add_to_total = [&total, bonus](int value) {
+        total += value + bonus; // totalは外の変数に直接反映される
+    };
+
+    add_to_total(5); // total = 0 + 5 + 10 = 15
+}
+------------------------------------------------------------------------------
+よく使うラムダ式
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    vector<pair<string, int>> cv = {
+        {"Alice", 450},
+        {"Bob", 980},
+        {"Charlie", 120},
+        {"Dave", 720}
+    };
+
+    sort(cv.begin(), cv.end(), [](const auto& a, const auto& b) {
+        return a.second > b.second;
+    });
+
+    return 0;
+}
+---------------------------------
+ポイント
+[](const auto& a, const auto& b) { return a.second > b.second; }
+
+[]( ... )：
+今回は外の変数を使わないので、キャプチャは空。
+
+const auto& a, const auto& b：
+ソート中の配列から比較するために取り出された2つの要素を a と b として受け取っている。
+auto& にしているため、どんな型であってもコピーを発生させず、安全に受け取る。
+C++14以降の非常にスマートな書き方。
+
+return a.second > b.second;：
+ここがソートの基準である。
+sort は、この式が true を返したときに a を b より前に並べるというルールを持っている。
+つまり、a.second が b.second より大きいときに true になるため、降順ソートになる。
