@@ -1,0 +1,33 @@
+ランレングス圧縮(連長圧縮)
+同じデータがいくつ連続しているかに注目し
+データ + 連続する個数
+のペアに置き換える
+--------------------------------------------------------------------------------------
+例：AAAAABBBBBBBCCC → A5B7C3
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    string S = AAAAABBBBBBBCCC;
+
+    vector<pair<char, int>> rle;
+    
+    char current_char = S[0];
+    int count = 1;
+    
+    for (size_t i = 1; i < S.length(); ++i) {
+        if (S[i] == current_char) {
+            count++;
+        } else {
+            rle.push_back({current_char, count});
+            current_char = S[i];
+            count = 1;
+        }
+    }
+    rle.push_back({current_char, count}); // 最後の文字の分を追加
+}

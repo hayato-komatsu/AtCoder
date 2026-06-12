@@ -21,19 +21,21 @@ using vvb = vector<vb>;
 #define no cout << "No" << endl
 
 #define INF 1010000000
-int main() {
-    int n; cin >> n;
-    vector<string> s(n);
-    int len_max = -1;
-    rep(i, n){
-        cin >> s[i];
-        len_max = max(len_max, (int)s[i].size());
-    }
+
+vector<string> f(int n, int k, vector<string> s) {
+    vector<string> ans;
+    string t;
+    if(k)
     rep(i, n) {
-        int x = (len_max-(int)s[i].size())/2;
-        string y = string(x, '.');
-        cout << y << s[i] << y << endl;
+        t = s[i];
+        ans.push_back(t + f(n, k-1, s));
     }
+}
 
+int main() {
+    int n, k, x; cin >> n >> k >> x;
+    vector<string> s(n), t;
+    rep(i, n) cin >> s[i];
 
+    rep(i, )
 }
