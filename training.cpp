@@ -22,20 +22,34 @@ using vvb = vector<vb>;
 
 #define INF 1010000000
 
-vector<string> f(int n, int k, vector<string> s) {
-    vector<string> ans;
-    string t;
-    if(k)
-    rep(i, n) {
-        t = s[i];
-        ans.push_back(t + f(n, k-1, s));
+struct UnionFind {
+    vector<int> par, siz;
+
+    UnionFind(int n) : par(n, -1), siz(n, 1) {}
+
+    // 根を求める
+    int root(int x) {
+        if (par[x] == -1) return x;
+        return par[x] = root(par[x]); // 経路圧縮
     }
-}
+
+    // x と y が同じグループに属するかどうか (根が一致するかどうか)
+    bool issame(int x, int y) {
+        return root(x) == root(y);
+    }
+
+    // x を含むグループと y を含むグループを併合する
+    bool unite(int x, int y) {
+        int rx = root(x), ry = root(y);
+        if (rx == ry) return false; // すでに同じグループ
+        // union by size
+        if (siz[rx] < siz[ry]) swap(rx, ry);
+        par[ry] = rx;
+        siz[rx] += siz[ry];
+        return true;
+    }
+};
 
 int main() {
-    int n, k, x; cin >> n >> k >> x;
-    vector<string> s(n), t;
-    rep(i, n) cin >> s[i];
-
-    rep(i, )
+    
 }

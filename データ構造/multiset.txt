@@ -46,7 +46,7 @@ if(it != ms.end()){
 }
 ---------------------------------------------------------------------------------
 // 最大値の取得
-cout << *ms.begin() << endl;
+cout << *ms.rbegin() << endl;
 
 // 最小値の取得
-cout << *ms.rbegin() << endl;
+cout << *ms.begin() << endl;
