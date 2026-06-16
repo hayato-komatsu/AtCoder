@@ -51,5 +51,14 @@ struct UnionFind {
 };
 
 int main() {
-    
+    int x, q; cin >> x >> q;
+    vi number;
+    number.push_back(x);
+    rep(i, q) {
+        int a, b; cin >> a >> b;
+        number.push_back(a);
+        number.push_back(b);
+        sort(all(number));
+        cout << number[i+1] << endl;
+    }
 }
