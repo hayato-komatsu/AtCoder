@@ -1,3 +1,94 @@
 # AtCoder
-# MyProject
-# AtCoder
+
+### 使用教材
+> * [AtCoder Problems](https://kenkoooo.com/atcoder/#/table/)
+> * [AtCoder Beginners Selection](https://atcoder.jp/contests/abs)
+> * [Educational DP Contest / DP まとめコンテスト](https://atcoder.jp/contests/dp?lang=ja)
+> * [レッドコーダーが教える、競プロ・AtCoder上達のガイドライン【中級編：目指せ水色コーダー！】](https://qiita.com/e869120/items/eb50fdaece12be418faa#2-3-%E5%88%86%E9%87%8E%E5%88%A5%E5%88%9D%E4%B8%AD%E7%B4%9A%E8%80%85%E3%81%8C%E8%A7%A3%E3%81%8F%E3%81%B9%E3%81%8D%E9%81%8E%E5%8E%BB%E5%95%8F%E7%B2%BE%E9%81%B8-100-%E5%95%8F)
+> * [競プロ典型 90 問](https://atcoder.jp/contests/typical90)
+> * [アルゴ式](https://algo-method.com/)
+
+
+### 茶色
+
+<details>
+<summary>A, B 問題を解く</summary>
+
+基礎的な内容を学ぶ。
+主に
+- vector
+- set
+- map
+- 四近傍を配列に持つ
+- グリッド
+- グラフ
+- 全探索
+
+の基礎を理解する。
+
+B 問題は、問題文に書いてある通りに実装するだけでよい問題と、ありうる可能性を全探索して解ける問題がほとんどなので精度を上げていく。
+</details>
+
+<details>
+<summary>AtCoder Beginners Selection</summary>
+初心者典型10問を解く
+</details>
+
+<details>
+<summary>C 問題を解く(最重要)</summary>
+C 問題の AC は茶色に上がるために必要なので、正答率を上げる
+
+- 必要な知識
+    - 全探索
+    - bit 全探索
+    - UnionFind
+    - 累積和
+    - DFS
+    - BFS
+    - 二分探索
+
+A 問題がある程度解けるようになったら B 問題へ移行。B 問題もある程度解けるようになったら C 問題に移行する。ABC 212 以降の問題がおすすめ。
+</details>
+
+### 緑
+
+<details>
+<summary>C問題を全て解く</summary>
+C問題を落とすと緑には確実に上がれないので、沢山解いて精度を上げる。
+</details>
+<details>
+<summary>EDPC（DPまとめコンテスト）をやり始める</summary>
+DP（動的計画法）の練習
+</details>
+<details>
+<summary>レッドコーダーが教える、競プロ・AtCoder上達のガイドライン【中級編：目指せ水色コーダー！】をやり始める</summary>
+
+</details>
+
+<details>
+<summary>A, B 問題を埋める</summary>
+自己満足
+</details>
+
+### 水
+<details>
+<summary>レッドコーダーが教える、競プロ・AtCoder上達のガイドライン【中級編：目指せ水色コーダー！】の続きをやる</summary>
+
+</details>
+<details>
+<summary>競プロ典型 90 問</summary>
+典型内容の基礎固めをする。新しい知識・アルゴリズムを習得する。
+</details>
+<details>
+<summary>EDPC（DPまとめコンテスト）の続きをやる</summary>
+
+</details>
+<details>
+<summary>D, E 問題をひたすら解く</summary>
+結局過去問。黄色難易度、青色難易度は現段階では難しすぎるので解かなくてよい。
+</details>
+        
+### 青
+### 黄
+### 橙
+### 赤
