@@ -22,7 +22,15 @@ using vvb = vector<vb>;
 
 #define INF 1010000000
 
-struct UnionFind {
+// 近傍配列
+const int dr[] = {-1, 1, 0, 0, -1, -1, 1, 1};
+const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
+
+bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+    return 0 <= r && r < H && 0 <= c && c < W;
+}
+
+struct UnionFind { // UnionFind
     vector<int> par, siz;
 
     UnionFind(int n) : par(n, -1), siz(n, 1) {}
