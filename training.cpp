@@ -59,31 +59,5 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int q; cin >> q;
-    queue<pair<ll, ll>> que;
-    rep(i, q) {
-        ll type; cin >> type;
-        if(type==1) {
-            ll x, c; cin >> x >> c;
-            que.push({x, c});
-        }else if(type==2) {
-            ll c; cin >> c;
-            ll ans = 0;
-            while(true) {
-                if(que.front().second > c) {
-                    ans += que.front().first * c;
-                    que.front().second -= c;
-                    c = 0;
-                }else {
-                    ans += que.front().first * que.front().second;
-                    c -= que.front().second;
-                    que.pop();
-                }
-                if(c==0) {
-                    cout << ans << endl;
-                    break;
-                }
-            }
-        }
-    }
+    string s; cin >> s;
 }
