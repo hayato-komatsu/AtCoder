@@ -59,7 +59,12 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    double a, b, d; cin >> a >> b >> d;
-    d *= acos(-1.0) / 180.0; // radに変換
-    cout << fixed << setprecision(10) << a*cos(d) - b*sin(d) << " " << a*sin(d)+b*cos(d) << endl;
+    int m;
+    cin >> m;
+    vi a;
+    while(m!=0) {
+        rep(i, 14) {
+            if(m>)
+        }
+    }
 }
