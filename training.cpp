@@ -59,15 +59,6 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    ll l, r; cin >> l >> r;
-    r = min(r, l + 2019);
-
-    ll ans = 1e18;
-
-    rep3(i, l, r+1) {
-        rep3(j, i+1, r+1) {
-            ans = min(ans, ((ll)(i*j))%2019);
-        }
-    }
-    cout << ans << endl;
+    string s; cin >> s;
+    
 }
