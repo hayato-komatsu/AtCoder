@@ -6,18 +6,12 @@ using ll = long long;
 #define INF 1010000000
 
 int main(){
-    ll n, x; cin >> n >> x;
-    vector<vector<ll>> a(n);
-    vector<ll> l(n);
-    rep(i, n){
-        cin >> l[i];
-        rep(j, l[i]){
-            ll tmp; cin >> tmp;
-            a[i].push_back(tmp);
-        }
+    string s; cin >> s;
+    int count = 0;
+    rep(i, (int)s.size()) {
+        if(s[i]=='E') count++;
     }
-
-    
-
+    if(count > (int)s.size()/2) cout << "East" << endl;
+    else cout << "West" << endl;
     return 0;
 }
