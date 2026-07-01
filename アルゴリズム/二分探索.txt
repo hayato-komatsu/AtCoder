@@ -7,6 +7,7 @@ C++での実装方法
 C++には、二分探索をやってくれる超便利な標準関数が用意されている。
 binary_search：値が存在するかどうかを true / false で返す
 lower_bound：指定した値以上の要素が最初に現れる位置（イテレータ）を返す
+upper_bound：指定した値より大きい要素が最初に現れる位置
 
 #include <iostream>
 #include <vector>

@@ -79,3 +79,8 @@ cout << next_permutation(s.begin(), s.end()); << endl; // abcdfe
 if(s.find(t) != string::npos) {
 	cout << "Yes\n";
 }
+
+// 大文字かどうか
+if(isupper(c)) {
+	
+}

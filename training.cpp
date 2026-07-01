@@ -51,14 +51,19 @@ struct UnionFind {
 };
 
 int main() {
-    int x, q; cin >> x >> q;
-    vi number;
-    number.push_back(x);
-    rep(i, q) {
-        int a, b; cin >> a >> b;
-        number.push_back(a);
-        number.push_back(b);
-        sort(all(number));
-        cout << number[i+1] << endl;
+    int n, x; cin >> n >> x;
+    vi a(n), b(n);
+    rep(i, n) cin >> a[i] >> b[i];
+    vb dp(x+1);
+    dp[0] = true;
+    rep(i, n) {
+        rep(j, x+1) {
+            if(dp[j]==true){
+                if(j+a[i]<=x) dp[j+a[i]] = true;
+                if(j+b[i]<=x) dp[j+b[i]] = true;
+            }
+        }
     }
+    if(dp[x]) yes;
+    else no;
 }
