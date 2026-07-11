@@ -59,82 +59,18 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int h, w; cin >> h >> w;
-    vector<string> c(h);
-    rep(i, h) cin >> c[i];
-
-    set<int> row, col; // スキップする行と列のインデックス
-    rep(i, h) {
-        bool ok = true;
-        rep(j, w) {
-            if(c[i][j] == '#') ok = false;
-        }
-        if(ok) {
-            rep(j, w) {
-                c[i][j] = 'x';
-            }
-        }else {
-            break;
-        }
+    int n, m; cin >> n >> m;
+    map<int, int> mp;
+    rep(i, m) {
+        mp[i+1] = -1;
     }
-    repr(i, h) {
-        bool ok = true;
-        rep(j, w) {
-            if(c[i][j] == '#') ok = false;
-        }
-        if(ok) {
-            rep(j, w) {
-                c[i][j] = 'x';
-            }
-        }else {
-            break;
-        }
+    rep(i, n) {
+        int c, s; cin >> c >> s;
+        mp[c] = max(mp[c], s);
     }
-
-
-    rep(i, w) {
-        bool ok = true;
-        rep(j, h) {
-            if(c[j][i] == '#') ok = false;
-        }
-        if(ok) {
-            rep(j, h) {
-                c[j][i] = 'x';
-            }
-        }else {
-            break;
-        }
-    }
-    repr(i, w) {
-        bool ok = true;
-        rep(j, h) {
-            if(c[j][i] == '#') ok = false;
-        }
-        if(ok) {
-            rep(j, h) {
-                c[j][i] = 'x';
-            }
-        }else {
-            break;
-        }
-    }
-
-    rep(i, h) {
-        bool ok = false;
-        rep(j, w) {
-            if(c[i][j]=='x') {
-                ok = true;
-                continue;
-            }else {
-                cout << c[i][j];
-            }
-        }
-        if(!ok) cout << endl;
-    }
-
-
-
-
-
+    rep(i, m) {
+        cout << mp[i+1] << " ";
+    }cout << endl;
+    
     return 0;
 }

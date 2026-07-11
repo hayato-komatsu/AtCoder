@@ -59,24 +59,5 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-<<<<<<< HEAD
-    int n, x; cin >> n >> x;
-    vi a(n), b(n);
-    rep(i, n) cin >> a[i] >> b[i];
-    vb dp(x+1);
-    dp[0] = true;
-    rep(i, n) {
-        rep(j, x+1) {
-            if(dp[j]==true){
-                if(j+a[i]<=x) dp[j+a[i]] = true;
-                if(j+b[i]<=x) dp[j+b[i]] = true;
-            }
-        }
-    }
-    if(dp[x]) yes;
-    else no;
-=======
-    string s; cin >> s;
     
->>>>>>> 295eb4066a7018a8cd70777c20da6c8cc9594392
 }

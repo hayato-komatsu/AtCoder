@@ -59,22 +59,23 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, m; cin >> n >> m;
-    set<int> st; // 今飛んでる色
-    vector<vector<pii>> change(m);
-
-    rep(i, n) {
-        int a, d, b; cin >> a >> d >> b;
-        st.insert(a);
-        change[d-1].push_back({a, b});
-    }
-
-    rep(i, m) {
-        for(auto p:change[i]) {
-            st.erase(p.first);
-            st.insert(p.second);
+    int n; cin >> n;
+    int ans = 0;
+    int left = 1, right = 2;
+    while(true) {
+        cout << "? " << left << " " << right << endl;
+        string s; cin >> s;
+        if(s=="Yes") {
+            ans += right - left;
+            right ++;
+        }else {
+            left++;
         }
-        cout << st.size() << endl;
+        if(left == right) right ++;
+        if(right > n or left == n) {
+            cout << "! " << ans << endl;
+            return 0;
+        }
     }
 
     return 0;
