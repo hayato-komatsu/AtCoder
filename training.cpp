@@ -59,5 +59,34 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    
+    int n; cin >> n;
+    string s; cin >> s;
+
+    vi ans(n);
+    rep(i, n) ans[i] = i+1;
+
+    int left = 0, right = n-1;
+    bool lr = false; // trueなら左
+    for(int i=n-1;i>=0;i--) {
+        if(s[i]=='o') {
+            lr = !lr;
+            if(lr) {
+                ans[left] = i+1;
+                left ++;
+            }else {
+                ans[right] = i+1;
+                right --;
+            }
+        }else {
+            if(lr) {
+                ans[left] = i+1;
+                left ++;
+            }else {
+                ans[right] = i+1;
+                right --;
+            }
+        }
+    }
+    rep(i, n) cout << ans[i] << " ";
+    cout << endl;
 }
