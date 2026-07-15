@@ -59,24 +59,19 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n, k; cin >> n >> k;
-    vector<string> s(n);
-    rep(i, n) cin >> s[i];
+    int n; cin >> n;
+    vector<double> x(n), y(n);
+    rep(i, n) cin >> x[i] >> y[i];
 
-    int ans = 0;
-    rep(i, (1<<n)) {
-        vi c(26);
-        rep(j, n) {
-            if((i>>j)&1) {
-                rep(l, s[j].size()) {
-                    c[s[j][l] - 'a'] ++;
-                }
-            }
+    vi s(n);
+    rep(i, n) s[i] = i;
+
+    double ans = 0;
+    do{
+        rep(i, n-1) {
+            ans += sqrt((x[s[i]]-x[s[i+1]])*(x[s[i]]-x[s[i+1]])+(y[s[i]]-y[s[i+1]])*(y[s[i]]-y[s[i+1]]));
         }
-        int count = 0;
-        rep(j, 26) if(c[j]==k) count++;
-        ans = max(ans, count);
-    }
-    cout << ans << endl;
-
+    }while(next_permutation(all(s)));
+    rep3(i, 1, n+1) ans /= (double)i;
+    cout << fixed << setprecision(10) << ans << endl;
 }
