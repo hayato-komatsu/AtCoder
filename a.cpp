@@ -59,13 +59,7 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-    rep(i, n) {
-        int x; cin >> x;
-        if(x>=0) {
-            no;
-            return 0;
-        }
-    }
-    yes;
+    double h, w; cin >> h >> w;
+    if(100.0 * 100.0 * w >= 25.0 * h * h) yes;
+    else no;
 }

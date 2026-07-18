@@ -59,24 +59,28 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-    int ans = 0;
-    int left = 1, right = 2;
-    while(true) {
-        cout << "? " << left << " " << right << endl;
-        string s; cin >> s;
-        if(s=="Yes") {
-            ans += right - left;
-            right ++;
-        }else {
-            left++;
-        }
-        if(left == right) right ++;
-        if(right > n or left == n) {
-            cout << "! " << ans << endl;
-            return 0;
+    int n, m; cin >> n >> m;
+    vi a(n), a2(n), b(n-1);
+    rep(i, n) cin >> a[i];
+    rep(i, n-1) cin >> b[i];
+
+    a2 = a;
+    int ans1 = 0;
+    rep(i, n-1) {
+        if((a[i]+a[i+1]) % m != b[i]) {
+            ans1 ++;
+            a[i+1]++;
         }
     }
+    int ans2 = 1;
+    a2[0] = a2[0] ^ 1;
+    rep(i, n-1) {
+        if((a2[i]+a2[i+1]) % m != b[i]) {
+            ans2 ++;
+            a2[i+1]++;
+        }
+    }
+    cout << min(ans1, ans2) << endl;
 
     return 0;
 }

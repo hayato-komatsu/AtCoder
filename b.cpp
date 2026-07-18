@@ -59,18 +59,19 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, m; cin >> n >> m;
-    map<int, int> mp;
-    rep(i, m) {
-        mp[i+1] = -1;
-    }
+    int n; cin >> n;
+    vi a(n), b(n);
+    vector<string> s(n);
+    int x = 10000;
+    int y = 10000;
     rep(i, n) {
-        int c, s; cin >> c >> s;
-        mp[c] = max(mp[c], s);
+        cin >> a[i] >> b[i] >> s[i];
+        y -= a[i];
+        if(s[i]=="keep") {
+            x -= b[i];
+        }else {
+            x -= a[i];
+        }
     }
-    rep(i, m) {
-        cout << mp[i+1] << " ";
-    }cout << endl;
-    
-    return 0;
+    cout << y - x << endl;
 }
