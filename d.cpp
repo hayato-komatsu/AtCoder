@@ -59,14 +59,13 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int t; cin >> t;
-    rep(i, t) {
-        ll px, py, qx, qy, rx, ry, sx, sy;
-        cin >> px >> py >> qx >> qy >> rx >> ry >> sx >> sy;
-        if((py-qy)*(rx-sx) == (ry-sy)*(px-qx) and (px-qx)*(ry+sy-py-qy) != (py-qy)*(rx+sx-px-qx)) {
-            no;
-            continue;
+    string s; cin >> s;
+    int n = (int)s.size();
+
+    int ans = 0;
+    rep(i, n) {
+        rep3(j, i, n) {
+            
         }
-        yes;
     }
 }

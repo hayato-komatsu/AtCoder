@@ -59,28 +59,24 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, m; cin >> n >> m;
-    vi a(n), a2(n), b(n-1);
-    rep(i, n) cin >> a[i];
-    rep(i, n-1) cin >> b[i];
+    int n; cin >> n;
+    vi p(n), q(n), first(n);
+    rep(i, n) cin >> p[i];
+    rep(i, n) cin >> q[i];
+    rep(i, n) first[i] = i+1;
 
-    a2 = a;
-    int ans1 = 0;
-    rep(i, n-1) {
-        if((a[i]+a[i+1]) % m != b[i]) {
-            ans1 ++;
-            a[i+1]++;
-        }
-    }
-    int ans2 = 1;
-    a2[0] = a2[0] ^ 1;
-    rep(i, n-1) {
-        if((a2[i]+a2[i+1]) % m != b[i]) {
-            ans2 ++;
-            a2[i+1]++;
-        }
-    }
-    cout << min(ans1, ans2) << endl;
+    int ans_p = 0, ans_q = 0;
+    do {
+        if(first==p) break;
+        ans_p ++;
+    }while(next_permutation(all(first)));
+    rep(i, n) first[i] = i+1;
+    do {
+        if(first==q) break;
+        ans_q ++;
+    }while(next_permutation(all(first)));
 
-    return 0;
+    int ans = ans_q - ans_p - 1;
+    if(ans>0) cout << ans << endl;
+    else cout << 0 << endl;
 }

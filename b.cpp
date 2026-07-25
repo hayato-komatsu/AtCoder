@@ -59,19 +59,21 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-    vi a(n), b(n);
-    vector<string> s(n);
-    int x = 10000;
-    int y = 10000;
-    rep(i, n) {
-        cin >> a[i] >> b[i] >> s[i];
-        y -= a[i];
-        if(s[i]=="keep") {
-            x -= b[i];
-        }else {
-            x -= a[i];
+    int m, d; cin >> m >> d;
+    string s; cin >> s;
+
+    rep(i, m) {
+        if(s[i]=='G') {
+            rep3(j, -d, d+1) { // j は変化量
+                if(s[i+j]!='G' and 0<=i+j and i+j<m) {
+                    s[i+j] = 'g';
+                }
+            }
         }
     }
-    cout << y - x << endl;
+    int ans = 0;
+    rep(i, m) {
+        if(s[i]=='.') ans ++;
+    }
+    cout << ans << endl;
 }
