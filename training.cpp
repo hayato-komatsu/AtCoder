@@ -60,24 +60,20 @@ struct UnionFind { // UnionFind
 
 int main() {
     int n, m; cin >> n >> m;
-    vi s(m), c(m);
-    rep(i, m) {
-        cin >> s[i] >> c[i];
-        s[i]--;
-    }
+    vi a(m);
+    rep(i, m) cin >> a[i];
+    vector<string> s(n);
+    rep(i, n) cin >> s[i];
 
-    rep3(i, 0, 1000) {
-        string t = to_string(i);
-        if((int)t.size()!=n) continue;
-        bool ok = true;
+    vi total(n);
+    rep(i, n) {
         rep(j, m) {
-            if(t[s[j]]!=c[j] + '0') ok = false;
+            if(s[i][j]=='o') {
+                total[i] += a[j];
+            }
         }
-        if(ok) {
-            cout << t << endl;
-            return 0;
-        }
+        total[i] += i + 1;
     }
-    cout << -1 << endl;
 
+    
 }
