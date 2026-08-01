@@ -59,12 +59,6 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-    vi a(n);
-    rep(i, n) cin >> a[i];
-    int ans = 0;
-    rep(i, n-2) {
-        if(a[i]<a[i+1] and a[i+1]>a[i+2]) ans++;
-    }
-    cout << ans << endl;
+    int n, k; cin >> n >> k;
+    cout << n-k+1 << endl;
 }

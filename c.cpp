@@ -59,24 +59,27 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-    vi p(n), q(n), first(n);
-    rep(i, n) cin >> p[i];
-    rep(i, n) cin >> q[i];
-    rep(i, n) first[i] = i+1;
+    int n;
+    string s;
+    cin >> n >> s;
 
-    int ans_p = 0, ans_q = 0;
-    do {
-        if(first==p) break;
-        ans_p ++;
-    }while(next_permutation(all(first)));
-    rep(i, n) first[i] = i+1;
-    do {
-        if(first==q) break;
-        ans_q ++;
-    }while(next_permutation(all(first)));
+    vi sum(n);
+    rep(i, n) {
+        if(sum[i]=='o') sum[i]++;
+        else {
+            if(i==0) continue;
+            sum[i]=sum[i-1];
+        }
+    }
 
-    int ans = ans_q - ans_p - 1;
-    if(ans>0) cout << ans << endl;
-    else cout << 0 << endl;
+    rep(i, n) {
+        int dict = sum[i]; // 今の手持ち
+        int x = i; // 今の座標
+        while(true) {
+            if(s[i]=='o') {
+                
+            }
+        }
+    }
+
 }
