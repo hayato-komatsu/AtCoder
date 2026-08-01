@@ -63,23 +63,22 @@ int main(){
     string s;
     cin >> n >> s;
 
-    vi sum(n);
+    vi ans(n);
+    int count = 0;
     rep(i, n) {
-        if(sum[i]=='o') sum[i]++;
-        else {
-            if(i==0) continue;
-            sum[i]=sum[i-1];
+        if(s[i]=='x') {
+            ans[count] = i + 1;
+            count ++;
+        }
+    }
+    if(count != n-1) {
+        rep3(i, count, n) {
+            ans[i] = n;
         }
     }
 
     rep(i, n) {
-        int dict = sum[i]; // 今の手持ち
-        int x = i; // 今の座標
-        while(true) {
-            if(s[i]=='o') {
-                
-            }
-        }
+        cout << ans[i] << endl;
     }
 
 }
