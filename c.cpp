@@ -59,26 +59,33 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n;
-    string s;
-    cin >> n >> s;
+    int n, q; cin >> n >> q;
+    vi a(n);
+    int ans = 0;
+    set<int> st; // 0 じゃないものの添え字
 
-    vi ans(n);
-    int count = 0;
-    rep(i, n) {
-        if(s[i]=='x') {
-            ans[count] = i + 1;
-            count ++;
+    rep(i, q) {
+        int type; cin >> type;
+        if(type == 1) {
+            int x; cin >> x;
+            x--;
+            ans ^= a[x];
+            a[x] ++;
+            if(a[x] > 0) st.insert(x);
+            ans ^= a[x];
+        }else if(type == 2) {
+            vi tmp;
+            for(int index : st) {
+                ans ^= a[index];
+                a[index] --;
+                if(a[index] == 0) tmp.push_back(index);
+                ans ^= a[index];
+            }
+            for(int x : tmp) {
+                st.erase(x);
+            }
         }
-    }
-    if(count != n-1) {
-        rep3(i, count, n) {
-            ans[i] = n;
-        }
-    }
-
-    rep(i, n) {
-        cout << ans[i] << endl;
+        cout << ans << endl;
     }
 
 }

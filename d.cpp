@@ -59,13 +59,44 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    string s; cin >> s;
-    int n = (int)s.size();
+    int n, q; cin >> n >> q;
+    vi p(n);
+    rep(i, n) cin >> p[i];
 
-    int ans = 0;
-    rep(i, n) {
-        rep3(j, i, n) {
-            
+    vvi type(q);
+    rep(i, q) {
+        int number; cin >> number;
+        if(number == 1) {
+            int x, y; cin >> x >> y;
+            type[i].push_back(number);
+            type[i].push_back(x);
+            type[i].push_back(y);
+        }else if(number == 2) {
+            type[i].push_back(number);
         }
     }
+    int i = 0;
+    while(i < q){
+        if(type[i][0] == 1) {
+            int x = type[i][1] - 1;
+            int y = type[i][2] - 1;
+            swap(p[x], p[y]);
+            i ++;
+        }else if(type[i][0] == 2) {
+            if(i+1 < q and type[i+1][0] == 2) {
+                i += 2;
+                continue;
+            }
+            vi p_new(n);
+            rep(j, n) {
+                p_new[p[j]-1] = j + 1;
+            }
+            p = p_new;
+            i++;
+        }
+    }
+    rep(j, n) {
+        cout << p[j] << " ";
+    }cout << endl;
+
 }

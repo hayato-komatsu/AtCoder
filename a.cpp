@@ -59,6 +59,11 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, k; cin >> n >> k;
-    cout << n-k+1 << endl;
+    int n; cin >> n;
+
+    rep3(i, 1, n+1) {
+        if(i % 3 == 0) cout << "Fizz" << endl;
+        else cout << i << endl;
+    }
+
 }

@@ -59,21 +59,7 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n, m; cin >> n >> m;
-    vi a(m);
-    rep(i, m) cin >> a[i];
-    vector<string> s(n);
-    rep(i, n) cin >> s[i];
-
-    vi total(n);
-    rep(i, n) {
-        rep(j, m) {
-            if(s[i][j]=='o') {
-                total[i] += a[j];
-            }
-        }
-        total[i] += i + 1;
-    }
-
     
+
+    return 0;
 }

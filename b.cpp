@@ -59,15 +59,18 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n;
-    string s; cin >> n >> s;
-    string t = "x" + s + "x";
-    n += 2;
-    int ans = 0;
-    rep3(i, 1, n-1) {
-        if(t[i]=='x' and t[i-1] == 'x' and t[i+1] == 'x') {
-            ans ++;
-        }
+    int n; cin >> n;
+    vi c(n);
+    rep(i, n) cin >> c[i];
+
+    map<int, int> mp;
+    int count = -1;
+    rep(i, n) {
+        mp[c[i]] ++;
+        count = max(count, mp[c[i]]);
     }
-    cout << ans << endl;
+    cout << n - count << endl;
+
+
+
 }
