@@ -20,7 +20,8 @@ using vvb = vector<vb>;
 #define yes cout << "Yes" << endl
 #define no cout << "No" << endl
 
-#define INF 1010000000
+// 無限大の値
+const ll INF = 1LL << 60;
 
 // 近傍配列
 const int dr[] = {-1, 1, 0, 0, -1, -1, 1, 1};
@@ -59,19 +60,11 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n; cin >> n;
-    vi a(n);
+    ll n; cin >> n;
+    vl a(n);
     rep(i, n) cin >> a[i];
-    int q; cin >> q;
 
     
-
-    rep(i, q) {
-        int l, r, x;
-        cin >> l >> r >> x;
-
-
-    }
 
     return 0;
 }

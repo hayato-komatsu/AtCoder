@@ -20,7 +20,8 @@ using vvb = vector<vb>;
 #define yes cout << "Yes" << endl
 #define no cout << "No" << endl
 
-#define INF 1010000000
+// 無限大の値
+const ll INF = 1LL << 60;
 
 // 近傍配列
 const int dr[] = {-1, 1, 0, 0, -1, -1, 1, 1};
