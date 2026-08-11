@@ -10,9 +10,9 @@ using vvl = vector<vl>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 
-#define rep(i,n) for(int i=0;i<(n);++i)
-#define rep3(i, m, n) for (int i = (int)(m); i < (int)(n); ++i)
-#define repr(i, n) for (int i = (int)(n) - 1; i >= 0; --i)
+#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
+#define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
 #define all(v) v.begin(), v.end()
 #define rall(v) v.rbegin(), v.rend()
