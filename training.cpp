@@ -60,11 +60,39 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    ll n; cin >> n;
-    vl a(n);
-    rep(i, n) cin >> a[i];
+    int n; cin >> n;
+    vi k(n);
+    vvi a(n);
+    rep(i, n) {
+        cin >> k[i];
+        vi tmp(k[i]);
+        rep(j, k[i]) {
+            cin >> tmp[j];
+        }
+        sort(all(tmp));
+        a[i] = tmp;
+    }
 
-    
+    double ans = -1.0;
+
+    rep(i, n) {
+        rep3(j, i+1, n) {
+            double pro = 0;
+            map<int, int> mp1, mp2;
+            rep(p, k[i]) {
+                mp1[a[i][p]] ++;
+            }
+            rep(q, k[j]) {
+                mp2[a[j][q]] ++;
+            }
+            rep(p, k[i]) {
+                pro += (double)(mp2[a[i][p]]) / (double)(k[i] * k[j]);
+            }
+            ans = max(ans, pro);
+        }
+    }
+
+    cout << fixed << setprecision(10) << ans << endl;
 
     return 0;
 }

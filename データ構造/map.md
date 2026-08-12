@@ -58,3 +58,8 @@ mp.erase("apple");
 // 存在しないキーを指定してもエラーにはならず、0が返るだけ
 mp.erase("orange");
 ```
+
+### サイズ
+```C++
+cout << mp.size() << endl;
+```
