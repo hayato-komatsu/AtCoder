@@ -2,24 +2,101 @@
 #include <atcoder/all>
 using namespace std;
 using ll = long long;
-#define rep(i,n) for(int i=0;i<(n);i++)
-#define INF 1010000000
+using pii = pair<int, int>;
+using vi = vector<int>;
+using vvi = vector<vi>;
+using vl = vector<ll>;
+using vvl = vector<vl>;
+using vb = vector<bool>;
+using vvb = vector<vb>;
 
+#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
+#define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
+
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
+
+#define yes cout << "Yes" << endl
+#define no cout << "No" << endl
+
+// 無限大の値
+const ll INF = 1LL << 60;
+
+// 近傍配列
+const int dr[] = {-1, 1, 0, 0, -1, -1, 1, 1};
+const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
+
+bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+    return 0 <= r && r < H && 0 <= c && c < W;
+}
+
+void rotate(vector<string> &s) {
+    int n = (int)s.size();
+    vector<string> ans = s;
+
+    rep(i, n) {
+        rep(j, n) {
+            ans[j][n - 1 - i] = s[i][j];
+        }
+    }
+    s = ans;
+}
+
+struct UnionFind { // UnionFind
+    vector<int> par, siz;
+
+    UnionFind(int n) : par(n, -1), siz(n, 1) {}
+
+    // 根を求める
+    int root(int x) {
+        if (par[x] == -1) return x;
+        return par[x] = root(par[x]); // 経路圧縮
+    }
+
+    // x と y が同じグループに属するかどうか (根が一致するかどうか)
+    bool issame(int x, int y) {
+        return root(x) == root(y);
+    }
+
+    // x を含むグループと y を含むグループを併合する
+    bool unite(int x, int y) {
+        int rx = root(x), ry = root(y);
+        if (rx == ry) return false; // すでに同じグループ
+        // union by size
+        if (siz[rx] < siz[ry]) swap(rx, ry);
+        par[ry] = rx;
+        siz[rx] += siz[ry];
+        return true;
+    }
+};
 
 int main(){
-    int n;  cin >> n;
-    vector<int> a(n+1), parent(2*n+2), cost(2*n+2);
-    for(int i=1;i<=n;i++) cin >> a[i];
+    ll n, k; cin >> n >> k;
 
-    for(int i=1;i<=n;i++){
-        parent[2*i] = a[i];
-        parent[2*i+1] = a[i];
-        cost[2*i] = cost[a[i]]+1;
-        cost[2*i+1] = cost[a[i]]+1;
+    vl a(n);
+    rep(i, n) cin >> a[i];
+
+    ll ans = 0;
+    const ll r = 998244353;
+
+    // 前半求める
+    rep(i, n) {
+        ans += (n-1) * a[i] * a[i];
+        ans %= r;
     }
-    for(int i=1;i<=2*n+1;i++){
-        cout << cost[i] << endl;
+
+    // 後半
+    vl sum(n);
+    sum[0] = a[0];
+    rep(i, n-1) sum[i+1] = sum[i] + a[i+1];
+
+    rep(i, n) {
+        ans += 2 * (a[i] * (sum[n-1] - sum[i]));
+        ans %= r;
     }
+
+    cout << ans << endl;
 
     return 0;
 }

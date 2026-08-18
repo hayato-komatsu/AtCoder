@@ -31,6 +31,18 @@ bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
+void rotate(vector<string> &s) {
+    int n = (int)s.size();
+    vector<string> ans = s;
+
+    rep(i, n) {
+        rep(j, n) {
+            ans[j][n - 1 - i] = s[i][j];
+        }
+    }
+    s = ans;
+}
+
 struct UnionFind { // UnionFind
     vector<int> par, siz;
 
@@ -61,17 +73,23 @@ struct UnionFind { // UnionFind
 
 int main(){
     int n; cin >> n;
-    vi c(n);
-    rep(i, n) cin >> c[i];
+    
+    map<string, int> mp;
 
-    map<int, int> mp;
-    int count = -1;
+    int ans = -1;
     rep(i, n) {
-        mp[c[i]] ++;
-        count = max(count, mp[c[i]]);
+        string s; cin >> s;
+        int m = (int)s.size();
+        rep(j, m) {
+            s[j] = tolower(s[j]);
+        }
+        mp[s] ++;
+        if(mp[s] > ans) {
+            ans = mp[s];
+        }
     }
-    cout << n - count << endl;
 
+    cout << ans << endl;
 
 
 }

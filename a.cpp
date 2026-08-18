@@ -31,6 +31,18 @@ bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
+void rotate(vector<string> &s) {
+    int n = (int)s.size();
+    vector<string> ans = s;
+
+    rep(i, n) {
+        rep(j, n) {
+            ans[j][n - 1 - i] = s[i][j];
+        }
+    }
+    s = ans;
+}
+
 struct UnionFind { // UnionFind
     vector<int> par, siz;
 
@@ -60,11 +72,8 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-
-    rep3(i, 1, n+1) {
-        if(i % 3 == 0) cout << "Fizz" << endl;
-        else cout << i << endl;
-    }
+    double a, b; cin >> a >> b;
+    if(a+b==9 or a-b==9 or a*b==9 or a/b==9) cout << "Nine" << endl;
+    else cout << "Nein" << endl;
 
 }

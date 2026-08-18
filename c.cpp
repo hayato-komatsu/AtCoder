@@ -31,6 +31,18 @@ bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
+void rotate(vector<string> &s) {
+    int n = (int)s.size();
+    vector<string> ans = s;
+
+    rep(i, n) {
+        rep(j, n) {
+            ans[j][n - 1 - i] = s[i][j];
+        }
+    }
+    s = ans;
+}
+
 struct UnionFind { // UnionFind
     vector<int> par, siz;
 
@@ -60,33 +72,59 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, q; cin >> n >> q;
-    vi a(n);
-    int ans = 0;
-    set<int> st; // 0 じゃないものの添え字
-
-    rep(i, q) {
-        int type; cin >> type;
-        if(type == 1) {
-            int x; cin >> x;
-            x--;
-            ans ^= a[x];
-            a[x] ++;
-            if(a[x] > 0) st.insert(x);
-            ans ^= a[x];
-        }else if(type == 2) {
-            vi tmp;
-            for(int index : st) {
-                ans ^= a[index];
-                a[index] --;
-                if(a[index] == 0) tmp.push_back(index);
-                ans ^= a[index];
-            }
-            for(int x : tmp) {
-                st.erase(x);
-            }
-        }
-        cout << ans << endl;
+    ll n; cin >> n;
+    vl a(n);
+    rep(i, n) {
+        cin >> a[i];
     }
+
+    deque<ll> plus, minus;
+
+    sort(all(a));
+    rep(i, n) {
+        if(a[i] > 0) {
+            plus.push_back(a[i]);
+        }else {
+            minus.push_front(a[i]);
+        }
+    }
+
+    ll x = 0;
+    ll ans = 0;
+
+    while(1) {
+        ll dist1, dist2;
+        if(plus.empty()) {
+            while(!minus.empty()) {
+                dist2 = abs(x - minus.front());
+                ans += dist2;
+                x = minus.front();
+                minus.pop_front();
+            }
+            break;
+        }
+        if(minus.empty()) {
+            while(!plus.empty()) {
+                dist1 = abs(x - plus.front());
+                ans += dist1;
+                x = plus.front();
+                plus.pop_front();
+            }
+            break;
+        }
+        dist1 = abs(x - plus.front());
+        dist2 = abs(x - minus.front());
+
+        if(dist1 < dist2) {
+            ans += dist1;
+            x = plus.front();
+            plus.pop_front();
+        }else {
+            ans += dist2;
+            x = minus.front();
+            minus.pop_front();
+        }
+    }
+    cout << ans << endl;
 
 }

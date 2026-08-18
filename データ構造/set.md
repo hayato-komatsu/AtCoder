@@ -48,6 +48,9 @@ if(st2.find(x) != st.end()){
 ```C++
 set<int> st2(st.begin(), st.end()); // st2 に st をコピー
 
+// 最大値の表示
+cout << *s.rbegin() << endl;
+
 // 最小値の表示
 cout << *st.begin() << endl;
 ```

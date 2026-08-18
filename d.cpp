@@ -31,6 +31,18 @@ bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
+void rotate(vector<string> &s) {
+    int n = (int)s.size();
+    vector<string> ans = s;
+
+    rep(i, n) {
+        rep(j, n) {
+            ans[j][n - 1 - i] = s[i][j];
+        }
+    }
+    s = ans;
+}
+
 struct UnionFind { // UnionFind
     vector<int> par, siz;
 
@@ -60,44 +72,29 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, q; cin >> n >> q;
-    vi p(n);
-    rep(i, n) cin >> p[i];
+    ll q, v; cin >> q >> v;
 
-    vvi type(q);
+    priority_queue<ll> pq;
+
     rep(i, q) {
-        int number; cin >> number;
-        if(number == 1) {
-            int x, y; cin >> x >> y;
-            type[i].push_back(number);
-            type[i].push_back(x);
-            type[i].push_back(y);
-        }else if(number == 2) {
-            type[i].push_back(number);
+        ll type; cin >> type;
+        if(type == 1) {
+            ll t, w; cin >> t >> w;
+            pq.push(w - t);
+        }else if(type == 2) {
+            ll t; cin >> t;
+            if(pq.empty()) {
+                cout << -1 << endl;
+            }else {
+                ll ans = pq.top() + t;
+                if(ans > v) {
+                    cout << v << endl;
+                }else {
+                    cout << ans  << endl;
+                }
+                pq.pop();
+            }
         }
     }
-    int i = 0;
-    while(i < q){
-        if(type[i][0] == 1) {
-            int x = type[i][1] - 1;
-            int y = type[i][2] - 1;
-            swap(p[x], p[y]);
-            i ++;
-        }else if(type[i][0] == 2) {
-            if(i+1 < q and type[i+1][0] == 2) {
-                i += 2;
-                continue;
-            }
-            vi p_new(n);
-            rep(j, n) {
-                p_new[p[j]-1] = j + 1;
-            }
-            p = p_new;
-            i++;
-        }
-    }
-    rep(j, n) {
-        cout << p[j] << " ";
-    }cout << endl;
 
 }

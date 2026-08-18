@@ -31,6 +31,18 @@ bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
+void rotate(vector<string> &s) {
+    int n = (int)s.size();
+    vector<string> ans = s;
+
+    rep(i, n) {
+        rep(j, n) {
+            ans[j][n - 1 - i] = s[i][j];
+        }
+    }
+    s = ans;
+}
+
 struct UnionFind { // UnionFind
     vector<int> par, siz;
 
@@ -60,39 +72,26 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n; cin >> n;
-    vi k(n);
-    vvi a(n);
-    rep(i, n) {
-        cin >> k[i];
-        vi tmp(k[i]);
-        rep(j, k[i]) {
-            cin >> tmp[j];
-        }
-        sort(all(tmp));
-        a[i] = tmp;
-    }
+    int q; cin >> q;
 
-    double ans = -1.0;
+    multiset<int> ms;
 
-    rep(i, n) {
-        rep3(j, i+1, n) {
-            double pro = 0;
-            map<int, int> mp1, mp2;
-            rep(p, k[i]) {
-                mp1[a[i][p]] ++;
+    rep(i, q) {
+        int type; cin >> type;
+        if(type == 1) {
+            int x; cin >> x;
+            ms.insert(x);
+        }else if(type == 2) {
+            int x, c; cin >> x >> c;
+            rep(j, c) {
+                auto it = ms.find(x);
+                if(it == ms.end()) break;
+                ms.erase(it);
             }
-            rep(q, k[j]) {
-                mp2[a[j][q]] ++;
-            }
-            rep(p, k[i]) {
-                pro += (double)(mp2[a[i][p]]) / (double)(k[i] * k[j]);
-            }
-            ans = max(ans, pro);
+        }else if(type == 3) {
+            cout << *ms.rbegin() - *ms.begin() << endl;
         }
     }
-
-    cout << fixed << setprecision(10) << ans << endl;
 
     return 0;
 }
