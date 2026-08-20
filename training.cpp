@@ -72,39 +72,23 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    ll n; cin >> n;
-    vi p(n);
-    rep(i, n) cin >> p[i];
-
-    vl big(n), small(n);
-
-    rep3(i, 1, n-1) {
-        if(p[i-1] < p[i] and p[i] > p[i+1]) big[i] = big[i-1] + 1;
-        else big[i] = big[i-1];
-
-        if(p[i-1] > p[i] and p[i] < p[i+1]) small[i] = small[i-1] + 1;
-        else small[i] = small[i-1];
-    }
-    big[n-1] = big[n-2] + 1;
-    small[n-1] = small[n-2] + 1;
+    vl h(3), w(3);
+    rep(i, 3) cin >> h[i];
+    rep(i, 3) cin >> w[i];
 
     ll ans = 0;
-    rep(left, n) {
-        if(p[left] >= p[left + 1]) break;
 
-        auto it = upper_bound(all(big), big[left] + 1);
-        int rb = it - big.begin() - 1;
-        auto it = upper_bound(all(small), small[left] + 1);
-        int rs = it - small.begin() - 1;
-
-        int len = min(rb, rs) - left;
-        if(left < 4) break;
-
-        if(big[right-1]-big[left] == 1 and small[right-1]-small[left] == 1){
-            ans ++;
+    rep3(i, 1, 30) {
+        rep3(j, 1, 30) {
+            rep3(k, 1, 30) {
+                rep3(l, 1, 30) {
+                    if(i+j < h[0] and k+l < h[1] and i+k < w[0] and j+l < w[1]) {
+                        if(h[2]-w[0]-w[1]+i+j+k+l == w[2]-h[0]-h[1]+i+j+k+l) ans ++;
+                    }
+                }
+            }
         }
     }
-
     cout << ans << endl;
 
     return 0;

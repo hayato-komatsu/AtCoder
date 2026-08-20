@@ -16,3 +16,15 @@ double pi = acos(-1.0);
 
 ### 逆三角関数
 - `atan` : アークタンジェント
+
+### 点の距離
+- 点の距離を計算してくれる関数 `hypot`
+
+$$
+\text{hypot} (x, y) = \sqrt{x^2 + y^2}
+\text{hypot} (x, y, z) = \sqrt{x^2 + y^2 + z^2}
+$$
+
+```C++
+double dist = std::hypot(x, y);
+```
