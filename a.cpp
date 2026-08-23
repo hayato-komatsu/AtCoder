@@ -72,8 +72,14 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    double a, b; cin >> a >> b;
-    if(a+b==9 or a-b==9 or a*b==9 or a/b==9) cout << "Nine" << endl;
-    else cout << "Nein" << endl;
+    int h, w, k; cin >> h >> w >> k;
+    h;
+    w;
+    vector<string> s(h);
+    rep(i, h) cin >> s[i];
+
+    
+
+    return 0;
 
 }
