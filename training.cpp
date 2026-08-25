@@ -72,24 +72,16 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    vl h(3), w(3);
-    rep(i, 3) cin >> h[i];
-    rep(i, 3) cin >> w[i];
+    string w; cin >> w;
+    string s = "aiueo";
 
-    ll ans = 0;
-
-    rep3(i, 1, 30) {
-        rep3(j, 1, 30) {
-            rep3(k, 1, 30) {
-                rep3(l, 1, 30) {
-                    if(i+j < h[0] and k+l < h[1] and i+k < w[0] and j+l < w[1]) {
-                        if(h[2]-w[0]-w[1]+i+j+k+l == w[2]-h[0]-h[1]+i+j+k+l) ans ++;
-                    }
-                }
-            }
+    for(char c : w) {
+        if(s.find(c) != string::npos) {
+            continue;
+        }else {
+            cout << c;
         }
-    }
-    cout << ans << endl;
+    }cout << endl;
 
     return 0;
 }
