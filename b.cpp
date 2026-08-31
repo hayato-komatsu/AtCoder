@@ -73,22 +73,22 @@ struct UnionFind { // UnionFind
 
 int main(){
     int n; cin >> n;
-    
-    map<string, int> mp;
+    vi a(n);
+    rep(i, n) cin >> a[i];
+    sort(all(a));
 
-    int ans = -1;
-    rep(i, n) {
-        string s; cin >> s;
-        int m = (int)s.size();
-        rep(j, m) {
-            s[j] = tolower(s[j]);
+    int ans = 0;
+
+    int i = 0;
+    while(1) {
+        if(a[i] == a[i+1]) {
+            i += 2;
+        }else {
+            ans += a[i];
+            i++;
         }
-        mp[s] ++;
-        if(mp[s] > ans) {
-            ans = mp[s];
-        }
+        if(i == n) break;
     }
-
     cout << ans << endl;
 
 

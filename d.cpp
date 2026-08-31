@@ -72,29 +72,8 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    ll q, v; cin >> q >> v;
+    ll n, k; cin >> n >> k;
 
-    priority_queue<ll> pq;
-
-    rep(i, q) {
-        ll type; cin >> type;
-        if(type == 1) {
-            ll t, w; cin >> t >> w;
-            pq.push(w - t);
-        }else if(type == 2) {
-            ll t; cin >> t;
-            if(pq.empty()) {
-                cout << -1 << endl;
-            }else {
-                ll ans = pq.top() + t;
-                if(ans > v) {
-                    cout << v << endl;
-                }else {
-                    cout << ans  << endl;
-                }
-                pq.pop();
-            }
-        }
-    }
+    
 
 }

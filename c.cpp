@@ -72,58 +72,20 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    ll n; cin >> n;
-    vl a(n);
+    int n, k; cin >> n >> k;
+    vi a(n);
+    rep(i, n) cin >> a[i];
+
+    vi count(k+1);
     rep(i, n) {
-        cin >> a[i];
+        count[a[i]] ++;
     }
 
-    deque<ll> plus, minus;
+    int max = *max_element(all(count));
 
-    sort(all(a));
-    rep(i, n) {
-        if(a[i] > 0) {
-            plus.push_back(a[i]);
-        }else {
-            minus.push_front(a[i]);
-        }
-    }
-
-    ll x = 0;
-    ll ans = 0;
-
-    while(1) {
-        ll dist1, dist2;
-        if(plus.empty()) {
-            while(!minus.empty()) {
-                dist2 = abs(x - minus.front());
-                ans += dist2;
-                x = minus.front();
-                minus.pop_front();
-            }
-            break;
-        }
-        if(minus.empty()) {
-            while(!plus.empty()) {
-                dist1 = abs(x - plus.front());
-                ans += dist1;
-                x = plus.front();
-                plus.pop_front();
-            }
-            break;
-        }
-        dist1 = abs(x - plus.front());
-        dist2 = abs(x - minus.front());
-
-        if(dist1 < dist2) {
-            ans += dist1;
-            x = plus.front();
-            plus.pop_front();
-        }else {
-            ans += dist2;
-            x = minus.front();
-            minus.pop_front();
-        }
+    int ans = 0;
+    rep3(i, 1, k+1) {
+        if(count[i] == max or count[i] == max - 1) ans ++;
     }
     cout << ans << endl;
 

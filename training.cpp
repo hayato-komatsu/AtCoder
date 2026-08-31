@@ -72,16 +72,20 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    string w; cin >> w;
-    string s = "aiueo";
+    int n, q; cin >> n >> q;
+    string s; cin >> s;
+    s = s + s;
 
-    for(char c : w) {
-        if(s.find(c) != string::npos) {
-            continue;
-        }else {
-            cout << c;
+    int head = n;
+    rep(i, q) {
+        int type, x; cin >> type >> x;
+
+        if(type == 1) {
+            head = (head + n - x) % n;
+        }else if(type == 2){
+            cout << s[head + x - 1] << endl;
         }
-    }cout << endl;
+    }
 
     return 0;
 }

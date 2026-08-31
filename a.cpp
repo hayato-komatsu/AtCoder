@@ -72,14 +72,14 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int h, w, k; cin >> h >> w >> k;
-    h;
-    w;
-    vector<string> s(h);
-    rep(i, h) cin >> s[i];
+    int n; cin >> n;
+    vi a(n);
+    rep(i, n) cin >> a[i];
 
-    
+    int sum = 0;
+    rep3(i, n/2, n) sum += a[i];
+
+    cout << sum << endl;
 
     return 0;
-
 }
