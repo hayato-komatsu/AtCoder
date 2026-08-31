@@ -72,20 +72,30 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n, q; cin >> n >> q;
-    string s; cin >> s;
-    s = s + s;
+    ll n, x, y; cin >> n >> x >> y;
 
-    int head = n;
-    rep(i, q) {
-        int type, x; cin >> type >> x;
+    vl r(n+1), b(n+1);
 
-        if(type == 1) {
-            head = (head + n - x) % n;
-        }else if(type == 2){
-            cout << s[head + x - 1] << endl;
+    r[n] = 1;
+
+    int nr = n;
+    int nb = n;
+
+    while(1) {
+        if(nr == 1 and nb == 1) break;
+
+        if(r[nr] >= 1) {
+            r[nr-1] += r[nr];
+            b[nr] += x * r[nr];
         }
+        if(b[nb] >= 1){
+            r[nb-1] += b[nb];
+            b[nb-1] += y * b[nb];
+        }
+        nr --;
+        nb --;
     }
+    cout << b[1] << endl;
 
     return 0;
 }
