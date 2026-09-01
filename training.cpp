@@ -72,30 +72,15 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    ll n, x, y; cin >> n >> x >> y;
+    int r, c; cin >> r >> c;
 
-    vl r(n+1), b(n+1);
+    int num = min(min(r, 16-r), min(c, 16-c));
 
-    r[n] = 1;
-
-    int nr = n;
-    int nb = n;
-
-    while(1) {
-        if(nr == 1 and nb == 1) break;
-
-        if(r[nr] >= 1) {
-            r[nr-1] += r[nr];
-            b[nr] += x * r[nr];
-        }
-        if(b[nb] >= 1){
-            r[nb-1] += b[nb];
-            b[nb-1] += y * b[nb];
-        }
-        nr --;
-        nb --;
+    if(num % 2 == 0) {
+        cout << "white" << endl;
+    }else {
+        cout << "black" << endl;
     }
-    cout << b[1] << endl;
 
     return 0;
 }
