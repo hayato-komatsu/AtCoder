@@ -72,42 +72,37 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n; cin >> n;
-    int x, y; cin >> x >> y;
+    vector<string> s(9);
+    rep(i, 9) cin >> s[i];
 
-    vi u(n-1), v(n-1), path;
+    ll ans = 0;
 
-    rep(i, n-1) cin >> u[i] >> v[i];
-
-    vvi g(n+1);
-
-    rep(i, n-1) {
-        g[u[i]].push_back(v[i]);
-        g[v[i]].push_back(u[i]);
-    }
-
-    vb seen(n+1, false);
-
-    auto dfs = [&](auto self, int a) -> void {
-        path.push_back(a);
-        seen[a] = true;
-
-        if(a == y) {
-            rep(i, path.size()) {
-                cout << path[i] << " ";
-            }cout << endl;
-            exit(0);
-        }
-
-        for(int next : g[a]) {
-            if(!seen[next]) {
-                self(self, next);
+    rep(i1, 9) {
+        rep(j1, 9) {
+            rep(i2, 9) {
+                rep(j2, 9) {
+                    if (i1 == i2 && j1 == j2) continue;
+                    
+                    if (s[i1][j1] == '#' && s[i2][j2] == '#') {
+                        int di = i2 - i1;
+                        int dj = j2 - j1;
+                        
+                        // 点1, 点2 から時計回りに90度回転させた点3, 点4を計算
+                        int i3 = i2 + dj, j3 = j2 - di;
+                        int i4 = i1 + dj, j4 = j1 - di;
+                        
+                        // 範囲内チェック
+                        if (inside(i3, j3, 9, 9) && inside(i4, j4, 9, 9)) {
+                            if (s[i3][j3] == '#' && s[i4][j4] == '#') {
+                                ans++;
+                            }
+                        }
+                    }
+                }
             }
         }
-        path.pop_back();
-    };
+    }
 
-    dfs(dfs, x);
-
+    cout << ans / 4 << endl;
     return 0;
 }
