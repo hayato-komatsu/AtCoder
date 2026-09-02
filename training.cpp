@@ -72,15 +72,42 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int r, c; cin >> r >> c;
+    int n; cin >> n;
+    int x, y; cin >> x >> y;
 
-    int num = min(min(r, 16-r), min(c, 16-c));
+    vi u(n-1), v(n-1), path;
 
-    if(num % 2 == 0) {
-        cout << "white" << endl;
-    }else {
-        cout << "black" << endl;
+    rep(i, n-1) cin >> u[i] >> v[i];
+
+    vvi g(n+1);
+
+    rep(i, n-1) {
+        g[u[i]].push_back(v[i]);
+        g[v[i]].push_back(u[i]);
     }
+
+    vb seen(n+1, false);
+
+    auto dfs = [&](auto self, int a) -> void {
+        path.push_back(a);
+        seen[a] = true;
+
+        if(a == y) {
+            rep(i, path.size()) {
+                cout << path[i] << " ";
+            }cout << endl;
+            exit(0);
+        }
+
+        for(int next : g[a]) {
+            if(!seen[next]) {
+                self(self, next);
+            }
+        }
+        path.pop_back();
+    };
+
+    dfs(dfs, x);
 
     return 0;
 }
