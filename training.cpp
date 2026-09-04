@@ -72,37 +72,29 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    vector<string> s(9);
-    rep(i, 9) cin >> s[i];
+    int n, m; cin >> n >> m;
+    vi u(m), v(m);
+    vvi g(n, vi(n));
 
-    ll ans = 0;
+    rep(i, m) {
+        cin >> u[i] >> v[i];
+        u[i] --;
+        v[i] --;
+        g[u[i]][v[i]] = 1;
+        g[v[i]][u[i]] = 1;
+    }
 
-    rep(i1, 9) {
-        rep(j1, 9) {
-            rep(i2, 9) {
-                rep(j2, 9) {
-                    if (i1 == i2 && j1 == j2) continue;
-                    
-                    if (s[i1][j1] == '#' && s[i2][j2] == '#') {
-                        int di = i2 - i1;
-                        int dj = j2 - j1;
-                        
-                        // 点1, 点2 から時計回りに90度回転させた点3, 点4を計算
-                        int i3 = i2 + dj, j3 = j2 - di;
-                        int i4 = i1 + dj, j4 = j1 - di;
-                        
-                        // 範囲内チェック
-                        if (inside(i3, j3, 9, 9) && inside(i4, j4, 9, 9)) {
-                            if (s[i3][j3] == '#' && s[i4][j4] == '#') {
-                                ans++;
-                            }
-                        }
-                    }
+    int ans = 0;
+    rep(i, n) {
+        rep3(j, i+1, n) {
+            rep3(k, j+1, n) {
+                if(g[i][j] and g[j][k] and g[k][i]) {
+                    ans ++;
                 }
             }
         }
     }
+    cout << ans << endl;
 
-    cout << ans / 4 << endl;
     return 0;
 }
