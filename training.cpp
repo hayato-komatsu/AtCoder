@@ -74,24 +74,20 @@ struct UnionFind { // UnionFind
 int main() {
     int n, m; cin >> n >> m;
     vi u(m), v(m);
-    vvi g(n, vi(n));
 
-    rep(i, m) {
-        cin >> u[i] >> v[i];
-        u[i] --;
-        v[i] --;
-        g[u[i]][v[i]] = 1;
-        g[v[i]][u[i]] = 1;
-    }
+    rep(i, m) cin >> u[i] >> v[i];
+
+    set<int> st;
 
     int ans = 0;
-    rep(i, n) {
-        rep3(j, i+1, n) {
-            rep3(k, j+1, n) {
-                if(g[i][j] and g[j][k] and g[k][i]) {
-                    ans ++;
-                }
-            }
+    rep(i, m) {
+        if(st.count(u[i]) or st.count(v[i])) {
+            st.insert(u[i]);
+            st.insert(v[i]);
+        }else {
+            ans ++;
+            st.insert(u[i]);
+            st.insert(v[i]);
         }
     }
     cout << ans << endl;
