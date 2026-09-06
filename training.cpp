@@ -87,7 +87,7 @@ int main() {
         uf.merge(u[i], v[i]);
     }
 
-    if(n != m - 1) {
+    if(m != n - 1) {
         no;
         return 0;
     }
