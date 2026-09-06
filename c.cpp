@@ -72,21 +72,25 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, k; cin >> n >> k;
-    vi a(n);
-    rep(i, n) cin >> a[i];
-
-    vi count(k+1);
+    int n, q; cin >> n >> q;
+    vi p(n), a(q), pp(n + 1);
     rep(i, n) {
-        count[a[i]] ++;
+        cin >> p[i];
+        pp[p[i]] = i;
     }
 
-    int max = *max_element(all(count));
+    rep(i, q) {
+        cin >> a[i];
 
-    int ans = 0;
-    rep3(i, 1, k+1) {
-        if(count[i] == max or count[i] == max - 1) ans ++;
+        p[pp[a[i]]] = -1;
+        p.push_back(a[i]);
+        pp[a[i]] = p.size() - 1;
     }
-    cout << ans << endl;
+
+    rep(i, p.size()) {
+        if(p[i] < 0) continue;
+        else cout << p[i] << " ";
+    }
+    cout << endl;
 
 }

@@ -72,14 +72,13 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n; cin >> n;
-    vi a(n);
-    rep(i, n) cin >> a[i];
-
-    int sum = 0;
-    rep3(i, n/2, n) sum += a[i];
-
-    cout << sum << endl;
+    int x; cin >> x;
+    rep3(i, 1, 4) {
+        if(i != x) {
+            cout << i << endl;
+            return 0;
+        }
+    }
 
     return 0;
 }

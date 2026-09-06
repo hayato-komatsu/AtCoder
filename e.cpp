@@ -72,31 +72,16 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    ll n, k; cin >> n >> k;
+    int t; cin >> t;
 
-    vl a(n);
-    rep(i, n) cin >> a[i];
-
-    ll ans = 0;
-    const ll r = 998244353;
-
-    // 前半求める
-    rep(i, n) {
-        ans += (n-1) * a[i] * a[i];
-        ans %= r;
+    rep(i, t) {
+        int n; cin >> n;
+        vi a(n), b(n);
+        
+        rep(i, n) {
+            cin >> a[i] >> b[i];
+        }
     }
-
-    // 後半
-    vl sum(n);
-    sum[0] = a[0];
-    rep(i, n-1) sum[i+1] = sum[i] + a[i+1];
-
-    rep(i, n) {
-        ans += 2 * (a[i] * (sum[n-1] - sum[i]));
-        ans %= r;
-    }
-
-    cout << ans << endl;
 
     return 0;
 }

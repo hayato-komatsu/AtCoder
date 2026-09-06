@@ -72,8 +72,59 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    ll n, k; cin >> n >> k;
+    ll n; cin >> n;
+    vl a(n), b(n), w(n);
 
-    
+    ll suma = 0, sumb = 0, plus = 0, minus = 0;
 
+    rep(i, n) cin >> a[i];
+    rep(i, n) cin >> b[i];
+
+    rep(i, n) {
+        if(a[i] <= b[i]) {
+            w[i] = 1;
+            minus += b[i] - a[i]; // 負債
+        }else {
+            plus += a[i] - b[i]; // 挽回
+        }
+    }
+
+    if(minus == 0 and plus > 0) {
+        yes;
+        return 0;
+    }else if(plus == 0) {
+        no;
+        return 0;
+    }
+
+    ll ok = 1e18 + 1;
+    ll ng = 0;
+
+    while(abs(ok - ng) > 1) {
+        ll mid = (ok + ng) / 2;
+
+        if(minus < plus * mid) {
+            ok = mid;
+        }else {
+            ng = mid;
+        }
+
+        if(ng > 1e18) {
+            no;
+            return 0;
+        }
+    }
+
+    rep(i, n) {
+        if(w[i] == 0) {
+            cout << ok << " ";
+        }else {
+            cout << w[i] << " ";
+        }
+    }
+    cout << endl;
+
+
+
+    return 0;
 }
