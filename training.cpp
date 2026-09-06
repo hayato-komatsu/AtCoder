@@ -1,6 +1,7 @@
 #include <bits/stdc++.h>
 #include <atcoder/all>
 using namespace std;
+using namespace atcoder;
 using ll = long long;
 using pii = pair<int, int>;
 using vi = vector<int>;
@@ -73,15 +74,17 @@ struct UnionFind { // UnionFind
 
 int main() {
     int n, m; cin >> n >> m;
-    vi u(m), v(m);
+    vi u(m), v(m), deg(n);
 
-    UnionFind uf(n);
+    dsu uf(n);
 
     rep(i, m) {
         cin >> u[i] >> v[i];
         u[i] --;
         v[i] --;
-        uf.unite(u[i], v[i]);
+        deg[u[i]] ++;
+        deg[v[i]] ++;
+        uf.merge(u[i], v[i]);
     }
 
     if(n != m - 1) {
@@ -89,15 +92,19 @@ int main() {
         return 0;
     }
 
-    rep(i, n-1) {
-        if(!uf.issame(i, i + 1)){
+    if(uf.groups().size() != 1) {
+        no;
+        return 0;
+    }
+
+    rep(i, n) {
+        if(deg[i] > 2) {
             no;
             return 0;
         }
     }
 
-    
-
+    yes;
 
     return 0;
 }

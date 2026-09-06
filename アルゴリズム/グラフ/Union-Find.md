@@ -31,7 +31,7 @@ int main() {
     uf.merge(3, 4);
 
     // 判定
-\   cout << uf.same(0, 2) << "\n";  // 1
+    cout << uf.same(0, 2) << "\n";  // 1
     cout << uf.same(0, 3) << "\n";  // 0
 
     // サイズ・代表元
