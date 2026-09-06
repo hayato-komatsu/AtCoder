@@ -71,26 +71,42 @@ struct UnionFind { // UnionFind
     }
 };
 
+#include <bits/stdc++.h>
+#include <atcoder/all>
+using namespace std;
+using namespace atcoder;
+
 int main() {
-    int n, m; cin >> n >> m;
-    vi u(m), v(m);
+    int n = 5;
+    dsu uf(n); // 0, 1, 2, 3, 4 の 5 頂点
 
-    rep(i, m) cin >> u[i] >> v[i];
+    // 0 と 1、1 と 2 をつなぐ
+    uf.merge(0, 1);
+    uf.merge(1, 2);
 
-    set<int> st;
+    // 3 と 4 をつなぐ
+    uf.merge(3, 4);
 
-    int ans = 0;
-    rep(i, m) {
-        if(st.count(u[i]) or st.count(v[i])) {
-            st.insert(u[i]);
-            st.insert(v[i]);
-        }else {
-            ans ++;
-            st.insert(u[i]);
-            st.insert(v[i]);
-        }
+    // 判定
+    cout << uf.same(0, 2) << "\n"; // true
+    cout << uf.same(0, 3) << "\n"; // false
+
+    // サイズ・代表元
+    cout << uf.size(0) << "\n";    // 3 (0, 1, 2)
+    cout << uf.leader(2) << "\n";  // グループの代表元番号
+
+    // グループ一覧の取得
+    vector<vector<int>> g = uf.groups();
+    cout << "グループ数: " << g.size() << "\n"; // 2
+
+    for (const auto& group : g) {
+        cout << "[ ";
+        for (int v : group) cout << v << " ";
+        cout << "]\n";
     }
-    cout << ans << endl;
+    // 出力例:
+    // [ 0 1 2 ]
+    // [ 3 4 ]
 
     return 0;
 }
