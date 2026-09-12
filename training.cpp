@@ -73,19 +73,30 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n, m; cin >> n >> m;
-    vi a(m), b(m);
+    ll n; cin >> n;
 
-    dsu uf(n);
+    ll ans = 0;
 
-    rep(i, m) {
-        cin >> a[i] >> b[i];
-        a[i] --;
-        b[i] --;
-        uf.merge(a[i], b[i]);
+    rep3(i, 1, n) {
+        ll sum = 0;
+        bool ok = true;
+
+        for(int k = 1; k <= i * i; ++k) {
+            if(i % k == 0) {
+                sum ++;
+                if(k == i * i) ok = false;
+            }
+        }
+        sum *= 2;
+        if(!ok) sum -= 1;
+        ans += sum;
     }
 
-    cout << m - n + uf.groups().size() << endl;
+    ans *= 2;
+
+    cout << ans << endl;
+
+    
 
     return 0;
 }
