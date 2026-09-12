@@ -71,60 +71,66 @@ struct UnionFind { // UnionFind
     }
 };
 
-int main(){
-    ll n; cin >> n;
-    vl a(n), b(n), w(n);
-
-    ll suma = 0, sumb = 0, plus = 0, minus = 0;
-
-    rep(i, n) cin >> a[i];
-    rep(i, n) cin >> b[i];
-
+int f(int n) {
+    int ans = 1;
     rep(i, n) {
-        if(a[i] <= b[i]) {
-            w[i] = 1;
-            minus += b[i] - a[i]; // 負債
-        }else {
-            plus += a[i] - b[i]; // 挽回
+        ans *= 10;
+    }
+    return ans;
+}
+
+int main(){
+    string s; cin >> s;
+    int n = s.size();
+
+    vi prime;
+    vb is_prime(1e7, true);
+    is_prime[0] = false;
+    is_prime[1] = false;
+
+    for(int p = 2; p * p < 1e7; ++p) {
+        if(!is_prime[p]) continue;
+
+        for(int i = p * p; i < 1e7; i += p) {
+            is_prime[i] = false;
         }
     }
 
-    if(minus == 0 and plus > 0) {
-        yes;
-        return 0;
-    }else if(plus == 0) {
-        no;
-        return 0;
+    rep(i, 1e7) {
+        if(is_prime[i]) {
+            prime.push_back(i);
+        }
     }
 
-    ll ok = 1e18 + 1;
-    ll ng = 0;
+    int start = f(n-1);
+    int last = f(n);
 
-    while(abs(ok - ng) > 1) {
-        ll mid = (ok + ng) / 2;
+    rep(i, prime.size()) {
+        if(prime[i] < start or last < prime[i]) continue;
 
-        if(minus < plus * mid) {
-            ok = mid;
-        }else {
-            ng = mid;
+        string t = to_string(prime[i]);
+
+        bool ok = true;
+        rep(k, n) {
+            rep3(j, k+1, n) {
+                if(s[k] == s[j]) {
+                    if(t[k] != t[j]) {
+                        ok = false;
+                    }
+                }else {
+                    if(t[k] == t[j]) {
+                        ok = false;
+                    }
+                }
+            }
         }
-
-        if(ng > 1e18) {
-            no;
+        if(ok) {
+            cout << t << endl;
             return 0;
         }
+
     }
-
-    rep(i, n) {
-        if(w[i] == 0) {
-            cout << ok << " ";
-        }else {
-            cout << w[i] << " ";
-        }
-    }
-    cout << endl;
-
-
+    cout << -1 << endl;
 
     return 0;
 }

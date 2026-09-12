@@ -73,33 +73,28 @@ struct UnionFind { // UnionFind
 
 int main(){
     int n; cin >> n;
-    vi p(n);
-    rep(i, n) cin >> p[i];
 
-    vvi c(n);
+    vi a(n), change(3);
+    rep(i, n) cin >> a[i];
 
     rep(i, n) {
-        int row = i / 10;
-        c[row].push_back(p[i]);
-    }
+        a[i] %= 1000;
+        if(a[i] == 0) continue;
+        a[i] = 1000 - a[i];
 
-    int m = c.size();
-
-    rep(i, m) {
-        sort(all(c[i]));
-    }
-
-    int count = 1;
-    rep(i, m) {
-        rep(j, c[i].size()) {
-            if(c[i][j] != count) {
-                no;
-                return 0;
-            }
-            count ++;
+        int mod = 100;
+        rep(j, 3) {
+            change[j] += a[i] / mod;
+            a[i] %= mod;
+            mod /= 10;
         }
+
     }
-    yes;
+
+    repr(i, 3) {
+        cout << change[i] << " ";
+    }
+    cout << endl;
 
 
 }

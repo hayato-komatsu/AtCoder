@@ -72,13 +72,15 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int x; cin >> x;
-    rep3(i, 1, 4) {
-        if(i != x) {
-            cout << i << endl;
-            return 0;
-        }
+    string s; cin >> s;
+
+    int n = s.size();
+
+    rep(i, n) {
+        cout << s[i];
+        if(i != n-1) cout << 'o';
     }
+    cout << endl;
 
     return 0;
 }

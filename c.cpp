@@ -72,25 +72,63 @@ struct UnionFind { // UnionFind
 };
 
 int main(){
-    int n, q; cin >> n >> q;
-    vi p(n), a(q), pp(n + 1);
-    rep(i, n) {
-        cin >> p[i];
-        pp[p[i]] = i;
+    ll n, s, l; cin >> n >> s >> l;
+    s--;
+    vl a(n-1), left, right;
+
+    rep(i, n-1) cin >> a[i];
+
+    rep3(i, s, n-1) right.push_back(a[i]);
+    repr(i, s) left.push_back(a[i]);
+
+    int n_right = right.size();
+    int n_left  = left.size();
+
+    rep(i, n_right - 1) right[i+1] += right[i];
+    rep(i, n_left - 1)  left[i+1] += left[i];
+
+    int idx_r = 0;
+    int idx_l = 0;
+
+    int ans = 1;
+    ll dist = 0;
+
+    while(1) {
+        if(dist + right[idx_r] < l) {
+            
+        }
+        if(right[idx_r] + left[idx_l] * 2 < l) {
+
+        }
+        if(max(right[idx_r] + left[idx_l] * 2, right[idx_r] * 2 + left[idx_l]) < l)
+    }
+    ll ans  = 1;
+
+    rep(i, n_right) {
+        dist += right[i];
+        if(dist > l) {
+
+        }
     }
 
-    rep(i, q) {
-        cin >> a[i];
 
-        p[pp[a[i]]] = -1;
-        p.push_back(a[i]);
-        pp[a[i]] = p.size() - 1;
+
+
+
+    rep3(i, s, n-1) {
+        sum[i + s] += sum[i + s - 1] + a[i + s];
+    }
+    for(int i = 1; i < s; ++i) {
+        sum[s - i] += sum[s - i + 1] + a[s - i];
     }
 
-    rep(i, p.size()) {
-        if(p[i] < 0) continue;
-        else cout << p[i] << " ";
-    }
+    rep(i, n-1) cout << sum[i] << " ";
     cout << endl;
+
+    int ans = 0;
+
+    while(1) {
+
+    }
 
 }
