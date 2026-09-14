@@ -24,7 +24,7 @@ st.clear();
 ### 要素の表示
 ```C++
 // st の全要素を表示
-for(int x:st){
+for(int x : st){
 	cout << x << endl;
 }
 ```
@@ -36,10 +36,10 @@ for(int x:st){
 if(st.contains(x)){
 	cout << "Yes" << endl;
 }
-if(st2.count(x)){
+if(st.count(x)){
     cout << "Yes" << endl;
 }
-if(st2.find(x) != st.end()){
+if(st.find(x) != st.end()){
 	cout << "Yes" << endl;
 }
 ```
@@ -49,8 +49,13 @@ if(st2.find(x) != st.end()){
 set<int> st2(st.begin(), st.end()); // st2 に st をコピー
 
 // 最大値の表示
-cout << *s.rbegin() << endl;
+cout << *st.rbegin() << endl;
 
 // 最小値の表示
 cout << *st.begin() << endl;
+
+// 二分探索
+int target;
+auto it = st.lower_bound(target);
 ```
+
