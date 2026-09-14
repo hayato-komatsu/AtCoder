@@ -73,6 +73,10 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
+    int n, m; cin >> n >> m;
+    vi k(m);
+    rep(i, m) cin >> k[i];
+
     
 
     return 0;
