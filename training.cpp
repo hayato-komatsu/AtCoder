@@ -75,9 +75,50 @@ struct UnionFind { // UnionFind
 int main() {
     int n, m; cin >> n >> m;
     vi k(m);
-    rep(i, m) cin >> k[i];
+    vvi a(m), g(n);
 
-    
+    rep(i, m) {
+        cin >> k[i];
+        a[i].resize(k[i]);
+        rep(j, k[i]) {
+            cin >> a[i][j];
+        }
+    }
+
+    rep(i, m) {
+        rep(j, k[i] - 1) {
+            g[a[i][j]].push_back(a[i][j+1]);
+        }
+    }
+
+    vi indeg(n);
+    rep(i, n) {
+        for(int v : g[i]) {
+            indeg[v] ++;
+        }
+    }
+
+    queue<int> que;
+    rep(i, n) {
+        if(indeg[i] == 0) {
+            que.push(i);
+        }
+    }
+
+    vector<int> ans;
+    while(!que.empty()) {
+        int v = que.front();
+        que.pop();
+
+        ans.push_back(v);
+
+        for(int next_v : g[v]) {
+            indeg[next_v] --;
+            if(indeg[next_v] == 0) {
+                que.push(next_v);
+            }
+        }
+    }
 
     return 0;
 }
