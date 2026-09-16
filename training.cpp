@@ -73,14 +73,62 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n; cin >> n;
-    ll k; cin >> k;
-    vl a(n);
-    rep(i, n) cin >> a[i];
+    int h, w, k; cin >> h >> w >> k;
+    vector<string> s(h);
+    rep(i, h) cin >> s[i];
 
-    ll mod = 1e9 + 7;
+    vvi dist(h, vi(w, -1));
+    queue<pii> que;
 
-    
+    set<int> str, stc;
+
+    rep(i, h) {
+        rep(j, w) {
+            if(s[i][j] == '#') {
+                str.insert(i);
+                stc.insert(j);
+            }
+        }
+    }
+
+    rep(i, h) {
+        rep(j, w) {
+            if(!str.count(i) and !stc.count(j)) {
+                dist[i][j] = 0;
+                que.push({i, j});
+            }
+        }
+    }
+
+    while(!que.empty()) {
+        auto [r, c] = que.front();
+        que.pop();
+
+        rep(i, 4) {
+            int nr = r + dr[i];
+            int nc = c + dc[i];
+
+            if(!inside(nr, nc, h, w)) continue;
+            if(s[nr][nc] == '#') continue;
+            if(dist[nr][nc] != -1) continue;
+
+            dist[nr][nc] = dist[r][c] + 1;
+            que.push({nr, nc});
+        }
+    }
+
+    // 3. 距離が k 以下の空マスの数をカウント
+    ll ans = 0;
+    rep(i, h) {
+        rep(j, w) {
+            if(dist[i][j] != -1 && dist[i][j] <= k) {
+                ans++;
+            }
+        }
+    }
+
+    cout << ans << "\n";
+
 
     return 0;
 }
