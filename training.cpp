@@ -73,13 +73,14 @@ struct UnionFind { // UnionFind
 };
 
 int main() {
-    int n, m; cin >> n >> m;
-    vi x(m), y(m);
+    int n; cin >> n;
+    ll k; cin >> k;
+    vl a(n);
+    rep(i, n) cin >> a[i];
 
-    rep(i, m) {
-        cin >> x[i] >> y[i];
-        
-    }
+    ll mod = 1e9 + 7;
+
+    
 
     return 0;
 }
