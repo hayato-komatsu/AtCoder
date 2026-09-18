@@ -45,10 +45,9 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    int n, m; cin >> n >> m;
-    vi a(n+1), c(n+m+1);
-    rep(i, n+1) cin >> a[i];
-    rep(i, n+m+1) cin >> c[i];
+    ll n; cin >> n;
+    ll a = 0;
+    ll b = 1e6 + 1;
 
     
 
