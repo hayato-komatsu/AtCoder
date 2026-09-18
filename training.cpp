@@ -46,10 +46,42 @@ void rotate(vector<string> &s) {
 
 int main() {
     ll n; cin >> n;
-    ll a = 0;
-    ll b = 1e6 + 1;
 
-    
+    ll Max = 1e6 + 1;
+    vb is_prime(Max, true);
+    is_prime[0] = false;
+    is_prime[1] = false;
+
+    for(int p = 2; p * p <= Max; ++p) {
+        if(!is_prime[p]) continue;
+
+        for(int i = p * p; i < Max; i += p) {
+            is_prime[i] = false;
+        }
+    }
+
+    vl primes;
+    rep(p, Max) {
+        if(is_prime[p]) {
+            primes.push_back(p);
+        }
+    }
+
+    ll ans = 0;
+    int l = 0;
+    int r = primes.size() - 1;
+
+    while(l < r) {
+        ll mul = primes[l] * primes[r] * primes[r] * primes[r];
+        if(mul <= n) {
+            ans += r - l;
+            l ++;
+        }else {
+            r --;
+        }
+    }
+
+    cout << ans << endl;
 
     return 0;
 }
