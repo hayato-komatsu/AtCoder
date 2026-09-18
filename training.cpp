@@ -44,63 +44,13 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
-struct UnionFind { // UnionFind
-    vector<int> par, siz;
-
-    UnionFind(int n) : par(n, -1), siz(n, 1) {}
-
-    // 根を求める
-    int root(int x) {
-        if (par[x] == -1) return x;
-        return par[x] = root(par[x]); // 経路圧縮
-    }
-
-    // x と y が同じグループに属するかどうか (根が一致するかどうか)
-    bool issame(int x, int y) {
-        return root(x) == root(y);
-    }
-
-    // x を含むグループと y を含むグループを併合する
-    bool unite(int x, int y) {
-        int rx = root(x), ry = root(y);
-        if (rx == ry) return false; // すでに同じグループ
-        // union by size
-        if (siz[rx] < siz[ry]) swap(rx, ry);
-        par[ry] = rx;
-        siz[rx] += siz[ry];
-        return true;
-    }
-};
-
 int main() {
-    ll a, n; cin >> a >> n;
-    ll m = 1;
-    while (m <= n) {
-        m *= 10;
-    }
-    vl dist(n, -1);
-    queue<ll> que;
-    dist[1] = 0;
-    que.push(1);
+    int n, m; cin >> n >> m;
+    vi a(n+1), c(n+m+1);
+    rep(i, n+1) cin >> a[i];
+    rep(i, n+m+1) cin >> c[i];
 
-    while(!que.empty()) {
-        ll v = que.front();
-        que.pop();
-
-        if(v * a < m) {
-            if(dist[v * a] == -1) {
-                dist[v * a] = dist[v] + 1;
-                que.push(v * a);
-            }
-        }
-
-        if(v >= 10 and v % 10 != 0) {
-            int v = (v % 10) * m + v / 10;
-            if(v < m) {
-                
-            }
-        }
-    }
+    
 
     return 0;
 }
