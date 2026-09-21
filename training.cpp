@@ -45,42 +45,19 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, m, k, x, y;
-    cin >> n >> m >> k >> x >> y;
-    vl a(n), b(m);
-    rep(i, n) cin >> a[i];
-    rep(i, m) cin >> b[i];
-
-    sort(all(a));
-    sort(all(b));
-
-    int i = 0, j = 0;
-
-    while(i < n and j < m) {
-        if(a[i] >= b[j]) { // bの方が安い
-            if(b[j] %= k == 0) {
-                y -= b[j] / k;
-            }else {
-                y -= b[j] / k + 1;
-                x += k - b[j] % k;
-            }
-            j++;
-        }else {
-            
-        }
-        if(y == 0 or j == m) { // もしk券ない
-            while(i < n and x > 0) { // 1枚券頑張る
-                if(x >= a[i]) {
-                    x -= a[i];
-                    i ++;
-                } 
-            }
-        }else {
-
-        }
+    ll n, x; cin >> n >> x;
+    vl a(n), b(n), sum(n);
+    rep(i, n) {
+        cin >> a[i] >> b[i];
+        if(i == 0) sum[i] = a[i] + b[i];
+        else sum[i] = sum[i-1] + a[i] + b[i];
     }
 
-    cout << i + j << endl;
+    ll ans = INF;
+    rep(i, min(n, x)) {
+        ans = min(ans, sum[i] + (x - i - 1) * b[i]);
+    }
+    cout << ans << endl;
 
     return 0;
 }
