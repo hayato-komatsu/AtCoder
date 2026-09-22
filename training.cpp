@@ -45,17 +45,21 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, x; cin >> n >> x;
-    vl a(n), b(n), sum(n);
-    rep(i, n) {
-        cin >> a[i] >> b[i];
-        if(i == 0) sum[i] = a[i] + b[i];
-        else sum[i] = sum[i-1] + a[i] + b[i];
-    }
+    string s; cin >> s;
+    string t = "atcoder";
+    int n = s.size();
+    map<char, int> mp;
+    rep(i, n) mp[t[i]] = i;
 
-    ll ans = INF;
-    rep(i, min(n, x)) {
-        ans = min(ans, sum[i] + (x - i - 1) * b[i]);
+    int ans = 0;
+
+    rep(i, n) {
+        rep(j, n-1-i) {
+            if(mp[s[j]] > mp[s[j+1]]) {
+                swap(s[j], s[j+1]);
+                ans ++;
+            }
+        }
     }
     cout << ans << endl;
 
