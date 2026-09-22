@@ -25,7 +25,7 @@ using vvb = vector<vb>;
 const ll INF = 1LL << 60;
 
 // 近傍配列
-const int dr[] = {-1, 1, 0, 0, -1, -1, 1, 1};
+const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
@@ -45,23 +45,32 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    string s; cin >> s;
-    string t = "atcoder";
-    int n = s.size();
-    map<char, int> mp;
-    rep(i, n) mp[t[i]] = i;
+    ll n, m; cin >> n >> m;
+    vvl dp(n+1, vl(n+1, -1));
 
-    int ans = 0;
+    dp[1][1] = 0;
 
-    rep(i, n) {
-        rep(j, n-1-i) {
-            if(mp[s[j]] > mp[s[j+1]]) {
-                swap(s[j], s[j+1]);
-                ans ++;
+    rep3(i, 1, n+1) {
+        rep3(j, 1, n+1) {
+            rep3(dx, 1, sqrt(m) + 1) {
+                ll dy = round(sqrt(m-dx*dx));
+                if(dx*dx+dy*dy != m) continue;
+                rep3(k, 4, 9) {
+                    int nr = i + dx * dr[k];
+                    int nc = j ; dy * dc[k];
+                    if(inside(nr, nc, n+1, n+1)) {
+                        dp[nr][nc] = min(dp[nr][nc], dp[i][j] + 1);
+                    }
+                }
             }
         }
     }
-    cout << ans << endl;
+
+    rep3(i, 1, n+1) {
+        rep3(j, 1, n+1) {
+            cout << dp[i][j] << " ";
+        }cout << endl;
+    }
 
     return 0;
 }
