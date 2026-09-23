@@ -45,32 +45,25 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vvl dp(n+1, vl(n+1, -1));
+    int n; cin >> n;
+    string s; cin >> s;
 
-    dp[1][1] = 0;
+    ll ans = 0;
+    ll mod = 1e9 + 7;
 
-    rep3(i, 1, n+1) {
-        rep3(j, 1, n+1) {
-            rep3(dx, 1, sqrt(m) + 1) {
-                ll dy = round(sqrt(m-dx*dx));
-                if(dx*dx+dy*dy != m) continue;
-                rep3(k, 4, 9) {
-                    int nr = i + dx * dr[k];
-                    int nc = j ; dy * dc[k];
-                    if(inside(nr, nc, n+1, n+1)) {
-                        dp[nr][nc] = min(dp[nr][nc], dp[i][j] + 1);
-                    }
-                }
+    vl dp(8);
+    dp[0] = 1;
+    string t = "atcoder";
+
+    rep(i, n) {
+        rep(j, 7) {
+            if(s[i] == t[j]) {
+                dp[j + 1] += dp[j];
+                dp[j + 1] %= mod;
             }
         }
     }
-
-    rep3(i, 1, n+1) {
-        rep3(j, 1, n+1) {
-            cout << dp[i][j] << " ";
-        }cout << endl;
-    }
+    cout << dp[7] << endl;
 
     return 0;
 }

@@ -75,4 +75,7 @@ cout << *min_element(v.begin(), v.end()) << endl;
 
 // 好きな値、個数で上書き
 v.assign(n, 2);
+
+// 全ての要素を x に初期化
+fill(v.begin(), v.end(), x);
 ```
