@@ -51,7 +51,18 @@ int main() {
     ll n, k, d; cin >> n >> k >> d;
     vl a(n);
     rep(i, n) cin >> a[i];
-    vvvl dp(n, vvl(n, vl(d, -1)));
+    vvvl dp(n+1, vvl(k+1, vl(d+1, -1)));
+
+    dp[0][0][0] = 0;
+
+    rep(i, n) {
+        rep(j, k) {
+            rep(l, d) {
+                dp[i+1][j][l] = max(dp[i+1][j][l], dp[i-1][j][l]);
+                dp[i][j][(l+a[i])%d] = max(dp[i][j][(l+a[i])%d], dp[i-1][j-1][l] + a[i]);
+            }
+        }
+    }
 
     return 0;
 }
