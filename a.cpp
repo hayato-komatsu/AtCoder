@@ -1,14 +1,18 @@
 #include <bits/stdc++.h>
 #include <atcoder/all>
 using namespace std;
+using namespace atcoder;
 using ll = long long;
+using ld = long double;
 using pii = pair<int, int>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vvvl = vector<vvl>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
+using vs = vector<string>;
 
 #define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -24,7 +28,7 @@ using vvb = vector<vb>;
 const ll INF = 1LL << 60;
 
 // 近傍配列
-const int dr[] = {-1, 1, 0, 0, -1, -1, 1, 1};
+const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
@@ -43,44 +47,18 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
-struct UnionFind { // UnionFind
-    vector<int> par, siz;
-
-    UnionFind(int n) : par(n, -1), siz(n, 1) {}
-
-    // 根を求める
-    int root(int x) {
-        if (par[x] == -1) return x;
-        return par[x] = root(par[x]); // 経路圧縮
-    }
-
-    // x と y が同じグループに属するかどうか (根が一致するかどうか)
-    bool issame(int x, int y) {
-        return root(x) == root(y);
-    }
-
-    // x を含むグループと y を含むグループを併合する
-    bool unite(int x, int y) {
-        int rx = root(x), ry = root(y);
-        if (rx == ry) return false; // すでに同じグループ
-        // union by size
-        if (siz[rx] < siz[ry]) swap(rx, ry);
-        par[ry] = rx;
-        siz[rx] += siz[ry];
-        return true;
-    }
-};
-
 int main(){
-    string s; cin >> s;
+    string s;
+    s = "BYRBYR";
 
-    int n = s.size();
+    char c; cin >> c;
 
-    rep(i, n) {
-        cout << s[i];
-        if(i != n-1) cout << 'o';
+    rep(i, s.size()) {
+        if(s[i] == c) {
+            cout << s[i+1] << endl;
+            break;
+        }
     }
-    cout << endl;
 
     return 0;
 }

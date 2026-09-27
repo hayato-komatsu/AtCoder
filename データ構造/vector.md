@@ -1,23 +1,23 @@
 # vector
-
-- 要素をあとから追加できる可変長配列。
+- 要素をあとから追加できる可変長配列
 
 ### 宣言・初期化
 ```C++
 #include <vector>
 
-// 型とサイズを指定。最初は全て 0 が入っている。
+// 型とサイズを指定。最初は全て 0 が入っている
 vector<int> v(n); 
 
-// 中身を書いても良い。
+// 中身を書いても良い
 vector<int> v = {1, 2, 3, 4, 5}; 
 
-// サイズ未指定の場合、何も入っていない。
+// サイズ未指定の場合、何も入っていない
 vector<string> v; 
 
-// 行列も定義可能。
+// 行列も定義可能
 vector<vector<int>> v(n, vector<int>(n));
 vector<vector<int>> v(n, vector<int>(n, 99)); // 全成分 99 で初期化できる
+vector<vector<vector<int>>> v(n, vector<vector<int>>(n, vector<int>(n, val)));
 ```
 
 ### 要素の追加

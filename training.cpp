@@ -3,13 +3,16 @@
 using namespace std;
 using namespace atcoder;
 using ll = long long;
+using ld = long double;
 using pii = pair<int, int>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vvvl = vector<vvl>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
+using vs = vector<string>;
 
 #define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -45,27 +48,10 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl a(m), b(m), count(n);
-    vvl g(n, vl(n));
-    rep(i, m) {
-        cin >> a[i] >> b[i];
-        a[i]--;
-        b[i]--;
-        g[a[i]][b[i]] ++;
-        g[b[i]][a[i]] ++;
-        count[a[i]] ++;
-        count[b[i]] ++;
-    }
-
-    ll ans = 0;
-    rep(i, n) {
-        if(count[a[0]] + count[i] - g[i][a[0]] - g[a[0]][i] == m) ans ++;
-        if(count[b[0]] + count[i] - g[i][b[0]] - g[b[0]][i] == m) ans ++;
-    }
-
-    cout << ans << endl;
-
+    ll n, k, d; cin >> n >> k >> d;
+    vl a(n);
+    rep(i, n) cin >> a[i];
+    vvvl dp(n, vvl(n, vl(d, -1)));
 
     return 0;
 }
