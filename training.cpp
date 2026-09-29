@@ -48,21 +48,29 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, k, d; cin >> n >> k >> d;
-    vl a(n);
-    rep(i, n) cin >> a[i];
-    vvvl dp(n+1, vvl(k+1, vl(d+1, -1)));
+    ll n, x; cin >> n >> x;
+    vl a(n), b(n);
+    rep(i, n) cin >> a[i] >> b[i];
 
-    dp[0][0][0] = 0;
+    vvb dp(n+1, vb(x+1, false));
+    dp[0][0] = true;
 
     rep(i, n) {
-        rep(j, k) {
-            rep(l, d) {
-                dp[i+1][j][l] = max(dp[i+1][j][l], dp[i-1][j][l]);
-                dp[i][j][(l+a[i])%d] = max(dp[i][j][(l+a[i])%d], dp[i-1][j-1][l] + a[i]);
+        rep(j, x) {
+            if(dp[i][j]) {
+                rep(k, b[i] + 1) {
+                    ll next = j + a[i] * k;
+                    if(next == x) {
+                        yes;
+                        return 0;
+                    }else if(next < x) {
+                        dp[i+1][next] = true;
+                    }
+                }
             }
         }
     }
+    no;
 
     return 0;
 }
