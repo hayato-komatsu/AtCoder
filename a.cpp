@@ -48,17 +48,17 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    string s;
-    s = "BYRBYR";
-
-    char c; cin >> c;
-
-    rep(i, s.size()) {
-        if(s[i] == c) {
-            cout << s[i+1] << endl;
-            break;
-        }
+    int n, m; cin >> n >> m;
+    vi ans(n);
+    int idx = 0;
+    while(m != 0) {
+        ans[idx] ++;
+        m --;
+        idx ++;
+        if(idx == n) idx = 0;
+        if(m == 0) break;
     }
+    rep(i, n) cout << ans[i] << endl;
 
     return 0;
 }

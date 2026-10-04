@@ -48,25 +48,18 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    int n, d; cin >> n >> d;
-    vector<int> x(n);
-    rep(i, n) {
-        cin >> x[i];
-    }
+    int n, v; cin >> n >> v;
+    vi w(n);
+    rep(i, n) cin >> w[i];
 
-    set<int> st;
+    int ans = -1;
     rep(i, n) {
-        bool ok = true;
-        rep(j, n) {
-            if(i == j) continue;
-            if(abs(x[i] - x[j]) < d) ok = false;
+        rep3(j, i+1, n) {
+            rep3(k, j+1, n) {
+                if(i + j + k + 3 > v) continue;
+                ans = max(ans, w[i]+w[j]+w[k]);
+            }
         }
-        if(ok) st.insert(i+1);
     }
-
-    cout << st.size() << endl;
-
-    for(int x:st) cout << x << " ";
-    cout << endl;
-
+    cout << ans << endl;
 }

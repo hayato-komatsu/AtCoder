@@ -48,37 +48,29 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    int q; cin >> q;
-    string s, t; cin >> s >> t;
-    int ns = s.size();
-    int nt = t.size();
-
-    set<int> st;
-
-    rep(i, ns-nt+1) {
-        if(t == s.substr(i, nt)) {
-            st.insert(i); // t がある始まりのインデックス
+    int n, k; cin >> n >> k;
+    vi a(n), b(n);
+    rep(i, n) {
+        cin >> a[i];
+        b[i] = a[i];
+    }
+    sort(all(b));
+    int s = 0;
+    rep(i, n) {
+        if(a[i] != b[i]) {
+            s = i;
+            break;
+        }
+    }
+    int l = 0;
+    repr(i, n) {
+        if(a[i] != b[i]) {
+            l = i;
+            break;
         }
     }
 
-    while(q--) {
-        int l, r; cin >> l >> r;
-        l--;
-        r--;
+    if(l - s + 1 <= k) yes;
+    else no;
 
-        bool ok = false;
-        auto it1 = st.lower_bound(l); // 始まり
-        auto it2 = st.upper_bound(r);
-        while(1) {
-            if(it1 == st.end() or it1 == it2) break;
-            if(*it1 + nt - 1 <= r) {
-                ok = true;
-                break;
-            }
-            it1 ++;
-        }
-
-        if(ok) yes;
-        else no;
-    }
 }

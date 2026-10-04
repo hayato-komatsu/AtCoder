@@ -48,45 +48,29 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    // タイル以外のマスを塗りつぶすのに、時間がかかる
-    // 
-
     int n, q; cin >> n >> q;
-    set<int> st;
-    rep(i, n) st.insert(i);
-    vector<pii> type(q);
-    vector<char> ans(n, 'a');
-
+    vi l(q), r(q), x(q), ans(n), fix(n);
+    vector<pii> seg(q+1, {-1, -1});
     rep(i, q) {
-        cin >> type[i].first >> type[i].second;
-        int a = type[i].first;
-        int b = type[i].second;
+        cin >> l[i] >> r[i] >> x[i];
+        l[i] --;
+        r[i] --;
+        ans[l[i]] ++;
+        if(r[i] + 1< n) ans[r[i] + 1] --;
 
-        if(a == 1) {
-            if(st.count(b-1)) st.erase(b-1);
-            else st.insert(b);
+        int a = seg[x[i]].first;
+        int b = seg[x[i]].second;
+        if(a == -1 and b == -1) { // もしまだいれてないなら
+            seg[x[i]] = {l[i], r[i]};
+        }else { // 入っているなら、区間加算して、共通区間求めて引く
+            int nl = max(a, l[i]);
+            int nr = min(b, r[i]);
+            if(nr - nl < 0)
         }
     }
-
-    reverse(all(type));
-
-    rep(i, q) {
-        int a = type[i].first;
-        int b = type[i].second;
-
-        if(a == 1) {
-            if(st.count(b-1)) st.erase(b-1);
-        }else if(a == 2) {
-            for(int x : st) {
-                ans[x] = char(b);
-            }
-            st.clear();
-        }
+    rep(i, n-1) {
+        ans[i+1] += ans[i];
     }
-
-    rep(i, n) cout << ans[i];
-    cout << endl;
-
 
     return 0;
 }
