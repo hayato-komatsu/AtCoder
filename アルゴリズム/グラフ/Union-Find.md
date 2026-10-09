@@ -1,4 +1,5 @@
-# Union-Find(素集合データ構造)
+# Union-Find
+- 素集合データ構造
 - 複数の要素が「同じグループに属しているか」を高速に管理・判定するためのデータ構造
 - グラフの連結成分の管理や、閉路の検出に非常によく使われる
 
@@ -11,6 +12,7 @@
 | `uf.size(u)` | 頂点 $u$ の属するグループの要素数を返す |
 | `uf.groups()` | 各連結成分ごとに頂点をまとめたリスト（`vector<vector<int>>`）を返す |
 
+- `uf.merge(u, v)`, `uf.size(u)` の計算量は実質 $O(1)$ である
 
 ### C++での実装
 ```C++
@@ -39,10 +41,10 @@ int main() {
     cout << uf.leader(2) << "\n";  // グループの代表元番号
 
     // グループ一覧の取得
-    vector<vector<int>> g = uf.groups();
+    vvi g = uf.groups();
     cout << "グループ数: " << g.size() << "\n"; // 2
 
-    for (const auto& group : g) {
+    for (vi group : g) {
         cout << "[ ";
         for (int v : group) cout << v << " ";
         cout << "]\n";

@@ -48,45 +48,21 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    int n; cin >> n;
-    map<string, vs> g;
-    map<string, ll> indeg;
-    vs s(n), t(n);
-    set<string> st;
+    ll h, w; cin >> h >> w;
+    ll rs, cs, rt, ct;
+    cin >> rs >> cs >> rt >> ct;
+    vs s(h);
+    rep(i, h) cin >> s[i];
 
-    rep(i, n) {
-        cin >> s[i] >> t[i];
-        g[s[i]].push_back(t[i]);
-        indeg[t[i]] ++;
-        st.insert(s[i]);
-        st.insert(t[i]);
+    vvl grid(h+5, vl(w+5, INF));
+    deque<pair<ll, ll>> dq;
+
+    grid[rs][cs] = 0;
+    dq.push_back({rs, cs});
+
+    while(!dq.empty()) {
+        
     }
-
-    queue<string> que;
-    for(string str : st) {
-        if(indeg[str] == 0) que.push(str);
-    }
-
-    ll ans = 0;
-    while(!que.empty()) {
-        string v = que.front();
-        que.pop();
-        ans ++;
-
-        for(string next_v : g[v]) {
-            indeg[next_v] --;
-            if(indeg[next_v] == 0) {
-                que.push(next_v);
-            }
-        }
-    }
-
-    if(ans == st.size()) {
-        yes;
-    }else {
-        no;
-    }
-
 
     return 0;
 }
