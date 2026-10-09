@@ -47,22 +47,59 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
+struct state {
+    ll r;
+    ll c;
+    ll dir;
+};
+
 int main() {
     ll h, w; cin >> h >> w;
     ll rs, cs, rt, ct;
     cin >> rs >> cs >> rt >> ct;
+    rs --; cs --; rt --; ct --;
     vs s(h);
     rep(i, h) cin >> s[i];
 
-    vvl grid(h+5, vl(w+5, INF));
-    deque<pair<ll, ll>> dq;
+    vvvl dist(h+5, vvl(w+5, vl(4, INF)));
+    deque<state> dq;
 
-    grid[rs][cs] = 0;
-    dq.push_back({rs, cs});
+    rep(i, 4) {
+        dist[rs][cs][i] = 0;
+        dq.push_back({rs, cs, i});
+    }
 
     while(!dq.empty()) {
-        
+        auto v = dq.front();
+        dq.pop_front();
+
+        ll r = v.r;
+        ll c = v.c;
+        ll dir = v.dir;
+
+        rep(i, 4) {
+            ll nr = r + dr[i];
+            ll nc = c + dc[i];
+
+            if(!inside(nr, nc, h, w)) continue;
+            if(s[nr][nc] == '#') continue;
+
+            ll cost;
+            if(dir == i) cost = 0;
+            else cost = 1;
+
+            if(dist[nr][nc][i] > dist[r][c][dir] + cost) {
+                dist[nr][nc][i] = dist[r][c][dir] + cost;
+
+                if(cost == 0) dq.push_front({nr, nc, i});
+                else dq.push_back({nr, nc, i});
+            }
+        }
     }
+    ll ans = INF;
+    rep(i, 4) ans = min(ans, dist[rt][ct][i]);
+
+    cout << ans << endl;
 
     return 0;
 }
