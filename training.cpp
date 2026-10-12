@@ -64,18 +64,23 @@ void rotate(vector<string> &s) {
 
 int main() {
     ll n, k; cin >> n >> k;
-    ll mod = 1e9 + 7;
+    string s = to_string(n);
 
-    if(n == 1) {
-        cout << k % mod << endl;
-        return 0;
-    }
+    auto f = [&]() -> void {
+        ll base = 1;
+        ll res = 0;
+        for(ll i = s.size() - 1; i >= 0; --i) {
+            res += base * (s[i] - '0');
+            base *= 8;
+        }
 
-    ll ans = k*(k-1);
-
-    n -= 2;
-
-    while(n )
+        string ans = "";
+        if(res == 0) ans = "0";
+        while(res > 0) {
+            ans += res % 9;
+            res /= 9;
+        }
+    };
 
     return 0;
 }
