@@ -48,17 +48,15 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    int n, m; cin >> n >> m;
-    vi ans(n);
-    int idx = 0;
-    while(m != 0) {
-        ans[idx] ++;
-        m --;
-        idx ++;
-        if(idx == n) idx = 0;
-        if(m == 0) break;
+    int n; cin >> n;
+    int sum = 0;
+    vi a(n);
+    rep(i, n) {
+        cin >> a[i];
+        if(i % 2 == 0) sum += a[i];
     }
-    rep(i, n) cout << ans[i] << endl;
+
+    cout << sum << endl;
 
     return 0;
 }

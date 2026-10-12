@@ -48,29 +48,26 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    int n, k; cin >> n >> k;
-    vi a(n), b(n);
-    rep(i, n) {
-        cin >> a[i];
-        b[i] = a[i];
-    }
-    sort(all(b));
-    int s = 0;
-    rep(i, n) {
-        if(a[i] != b[i]) {
-            s = i;
-            break;
+    ll n, w; cin >> n >> w;
+    vl a(n), b(n);
+    rep(i, n) cin >> a[i] >> b[i];
+
+    ll ans = 0;
+
+    rep(i, (1 << n)) {
+        ll sum_w = 0;
+        ll sum_v = 0;
+        rep(j, n) {
+            if((i >> j) & 1) {
+                sum_w += b[j];
+                sum_v += a[j];
+            }
         }
-    }
-    int l = 0;
-    repr(i, n) {
-        if(a[i] != b[i]) {
-            l = i;
-            break;
-        }
+        if(sum_w > w) continue;
+        ans = max(ans, sum_v);
     }
 
-    if(l - s + 1 <= k) yes;
-    else no;
+    cout << ans << endl;
 
+    return 0;
 }

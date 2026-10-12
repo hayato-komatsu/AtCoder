@@ -48,18 +48,21 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    int n, v; cin >> n >> v;
-    vi w(n);
-    rep(i, n) cin >> w[i];
+    int n; cin >> n;
+    string s; cin >> s;
+    int ans = 0;
+    int sum = 0;
 
-    int ans = -1;
     rep(i, n) {
-        rep3(j, i+1, n) {
-            rep3(k, j+1, n) {
-                if(i + j + k + 3 > v) continue;
-                ans = max(ans, w[i]+w[j]+w[k]);
-            }
+        if(s[i] == 'R') {
+            sum ++;
+        }else {
+            sum = 0;
         }
+        ans = max(ans, sum);
     }
+
     cout << ans << endl;
+
+    return 0;
 }

@@ -7,6 +7,9 @@
 ```C++
 #include <set>
 set<int> st = {1, 2, 3, 4, 5};
+
+// 降順にしたい場合
+set<int, greater<int>> st;
 ```
 
 ### 要素の追加・削除

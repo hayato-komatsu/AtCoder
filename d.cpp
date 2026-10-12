@@ -48,29 +48,30 @@ void rotate(vector<string> &s) {
 }
 
 int main(){
-    int n, q; cin >> n >> q;
-    vi l(q), r(q), x(q), ans(n), fix(n);
-    vector<pii> seg(q+1, {-1, -1});
-    rep(i, q) {
-        cin >> l[i] >> r[i] >> x[i];
-        l[i] --;
-        r[i] --;
-        ans[l[i]] ++;
-        if(r[i] + 1< n) ans[r[i] + 1] --;
+    ll n, q; cin >> n >> q;
+    vl l(n), r(n), suml(n), sumr(n);
+    l[0] = INF; r[n-1] = INF;
+    rep3(i, 1, n) cin >> l[i];
+    rep(i, n-1) cin >> r[i];
 
-        int a = seg[x[i]].first;
-        int b = seg[x[i]].second;
-        if(a == -1 and b == -1) { // もしまだいれてないなら
-            seg[x[i]] = {l[i], r[i]};
-        }else { // 入っているなら、区間加算して、共通区間求めて引く
-            int nl = max(a, l[i]);
-            int nr = min(b, r[i]);
-            if(nr - nl < 0)
+    suml[n-1] = l[n-1]; sumr[0] = r[0];
+    rep3(i, 1, n) sumr[i] = min(r[i], sumr[i-1]);
+    for(ll i = n-2; i >= 0; --i) suml[i] = min(l[i], suml[i+1]);
+
+    while(q--) {
+        ll s, t; cin >> s >> t;
+        s--; t--;
+        ll ans;
+
+        if(t < s) {
+            ans = min(l[s], r[s] + suml[s]);
+        }else{
+            ans = min(r[s], l[s] + sumr[s]);
         }
+
+        cout << ans << endl;
     }
-    rep(i, n-1) {
-        ans[i+1] += ans[i];
-    }
+    
 
     return 0;
 }
