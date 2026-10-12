@@ -63,24 +63,7 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, k; cin >> n >> k;
-    string s = to_string(n);
-
-    auto f = [&]() -> void {
-        ll base = 1;
-        ll res = 0;
-        for(ll i = s.size() - 1; i >= 0; --i) {
-            res += base * (s[i] - '0');
-            base *= 8;
-        }
-
-        string ans = "";
-        if(res == 0) ans = "0";
-        while(res > 0) {
-            ans += res % 9;
-            res /= 9;
-        }
-    };
+    
 
     return 0;
 }
