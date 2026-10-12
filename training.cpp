@@ -63,7 +63,23 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    
+    ll n, m; cin >> n >> m;
+    dsu uf(n);
+    vl a(m), c(m);
+    vector<char> b(m), d(m);
+    ll x = 0, y;
+
+    rep(i, m) {
+        cin >> a[i] >> b[i] >> c[i] >> d[i];
+        a[i] --;
+        c[i] --;
+        if(uf.same(a[i], c[i])) x ++;
+        else uf.merge(a[i], c[i]);
+    }
+
+    y = uf.groups().size() - x;
+
+    cout << x << " " << y << endl;
 
     return 0;
 }
