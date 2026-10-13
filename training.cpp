@@ -17,6 +17,7 @@ using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
+using mint = modint998244353;
 
 #define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -64,22 +65,31 @@ void rotate(vector<string> &s) {
 
 int main() {
     ll n, m; cin >> n >> m;
-    dsu uf(n);
-    vl a(m), c(m);
-    vector<char> b(m), d(m);
-    ll x = 0, y;
+    vl a(n), b(m);
+    ll mod = 998244353;
+    rep(i, n) cin >> a[i];
+    rep(i, m) cin >> b[i];
+    
+    sort(all(a));
+    sort(all(b));
 
-    rep(i, m) {
-        cin >> a[i] >> b[i] >> c[i] >> d[i];
-        a[i] --;
-        c[i] --;
-        if(uf.same(a[i], c[i])) x ++;
-        else uf.merge(a[i], c[i]);
+    ll ans = 0;
+
+    rep(i, n) {
+        auto it = lower_bound(all(b), a[i]);
+        ll cnt = it - b.begin(); // a[i] より小さい数字の個数
+        ans += cnt * a[i] - (m - cnt) * a[i];
+        ans = (ans % mod + mod) % mod;
     }
 
-    y = uf.groups().size() - x;
+    rep(i, m) {
+        auto it = upper_bound(all(a), b[i]);
+        ll cnt = it - a.begin(); // a[i] より小さい数字の個数
+        ans += cnt * b[i] - (n - cnt) * b[i];
+        ans = (ans % mod + mod) % mod;
+    }
 
-    cout << x << " " << y << endl;
+    cout << ans << endl;
 
     return 0;
 }
