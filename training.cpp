@@ -64,32 +64,34 @@ void rotate(vector<string> &s) {
 }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl a(n), b(m);
-    ll mod = 998244353;
-    rep(i, n) cin >> a[i];
-    rep(i, m) cin >> b[i];
-    
-    sort(all(a));
-    sort(all(b));
+    ll n, d; cin >> n >> d;
+    vl x(n), y(n);
+    rep(i, n) cin >> x[i] >> y[i];
 
-    ll ans = 0;
+    queue<ll> que;
+    vb seen(n, false);
+
+    que.push(0);
+    seen[0] = true;
+
+    while(!que.empty()) {
+        ll v = que.front();
+        que.pop();
+
+        rep(i, n) {
+            if(seen[i]) continue;
+            ll dist = (x[v]-x[i])*(x[v]-x[i]) + (y[v]-y[i])*(y[v]-y[i]);
+            if(dist <= d*d) {
+                que.push(i);
+                seen[i] = true;
+            }
+        }
+    }
 
     rep(i, n) {
-        auto it = lower_bound(all(b), a[i]);
-        ll cnt = it - b.begin(); // a[i] より小さい数字の個数
-        ans += cnt * a[i] - (m - cnt) * a[i];
-        ans = (ans % mod + mod) % mod;
+        if(seen[i]) yes;
+        else no;
     }
-
-    rep(i, m) {
-        auto it = upper_bound(all(a), b[i]);
-        ll cnt = it - a.begin(); // a[i] より小さい数字の個数
-        ans += cnt * b[i] - (n - cnt) * b[i];
-        ans = (ans % mod + mod) % mod;
-    }
-
-    cout << ans << endl;
 
     return 0;
 }
