@@ -69,29 +69,22 @@ ll normll(ll a, ll b) { return a * a + b * b;}
 
 
 int main() {
-    ll n; cin >> n;
-    vl t(n);
-    ll sum = 0;
-    rep(i, n) {
-        cin >> t[i];
-        sum += t[i];
+    ll r, x, y;
+    cin >> r >> x >> y;
+
+    ll d = normll(x, y);
+    if(d < r*r) {
+        cout << 2 << endl;
+        return 0;
     }
-
-    bitset<100001> dp(0);
-    dp[0] = 1; // 0分は可能
-
-    rep(i, n) dp |= (dp << t[i]);
-
-    ll diff = INF;
-    ll ans;
-    rep(i, 100001) {
-        if(dp[i] and abs(i * 2 - sum) < diff) {
-            diff = abs(i * 2 - sum);
-            ans = i;
-        }
+    ll ans = 0;
+    ll nd = 0;
+    while(1) {
+        ans ++;
+        nd += r;
+        if(nd*nd >= d) break;
     }
-
-    cout << max(ans, sum - ans) << endl;
+    cout << ans << endl;
 
     return 0;
 }
