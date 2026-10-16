@@ -63,35 +63,35 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
+double normd(double a, double b) { return a * a + b * b;}
+
+ll normll(ll a, ll b) { return a * a + b * b;}
+
+
 int main() {
-    ll n, d; cin >> n >> d;
-    vl x(n), y(n);
-    rep(i, n) cin >> x[i] >> y[i];
+    ll n; cin >> n;
+    vl t(n);
+    ll sum = 0;
+    rep(i, n) {
+        cin >> t[i];
+        sum += t[i];
+    }
 
-    queue<ll> que;
-    vb seen(n, false);
+    bitset<100001> dp(0);
+    dp[0] = 1; // 0分は可能
 
-    que.push(0);
-    seen[0] = true;
+    rep(i, n) dp |= (dp << t[i]);
 
-    while(!que.empty()) {
-        ll v = que.front();
-        que.pop();
-
-        rep(i, n) {
-            if(seen[i]) continue;
-            ll dist = (x[v]-x[i])*(x[v]-x[i]) + (y[v]-y[i])*(y[v]-y[i]);
-            if(dist <= d*d) {
-                que.push(i);
-                seen[i] = true;
-            }
+    ll diff = INF;
+    ll ans;
+    rep(i, 100001) {
+        if(dp[i] and abs(i * 2 - sum) < diff) {
+            diff = abs(i * 2 - sum);
+            ans = i;
         }
     }
 
-    rep(i, n) {
-        if(seen[i]) yes;
-        else no;
-    }
+    cout << max(ans, sum - ans) << endl;
 
     return 0;
 }
