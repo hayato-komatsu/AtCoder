@@ -69,22 +69,19 @@ ll normll(ll a, ll b) { return a * a + b * b;}
 
 
 int main() {
-    ll r, x, y;
-    cin >> r >> x >> y;
+    ll n; cin >> n;
+    vd a(n), b(n);
+    vector<pair<double, ll>> ans;
+    rep(i, n) {
+        cin >> a[i] >> b[i];
+        ans.push_back({a[i] / (a[i] + b[i]), i + 1});
+    }
 
-    ll d = normll(x, y);
-    if(d < r*r) {
-        cout << 2 << endl;
-        return 0;
-    }
-    ll ans = 0;
-    ll nd = 0;
-    while(1) {
-        ans ++;
-        nd += r;
-        if(nd*nd >= d) break;
-    }
-    cout << ans << endl;
+    sort(all(ans));
+
+    rep(i, n) cout << ans[i].second << " ";
+    cout << endl;
+
 
     return 0;
 }
