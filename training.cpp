@@ -69,19 +69,56 @@ ll normll(ll a, ll b) { return a * a + b * b;}
 
 
 int main() {
-    ll n; cin >> n;
-    vd a(n), b(n);
-    vector<pair<double, ll>> ans;
-    rep(i, n) {
-        cin >> a[i] >> b[i];
-        ans.push_back({a[i] / (a[i] + b[i]), i + 1});
+    ll h, w; cin >> h >> w;
+    vs a(h);
+    rep(i, h) cin >> a[i];
+
+    vvl dist(h, vl(w, -1));
+    queue<pll> que;
+    set<pll> st1, st2;
+
+    ll gr, gc;
+    rep(i, h) {
+        rep(j, w) {
+            if(a[i][j] == 'S') {
+                dist[i][j] = 0;
+                que.push({i, j});
+            }else if(a[i][j] == 'o') {
+                st1.insert({i, j});
+            }else if(a[i][j] == 'x') {
+                st2.insert({i, j});
+            }else if(a[i][j] == 'G') {
+                gr = i;
+                gc = j;
+            }
+        }
     }
 
-    sort(all(ans));
+    bool f = true;
 
-    rep(i, n) cout << ans[i].second << " ";
-    cout << endl;
+    while(!que.empty()) {
+        auto [r, c] = que.front();
+        que.pop();
 
+        if(a[r][c] == '?') f = !f;
+
+        rep(i, 4) {
+            ll nr = r + dr[i];
+            ll nc = c + dc[i];
+
+            if(!inside(nr, nc, h, w)) continue;
+            if(a[nr][nc] == '#') continue;
+            if(f) if(st2.count({nr, nc})) continue;
+            else {
+                if(st1.count({nr, nc})) continue;
+            }
+01
+            dist[nr][nc] = dist[r][c] + 1;
+            que.push({nr, nc});
+        }
+    }
+
+    cout << dist[gr][gc] << endl;
 
     return 0;
 }

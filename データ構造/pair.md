@@ -13,6 +13,11 @@ p = {"Apple", 22}; // {} で囲む
 
 cout << p.first << endl; // Apple
 cout << p.second << endl; // 22
+
+auto [i, j] = p;
+
+cout << i << endl; // Apple
+cout << j << endl; // 22
 ```
 
 ### 応用
