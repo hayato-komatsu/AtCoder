@@ -5,14 +5,19 @@ using namespace atcoder;
 using ll = long long;
 using ld = long double;
 using pii = pair<int, int>;
+using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vd = vector<double>;
+using vld = vector<ld>;
 using vvvl = vector<vvl>;
+using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
+using mint = modint998244353;
 
 #define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -31,6 +36,19 @@ const ll INF = 1LL << 60;
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
+void showvl(vl &v) {
+    ll n = v.size();
+    cout << endl;
+    rep(i, n) cout << v[i] << " ";
+    cout << endl;
+}
+
+void showvvl(vvl &v) {
+    ll n = v.size();
+    cout << endl;
+    rep(i, n) showvl(v[i]);
+}
+
 bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
@@ -47,16 +65,14 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
-int main(){
-    int n; cin >> n;
-    int sum = 0;
-    vi a(n);
-    rep(i, n) {
-        cin >> a[i];
-        if(i % 2 == 0) sum += a[i];
-    }
+double normd(double a, double b) { return a * a + b * b; }
 
-    cout << sum << endl;
+ll normll(ll a, ll b) { return a * a + b * b; }
+
+int main() {
+    int a, b; cin >> a >> b;
+    if(a + b < 10) cout << 1 << endl;
+    else cout << 2 << endl;
 
     return 0;
 }

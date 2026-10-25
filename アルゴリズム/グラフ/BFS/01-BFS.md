@@ -22,7 +22,7 @@
 struct edge {
     int to;
     int cost;
-}
+};
 
 int main() {
     int n = 4; // 頂点の数

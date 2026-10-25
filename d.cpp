@@ -5,14 +5,19 @@ using namespace atcoder;
 using ll = long long;
 using ld = long double;
 using pii = pair<int, int>;
+using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vd = vector<double>;
+using vld = vector<ld>;
 using vvvl = vector<vvl>;
+using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
+using mint = modint998244353;
 
 #define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -31,6 +36,19 @@ const ll INF = 1LL << 60;
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
+void showvl(vl &v) {
+    ll n = v.size();
+    cout << endl;
+    rep(i, n) cout << v[i] << " ";
+    cout << endl;
+}
+
+void showvvl(vvl &v) {
+    ll n = v.size();
+    cout << endl;
+    rep(i, n) showvl(v[i]);
+}
+
 bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
@@ -47,31 +65,61 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
-int main(){
-    ll n, q; cin >> n >> q;
-    vl l(n), r(n), suml(n), sumr(n);
-    l[0] = INF; r[n-1] = INF;
-    rep3(i, 1, n) cin >> l[i];
-    rep(i, n-1) cin >> r[i];
+double normd(double a, double b) { return a * a + b * b; }
 
-    suml[n-1] = l[n-1]; sumr[0] = r[0];
-    rep3(i, 1, n) sumr[i] = min(r[i], sumr[i-1]);
-    for(ll i = n-2; i >= 0; --i) suml[i] = min(l[i], suml[i+1]);
+ll normll(ll a, ll b) { return a * a + b * b; }
 
-    while(q--) {
-        ll s, t; cin >> s >> t;
-        s--; t--;
-        ll ans;
+struct edge {
+    ll to;
+    ll cost;
+};
 
-        if(t < s) {
-            ans = min(l[s], r[s] + suml[s]);
-        }else{
-            ans = min(r[s], l[s] + sumr[s]);
-        }
+int main() {
+    ll n, m, s, t;
+    cin >> n >> m >> s >> t;
+    s--; t--;
 
-        cout << ans << endl;
+    vector<vector<edge>> g(n);
+    vl a(m), b(m);
+    rep(i, m) {
+        cin >> a[i] >> b[i];
+        a[i]--;
+        b[i]--;
+        g[a[i]].push_back({b[i], 1});
     }
-    
+
+    rep(i, n) {
+        sort(all(g[i]), [](const edge& a, const edge& b) {
+            return a.to < b.to;
+        });
+        if(g[i].size() != 0) g[i][0].cost = 0;
+    }
+
+    vl dist(n, INF);
+    dist[s] = 0;
+    deque<ll> dq;
+    dq.push_back(s);
+
+    while(!dq.empty()) {
+        ll v = dq.front();
+        dq.pop_front();
+
+        for(auto e : g[v]) {
+            ll nv = e.to;
+            ll cost = e.cost;
+
+            if(dist[nv] > dist[v] + cost) {
+                dist[nv] = dist[v] + cost;
+
+                if(cost == 0) dq.push_front(nv);
+                else dq.push_back(nv);
+            }
+        }
+    }
+
+    if(dist[t] == INF) cout << -1 << endl;
+    else cout << dist[t] << endl;
+
 
     return 0;
 }

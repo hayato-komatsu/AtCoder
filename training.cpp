@@ -69,56 +69,35 @@ ll normll(ll a, ll b) { return a * a + b * b;}
 
 
 int main() {
-    ll h, w; cin >> h >> w;
-    vs a(h);
-    rep(i, h) cin >> a[i];
+    ll t; cin >> t;
 
-    vvl dist(h, vl(w, -1));
-    queue<pll> que;
-    set<pll> st1, st2;
+    while(t--) {
+        ll n, m; cin >> n >> m;
+        vl a(n), b(n);
+        multiset<ll> ms;
+        rep(i, n) {
+            cin >> a[i] >> b[i];
+            a[i] %= m;
+            b[i] %= m;
+            ms.insert(b[i]);
+        }
 
-    ll gr, gc;
-    rep(i, h) {
-        rep(j, w) {
-            if(a[i][j] == 'S') {
-                dist[i][j] = 0;
-                que.push({i, j});
-            }else if(a[i][j] == 'o') {
-                st1.insert({i, j});
-            }else if(a[i][j] == 'x') {
-                st2.insert({i, j});
-            }else if(a[i][j] == 'G') {
-                gr = i;
-                gc = j;
+        ll ans = 0;
+
+        rep(i, n) {
+            auto it = ms.lower_bound(m - a[i]);
+            if(it == ms.end()) {
+                ans += (a[i] + *ms.begin()) % m;
+                ms.erase(ms.begin());
+            }else {
+                ans += (a[i] + *it) % m;
+                ms.erase(it);
             }
         }
+
+        cout << ans << endl;
     }
 
-    bool f = true;
-
-    while(!que.empty()) {
-        auto [r, c] = que.front();
-        que.pop();
-
-        if(a[r][c] == '?') f = !f;
-
-        rep(i, 4) {
-            ll nr = r + dr[i];
-            ll nc = c + dc[i];
-
-            if(!inside(nr, nc, h, w)) continue;
-            if(a[nr][nc] == '#') continue;
-            if(f) if(st2.count({nr, nc})) continue;
-            else {
-                if(st1.count({nr, nc})) continue;
-            }
-01
-            dist[nr][nc] = dist[r][c] + 1;
-            que.push({nr, nc});
-        }
-    }
-
-    cout << dist[gr][gc] << endl;
 
     return 0;
 }
