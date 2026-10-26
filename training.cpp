@@ -67,37 +67,24 @@ double normd(double a, double b) { return a * a + b * b;}
 
 ll normll(ll a, ll b) { return a * a + b * b;}
 
-
 int main() {
-    ll t; cin >> t;
+    // 10進数の回文を先に列挙
+    vs ten;
+    auto dfs = [&](auto self, string s) -> void {
+        ll n = s.size();
+        if(n > 12) return;
+        rep3(i, 1, 10) ten.push_back(s + to_string(i) + s);
 
-    while(t--) {
-        ll n, m; cin >> n >> m;
-        vl a(n), b(n);
-        multiset<ll> ms;
-        rep(i, n) {
-            cin >> a[i] >> b[i];
-            a[i] %= m;
-            b[i] %= m;
-            ms.insert(b[i]);
-        }
-
-        ll ans = 0;
-
-        rep(i, n) {
-            auto it = ms.lower_bound(m - a[i]);
-            if(it == ms.end()) {
-                ans += (a[i] + *ms.begin()) % m;
-                ms.erase(ms.begin());
-            }else {
-                ans += (a[i] + *it) % m;
-                ms.erase(it);
+        if(n == 0) {
+            rep(i, 10) {
+                ten.push_back(to_string(i));
+                
+            }
+            rep3(i, 1, 10) {
+                self(self, to_string(i) + to_string(i));
             }
         }
-
-        cout << ans << endl;
     }
-
 
     return 0;
 }
