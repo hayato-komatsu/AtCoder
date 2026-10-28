@@ -4,6 +4,7 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
+using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
@@ -68,23 +69,25 @@ double normd(double a, double b) { return a * a + b * b;}
 ll normll(ll a, ll b) { return a * a + b * b;}
 
 int main() {
-    // 10進数の回文を先に列挙
-    vs ten;
-    auto dfs = [&](auto self, string s) -> void {
-        ll n = s.size();
-        if(n > 12) return;
-        rep3(i, 1, 10) ten.push_back(s + to_string(i) + s);
+    ll n; cin >> n;
+    vl x(n), y(n);
+    rep(i, n) cin >> x[i] >> y[i];
+    vvl dp(n + 1, vl(2, -1));
+    dp[0][0] = 0;
 
-        if(n == 0) {
-            rep(i, 10) {
-                ten.push_back(to_string(i));
-                
-            }
-            rep3(i, 1, 10) {
-                self(self, to_string(i) + to_string(i));
-            }
+    rep(i, n) {
+        rep(j, 2) {
+            dp[i+1][j] = max(dp[i+1][j], dp[i][j]); // 下げてもらう場合
+            // 食べる場合
+            ll nj = j + x[i] * 2 - 1;
+            if(nj < 0) nj = 0;
+            else if(nj > 1) continue;
+
+            dp[i+1][nj] = max(dp[i+1][nj], dp[i][j] + y[i]);
         }
     }
+
+    cout << max(dp[n][0], dp[n][1]) << endl;
 
     return 0;
 }
