@@ -66,20 +66,21 @@ void rotate(vector<string> &s) {
 double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
+
+
 int main() {
-    ll t; cin >> t;
+    ll h, w;
+    cin >> h >> w;
+    vs s(h);
+    rep(i, h) cin >> s[i];
 
-    while(t--) {
-        ll n;
-        string s;
-        cin >> n >> s;
+    queue<pll> que;
+    vvb seen(h, vb(w, false));
 
-        vl d(n);
-        rep(i, n) {
-            d[i] = (ll)(s[i] - 'a');
+    rep(i, h) {
+        rep(j, w) {
+            if(s[i][j] == 'E') que.push({i, j});
         }
-
-        
     }
 
     return 0;
