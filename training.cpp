@@ -66,22 +66,36 @@ void rotate(vector<string> &s) {
 double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
-
-
 int main() {
-    ll h, w;
-    cin >> h >> w;
-    vs s(h);
-    rep(i, h) cin >> s[i];
+    ll n, m; cin >> n >> m;
+    vl a(m), b(m), deg(n);
+    dsu uf(n);
+    rep(i, m) {
+        cin >> a[i] >> b[i];
+        uf.merge(a[i] - 1, b[i] - 1);
+        deg[a[i] - 1] ++;
+        deg[b[i] - 1] ++;
+    }
 
-    queue<pll> que;
-    vvb seen(h, vb(w, false));
+    if(n != m) {
+        no;
+        return 0;
+    }
 
-    rep(i, h) {
-        rep(j, w) {
-            if(s[i][j] == 'E') que.push({i, j});
+    rep(i, n) {
+        if(deg[i] != 2) {
+            no;
+            return 0;
         }
     }
+    
+    if(uf.groups().size() != 1) {
+        no;
+        return 0;
+    }
+
+    yes;
+    
 
     return 0;
 }
