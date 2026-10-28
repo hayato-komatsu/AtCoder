@@ -122,26 +122,3 @@ $$
 とすること
 
 でないと、githubで上手く表示されない
-
-### atcoder library
-- `includePath` の通し方
-1. VS Codeで `Ctrl + Shift + P` を押し、`C/C++: Edit Configurations (JSON) `を選択
-2. 以下の内容をコピペ
-```json
-{
-    "configurations": [
-        {
-            "name": "Linux",
-            "includePath": [
-                "${workspaceFolder}/**"
-            ],
-            "defines": [],
-            "compilerPath": "/mnt/c/opt/cling/cling_2020-11-05_ROOT-ubuntu2004/bin/clang-5.0",
-            "cStandard": "c11",
-            "cppStandard": "c++17",
-            "intelliSenseMode": "linux-clang-x64"
-        }
-    ],
-    "version": 4
-}
-```
