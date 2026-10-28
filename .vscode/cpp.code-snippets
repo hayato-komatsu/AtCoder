@@ -70,6 +70,7 @@
       "}",
       "",
       "double normd(double a, double b) { return a * a + b * b; }",
+      "",
       "ll normll(ll a, ll b) { return a * a + b * b; }",
       "",
       "int main() {",

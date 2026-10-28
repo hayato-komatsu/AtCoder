@@ -67,7 +67,20 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    
+    ll t; cin >> t;
+
+    while(t--) {
+        ll n;
+        string s;
+        cin >> n >> s;
+
+        vl d(n);
+        rep(i, n) {
+            d[i] = (ll)(s[i] - 'a');
+        }
+
+        
+    }
 
     return 0;
 }
