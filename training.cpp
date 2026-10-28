@@ -20,42 +20,41 @@ using vvb = vector<vb>;
 using vs = vector<string>;
 using mint = modint998244353;
 
-#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) v.begin(), v.end()
-#define rall(v) v.rbegin(), v.rend()
+#define all(v) (v).begin(), (v).end()
+#define rall(v) (v).rbegin(), (v).rend()
 
-#define yes cout << "Yes" << endl
-#define no cout << "No" << endl
+#define yes cout << "Yes" << "\n"
+#define no cout << "No" << "\n"
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列
+// 近傍配列 (上下左右、斜め)
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(vl &v) {
+void showvl(const vl &v) {
     ll n = v.size();
-    rep(i, n) cout << v[i] << " ";
-    cout << endl;
+    rep(i, n) cout << v[i] << (i + 1 == n ? "" : " ");
+    cout << "\n";
 }
 
-void showvvl(vvl &v) {
+void showvvl(const vvl &v) {
     ll n = v.size();
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+bool inside(int r, int c, int H, int W) {
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
-
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -64,30 +63,11 @@ void rotate(vector<string> &s) {
     s = ans;
 }
 
-double normd(double a, double b) { return a * a + b * b;}
-
-ll normll(ll a, ll b) { return a * a + b * b;}
+double normd(double a, double b) { return a * a + b * b; }
+ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl x(n), y(n);
-    rep(i, n) cin >> x[i] >> y[i];
-    vvl dp(n + 1, vl(2, -1));
-    dp[0][0] = 0;
-
-    rep(i, n) {
-        rep(j, 2) {
-            dp[i+1][j] = max(dp[i+1][j], dp[i][j]); // 下げてもらう場合
-            // 食べる場合
-            ll nj = j + x[i] * 2 - 1;
-            if(nj < 0) nj = 0;
-            else if(nj > 1) continue;
-
-            dp[i+1][nj] = max(dp[i+1][nj], dp[i][j] + y[i]);
-        }
-    }
-
-    cout << max(dp[n][0], dp[n][1]) << endl;
+    
 
     return 0;
 }
