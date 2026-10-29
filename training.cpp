@@ -67,35 +67,25 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl a(m), b(m), deg(n);
-    dsu uf(n);
-    rep(i, m) {
-        cin >> a[i] >> b[i];
-        uf.merge(a[i] - 1, b[i] - 1);
-        deg[a[i] - 1] ++;
-        deg[b[i] - 1] ++;
-    }
+    ll n; cin >> n;
+    string s; cin >> s;
+    vl pos;
 
-    if(n != m) {
-        no;
-        return 0;
-    }
-
+    ll cnt = 0;
     rep(i, n) {
-        if(deg[i] != 2) {
-            no;
-            return 0;
+        if(s[i] == '1') {
+            cnt ++;
+            pos.push_back(i);
         }
     }
-    
-    if(uf.groups().size() != 1) {
-        no;
-        return 0;
+    ll idx = cnt / 2;
+
+    ll ans = 0;
+    rep(i, pos.size()) {
+        ans += abs(pos[i] - pos[idx]) - abs(i - idx);
     }
 
-    yes;
-    
+    cout << ans << endl;
 
     return 0;
 }
