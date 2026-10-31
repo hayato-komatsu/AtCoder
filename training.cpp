@@ -64,41 +64,11 @@ void rotate(vector<string> &s) {
 }
 
 double normd(double a, double b) { return a * a + b * b; }
+
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m;
-    cin >> n >> m;
-    vl p(n), x(m), y(m), power(n, -1);
-    vvl g(n);
-    rep3(i, 1, n) {
-        cin >> p[i];
-        p[i] --;
-        g[p[i]].push_back(i);
-    }
-    rep(i, m) {
-        cin >> x[i] >> y[i];
-        x[i] --;
-        power[x[i]] = max(power[x[i]], y[i]);
-    }
-
-    queue<ll> que;
-    que.push(0);
-    ll ans = 1;
-
-    while(!que.empty()) {
-        ll v = que.front();
-        que.pop();
-
-        for(ll nv : g[v]) {
-            power[nv] = max(power[nv], power[v] - 1);
-            if(power[nv] == -1) continue;
-            ans ++;
-            que.push(nv);
-        }
-    }
-
-    cout << ans << endl;
+    
 
     return 0;
 }

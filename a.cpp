@@ -4,6 +4,7 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
+using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
@@ -19,44 +20,41 @@ using vvb = vector<vb>;
 using vs = vector<string>;
 using mint = modint998244353;
 
-#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) v.begin(), v.end()
-#define rall(v) v.rbegin(), v.rend()
+#define all(v) (v).begin(), (v).end()
+#define rall(v) (v).rbegin(), (v).rend()
 
-#define yes cout << "Yes" << endl
-#define no cout << "No" << endl
+#define yes cout << "Yes" << "\n"
+#define no cout << "No" << "\n"
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列
+// 近傍配列 (上下左右、斜め)
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(vl &v) {
+void showvl(const vl &v) {
     ll n = v.size();
-    cout << endl;
-    rep(i, n) cout << v[i] << " ";
-    cout << endl;
+    rep(i, n) cout << v[i] << (i + 1 == n ? "" : " ");
+    cout << "\n";
 }
 
-void showvvl(vvl &v) {
+void showvvl(const vvl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+bool inside(int r, int c, int H, int W) {
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
-
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -70,9 +68,15 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    int a, b; cin >> a >> b;
-    if(a + b < 10) cout << 1 << endl;
-    else cout << 2 << endl;
+    string s; cin >> s;
+
+    ll cnt = 0;
+    for(char c:s) {
+        if(c == 'o') cnt ++;
+    }
+
+    if(cnt % 2 == 1) cout << "odd" << endl;
+    else cout << "even" << endl;
 
     return 0;
 }
