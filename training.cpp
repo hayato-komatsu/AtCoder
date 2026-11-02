@@ -68,25 +68,34 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll q; cin >> q;
+    ll n, m; cin >> n >> m;
+    vl x(m), y(m);
+    vpll b;
+    vector<char> c(m);
+    rep(i, m) {
+        cin >> x[i] >> y[i] >> c[i];
 
-    vl sum;
-    sum.push_back(0);
-    ll i = 0;
-
-    while(q--) {
-        ll type; cin >> type;
-
-        if(type == 1) {
-            ll l; cin >> l;
-            sum.push_back(sum.back() + l);
-        }else if(type == 2) {
-            i ++;
-        }else if(type == 3) {
-            ll k; cin >> k;
-            cout << sum[k-1+i] - sum[i] << endl;
+        if(c[i] == 'B') {
+            b.push_back({x[i], y[i]});
         }
     }
+
+    sort(all(b));
+
+    rep(i, m) {
+        if(c[i] == 'W') {
+            ll ok = b.size();
+            ll ng = -1;
+
+            while(abs(ok - ng) > 1) {
+                ll mid = (ok + ng) / 2;
+
+                if(b[mid].)
+            }
+        }
+    }
+
+    yes;
     
     return 0;
 }
