@@ -68,23 +68,25 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m, k;
-    cin >> n >> m >> k;
+    ll q; cin >> q;
 
-    auto f = [&](ll x) -> bool {
-        if(x / n + x / m - 2*(x / lcm(n, m)) >= k) return true;
-        else return false;
-    };
+    vl sum;
+    sum.push_back(0);
+    ll i = 0;
 
-    ll ok = INF;
-    ll ng = -1;
-    while(abs(ok - ng) > 1) {
-        ll mid = (ok + ng) / 2;
-        if(f(mid)) ok = mid;
-        else ng = mid;
+    while(q--) {
+        ll type; cin >> type;
+
+        if(type == 1) {
+            ll l; cin >> l;
+            sum.push_back(sum.back() + l);
+        }else if(type == 2) {
+            i ++;
+        }else if(type == 3) {
+            ll k; cin >> k;
+            cout << sum[k-1+i] - sum[i] << endl;
+        }
     }
-
-    cout << ok << endl;
     
     return 0;
 }
