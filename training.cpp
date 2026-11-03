@@ -68,34 +68,13 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl x(m), y(m);
-    vpll b;
-    vector<char> c(m);
-    rep(i, m) {
-        cin >> x[i] >> y[i] >> c[i];
+    ll n; cin >> n;
+    vl a(n);
+    rep(i, n) cin >> a[i];
+    sort(all(a));
+    ll x = a[(n-1)/2];
 
-        if(c[i] == 'B') {
-            b.push_back({x[i], y[i]});
-        }
-    }
-
-    sort(all(b));
-
-    rep(i, m) {
-        if(c[i] == 'W') {
-            ll ok = b.size();
-            ll ng = -1;
-
-            while(abs(ok - ng) > 1) {
-                ll mid = (ok + ng) / 2;
-
-                if(b[mid].)
-            }
-        }
-    }
-
-    yes;
+    
     
     return 0;
 }

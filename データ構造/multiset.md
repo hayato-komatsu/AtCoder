@@ -56,6 +56,7 @@ cout << ms.count(x) << endl;
 ms.erase(ms.begin());
 
 // 最大値を削除
+ms.erase(*ms.rbegin());
 ms.erase(prev(ms.end())); // ms.end() の1つ手前を消す
 
 // ある値 x を全て消す
