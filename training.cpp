@@ -5,6 +5,7 @@ using namespace atcoder;
 using ll = long long;
 using ld = long double;
 using ull = unsigned long long;
+using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
@@ -14,11 +15,13 @@ using vvl = vector<vl>;
 using vd = vector<double>;
 using vld = vector<ld>;
 using vvvl = vector<vvl>;
+using vm = vector<mint>;
+using vvm = vector<vm>;
+using vvvm = vector<vvm>;
 using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
-using mint = modint998244353;
 
 #define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -68,13 +71,31 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl a(n);
-    rep(i, n) cin >> a[i];
-    sort(all(a));
-    ll x = a[(n-1)/2];
+    ll n, m, k;
+    cin >> n >> m >> k;
 
-    
-    
+    vvm dp(n, vm(m));
+
+    rep(j, m) dp[0][j] = 1;
+
+    rep(i, n-1) {
+        rep(j, m) {
+            if(dp[i][j] != 0) {
+                dp[i+1][0] += dp[i][j];
+                if(k != 0) {
+                    dp[i+1][max(j-k+1, 0LL)] -= dp[i][j];
+                    if(j + k < m) dp[i+1][j+k] += dp[i][j];
+                }
+            }
+        }
+
+        rep(j, m-1) dp[i+1][j+1] += dp[i+1][j];
+    }
+
+    mint ans = 0;
+    rep(j, m) ans += dp[n-1][j];
+
+    cout << ans.val() << endl;
+
     return 0;
 }
