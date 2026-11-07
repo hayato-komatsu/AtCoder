@@ -16,7 +16,7 @@ key と value をペアにして管理するデータ構造
 // 第一引数：key　第二引数：value
 map<string, int> a; // keyの昇順になっている
 
-map<string, int, greater<int>> a;  // keyの降順にもできる
+map<string, int, greater<string>> a;  // keyの降順にもできる
 
 // 2次元配列のように扱うことも可
 map<int, vector<int>> mp;

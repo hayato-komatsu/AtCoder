@@ -4,7 +4,6 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
-using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
@@ -20,41 +19,44 @@ using vvb = vector<vb>;
 using vs = vector<string>;
 using mint = modint998244353;
 
-#define rep(i, n) for (ll i = 0; i < (n); ++i)
+#define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) (v).begin(), (v).end()
-#define rall(v) (v).rbegin(), (v).rend()
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
 
-#define yes cout << "Yes" << "\n"
-#define no cout << "No" << "\n"
+#define yes cout << "Yes" << endl
+#define no cout << "No" << endl
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列 (上下左右、斜め)
+// 近傍配列
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(const vl &v) {
+void showvl(vl &v) {
     ll n = v.size();
-    rep(i, n) cout << v[i] << (i + 1 == n ? "" : " ");
-    cout << "\n";
+    cout << endl;
+    rep(i, n) cout << v[i] << " ";
+    cout << endl;
 }
 
-void showvvl(const vvl &v) {
+void showvvl(vvl &v) {
     ll n = v.size();
+    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) {
+bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
+
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -68,20 +70,7 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl x(n);
-    rep(i, n) cin >> x[i];
-
-    rep(k, n) {
-        if(k == 0) cout << (x[n-1] - x[0]) / 2 << endl;
-        else if(k == n-1) cout << (x[n-1] - x[0]) / 2 << endl;
-        else if(k == 1) {
-            cout << max(x[0] + x[n-1], x[2] + max(x[n-1] - x[2], x[0])) << endl;
-        }else if(k == n-2) {
-            cout << max(x[0] + x[n-1], x[n-3] + max(x[0] - x[2], x[0])) << endl;
-        }
-
-    }
+    
 
     return 0;
 }
