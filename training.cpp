@@ -33,7 +33,6 @@ using mint = modint998244353;
 const ll INF = 1LL << 60;
 
 // 近傍配列
-// 上、下、左、右、左上、右下、右上、左下
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
@@ -71,7 +70,25 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    
+    ll n; cin >> n;
+    string tt; cin >> tt;
+    vs s(n);
+    vl ans;
+    rep(i, n) {
+        cin >> s[i];
+        if(tt == s[i]) {
+            ans.push_back(i + 1);
+        }else if(tt.size() == s.size()) {
+            ll diff = 0;
+            rep(j, s.size()) {
+                if(tt[j] != s[i][j]) diff ++;
+            }
+            if (diff < 2)
+                ans.push_back(i + 1);
+        }else if(tt.size() == s.size() + 1) {
+            
+        }
+    }
 
     return 0;
 }
