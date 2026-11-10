@@ -71,24 +71,50 @@ ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
     ll n; cin >> n;
-    string tt; cin >> tt;
+    vl a(n);
+    rep(i, n) cin >> a[i];
+    vector<vpll> dist(n, vpll (n, {INF, 0}));
+    // pair : 距離、-価値の総和
+
+    rep(i, n) dist[i][i] = {0, 0};
+
     vs s(n);
-    vl ans;
     rep(i, n) {
         cin >> s[i];
-        if(tt == s[i]) {
-            ans.push_back(i + 1);
-        }else if(tt.size() == s.size()) {
-            ll diff = 0;
-            rep(j, s.size()) {
-                if(tt[j] != s[i][j]) diff ++;
+        rep(j, n) {
+            if(s[i][j] == 'Y') {
+                dist[i][j] = {1, -a[j]};
             }
-            if (diff < 2)
-                ans.push_back(i + 1);
-        }else if(tt.size() == s.size() + 1) {
-            
         }
     }
+
+    rep(k, n) {
+        rep(i, n) {
+            rep(j, n) {
+                if(dist[i][k].first == INF or dist[j][k].first == INF) continue;
+
+                if(dist[i][j].first > dist[i][k].first + dist[k][j].first) {
+                    dist[i][j].first = dist[i][k].first + dist[k][j].first; 
+                    dist[i][j].second = min(dist[i][j].second, dist[i][k].second + dist[k][j].second);
+                }
+            }
+        }
+    }
+
+    ll q; cin >> q;
+    vl u(q), v(q);
+    rep(l, q) {
+        cin >> u[l] >> v[l];
+        u[l] --;
+        v[l] --;
+
+        if(dist[u[l]][v[l]].first == INF) cout << "Impossible" << endl;
+        else {
+            cout << dist[u[l]][v[l]].first << " " << -dist[u[l]][v[l]].second + a[u[l]] << endl;
+        }
+    }
+
+
 
     return 0;
 }
