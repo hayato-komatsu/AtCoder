@@ -38,14 +38,12 @@ const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 void showvl(vl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
 void showvvl(vvl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
@@ -70,51 +68,45 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl a(n);
-    rep(i, n) cin >> a[i];
-    vector<vpll> dist(n, vpll (n, {INF, 0}));
-    // pair : 距離、-価値の総和
-
-    rep(i, n) dist[i][i] = {0, 0};
-
-    vs s(n);
+    ll w, h, n; cin >> w >> h >> n;
+    vl p(n), q(n);
+    vpll dict(n);
     rep(i, n) {
-        cin >> s[i];
-        rep(j, n) {
-            if(s[i][j] == 'Y') {
-                dist[i][j] = {1, -a[j]};
-            }
+        cin >> p[i] >> q[i];
+        dict[i] = {p[i], q[i]};
+    }
+
+    sort(all(dict));
+
+    ll A; cin >> A;
+    vl a(A);
+    rep(i, A) cin >> a[i];
+    ll B; cin >> B;
+    vl b(B);
+    rep(i, B) cin >> b[i];
+
+    ll m = INF;
+    ll M = -1;
+
+    rep(i, A-1) {
+        ll ok = 0;
+        ll ng = n + 1;
+        while(abs(ok - ng) > 1) {
+            ll mid = (ok + ng) / 2;
+            if(dict[mid].first < a[i]) ok = mid;
+            else ng = mid;
+        }
+        map<ll, ll> mp;
+        for(ll k = ok; dict[k].first <= a[i+1]; ++k) {
+            auto it = upper_bound(all(b), dict[k].second);
+            ll idx = it - b.begin();
+            mp[idx] ++;
+            m = min(m, mp[idx]);
+            M = max(M, mp[idx]);
         }
     }
 
-    rep(k, n) {
-        rep(i, n) {
-            rep(j, n) {
-                if(dist[i][k].first == INF or dist[j][k].first == INF) continue;
-
-                if(dist[i][j].first > dist[i][k].first + dist[k][j].first) {
-                    dist[i][j].first = dist[i][k].first + dist[k][j].first; 
-                    dist[i][j].second = min(dist[i][j].second, dist[i][k].second + dist[k][j].second);
-                }
-            }
-        }
-    }
-
-    ll q; cin >> q;
-    vl u(q), v(q);
-    rep(l, q) {
-        cin >> u[l] >> v[l];
-        u[l] --;
-        v[l] --;
-
-        if(dist[u[l]][v[l]].first == INF) cout << "Impossible" << endl;
-        else {
-            cout << dist[u[l]][v[l]].first << " " << -dist[u[l]][v[l]].second + a[u[l]] << endl;
-        }
-    }
-
-
+    cout << m << " " << M << endl;
 
     return 0;
 }

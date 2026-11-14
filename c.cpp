@@ -70,60 +70,55 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl a(m), b(m), s(n);
-    vvl g(n);
-    rep(i, m) {
-        cin >> a[i] >> b[i];
-        a[i] --; b[i] --;
-        g[a[i]].push_back(b[i]);
-        s[a[i]] ++;
-    }
+    ll n; cin >> n;
+    vl a(n), b(n);
+    rep(i, n) cin >> a[i];
+    rep(i, n) cin >> b[i];
 
-    rep(i, n) sort(all(g[i]));
-
-    ll first_i, first = -1;
-    rep(i, n) {
-        if(first < s[i]) {
-            first = s[i];
-            first_i = i;
-        }
-    }
-    ll second_i, second = -1;
-    rep(i, n) {
-        if(second < s[i] and i != first_i) {
-            second = s[i];
-            second_i = i;
+    ll start = 0, goal = n - 1;
+    while(1) {
+        if(a[start] == b[start]) {
+            start ++;
+        } else {
+            break;
         }
     }
 
-    ll ans_i, ans;
-    rep(k, n) {
-        if(k == first_i) {
-            ans_i = second_i;
-            ans = second;
+    if(start == n) {
+        yes;
+        return 0;
+    }
+
+    while(1) {
+        if(a[goal] == b[goal]) {
+            goal --;
         }else {
-            ans_i = first_i;
-            ans = first;
+            break;
         }
-
-        for(ll y : g[k]) {
-            s[y] ++;
-            if(s[y] == ans and y < ans_i) {
-                ans_i = y;
-            } else if(s[y] > ans) {
-                ans = s[y];
-                ans_i = y;
-            }
-        }
-
-        cout << ans_i + 1 << endl;
-
-        for(ll y : g[k]) {
-            s[y] --;
-        }
-
     }
+
+    bool flag = true;
+    if(a[start] == b[goal]) {
+        rep3(i, start, goal) {
+            if(b[i] != a[i+1]) flag = false;
+        }
+        if(flag) {
+            yes;
+            return 0;
+        }
+    }
+    flag = true;
+    if(b[start] == a[goal]) {
+        rep3(i, start, goal) {
+            if(a[i] != b[i+1]) flag = false;
+        }
+        if(flag) {
+            yes;
+            return 0;
+        }
+    }
+
+    no;
 
     return 0;
 }

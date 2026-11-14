@@ -70,20 +70,35 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, q; cin >> n >> q;
-    vl k(q), s(n);
-    iota(all(s), 1);
-    rep(i, q) {
-        cin >> k[i];
-        vl t(k[i]);
-        rep(j, k[i]) {
-            t[j] = - s[j];
-        }
-        reverse(all(t));
-        rep(j, k[i]) s[j] = t[j];
+    ll n; cin >> n;
+    vl a(n), b(n);
+    map<ll, ll> mpa, mpb;
+    rep(i, n) {
+        cin >> a[i];
+        mpa[a[i]] ++;
+    }
+    rep(i, n) {
+        cin >> b[i];
+        mpb[b[i]] ++;
     }
 
-    rep(i, n) cout << s[i] << endl;
+    if(a == b) {
+        yes;
+        return 0;
+    }
+    if(mpa != mpb) {
+        no;
+        return 0;
+    }
+    
+    ll i = 0, j = 0;
+    while(i < n or j < n) {
+        if(a[i] != b[j]) {
+            i ++;
+        }
+        ++i;
+        ++j;
+    }
 
 
 

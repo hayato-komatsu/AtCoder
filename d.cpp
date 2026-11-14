@@ -70,7 +70,30 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    
+    ll n; cin >> n;
+    vl a(n);
+    rep(i, n) cin >> a[i];
+    ll ans = (n * n - n + 2) / 2;
+    map<ll, ll> mp;
+    ll streak = 0;
+    ll sum;
+    rep(i, n) {
+        if(i != 0 and a[i-1] == a[i]) {
+            streak ++;
+            sum = (streak * streak + streak - 2) / 2;
+        }
+        else{
+            if(streak > 0) {
+                mp[a[i]] += sum;
+                streak = 0;
+            }else {
+                mp[a[i]] ++;
+            }
+            ans -= mp[a[i]];
+        }
+    }
+
+    cout << ans << endl;
 
     return 0;
 }

@@ -70,8 +70,12 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    cout << (n+1) / 2 << endl;
+    ll b, r; cin >> b >> r;
+    ll ans = 900;
+
+    ans = (30 - b) * (30 - r);
+
+    cout << ans << endl;
 
     return 0;
 }
