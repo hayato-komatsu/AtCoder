@@ -68,40 +68,39 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl u(m), v(m);
-    dsu uf(n);
-    rep(i, m) {
-        cin >> u[i] >> v[i];
-        u[i] --;
-        v[i] --;
-        uf.merge(u[i], v[i]);
-    }
-    ll k; cin >> k;
-    vl x(k), y(k);
-    map<pll, ll> mp;
-    rep(i, k) {
-        cin >> x[i] >> y[i];
-        x[i] --;
-        y[i] --;
-        ll l1 = uf.leader(x[i]);
-        ll l2 = uf.leader(y[i]);
+    ll n; cin >> n;
+    vl c(n);
+    vector<set<ll>> a;
 
-        mp[{l1, l2}] = 1;
-        mp[{l2, l1}] = 1;
+    rep(i, n) {
+        cin >> c[i];
+        rep(j, c[i]) {
+            ll tmp;
+            cin >> tmp;
+            a[i].insert(tmp);
+        }
     }
 
-    ll q; cin >> q;
-    while(q--) {
-        ll a, b; cin >> a >> b;
-        a --;
-        b --;
-        ll l1 = uf.leader(a);
-        ll l2 = uf.leader(b);
+    ll x; cin >> x;
+    ll m = INF;
+    set<ll> ans;
 
-        if(mp[{l1, l2}] == 1) no;
-        else yes;
+    rep(i, n) {
+        if(a[i].count(x)) {
+            if(a[i].size() < m) {
+                ans.clear();
+                ans.insert(i + 1);
+                m = a[i].size();
+            }else if(a[i].size() == m) {
+                ans.insert(i + 1);
+            }
+        }
     }
+
+    cout << m << endl;
+    for(ll x : ans) {
+        cout << x << " ";
+    }cout << endl;
 
 
     return 0;
