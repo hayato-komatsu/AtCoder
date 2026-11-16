@@ -79,3 +79,18 @@ v.assign(n, 2);
 // 全ての要素を x に初期化
 fill(v.begin(), v.end(), x);
 ```
+
+### 巡回シフト
+- 標準ライブラリ `<algorithm>` に含まれる `rotate` を使う
+- `rotate(first, new_first, last)` 
+    - `new_first` が先頭に来るように要素を左に回転させる
+
+```C++
+// 左に k 個巡回シフト
+rotate(v.begin(), v.begin() + k, v.end());
+
+// 右に k 個巡回シフト
+rotate(v.rbegin(), v.rbegin() + k, v.rend());
+// または
+rotate(v.begin(), v.begin() + (v.size() - k), v.end());
+```

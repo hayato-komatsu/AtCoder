@@ -68,45 +68,41 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll w, h, n; cin >> w >> h >> n;
-    vl p(n), q(n);
-    vpll dict(n);
-    rep(i, n) {
-        cin >> p[i] >> q[i];
-        dict[i] = {p[i], q[i]};
+    ll n, m; cin >> n >> m;
+    vl u(m), v(m);
+    dsu uf(n);
+    rep(i, m) {
+        cin >> u[i] >> v[i];
+        u[i] --;
+        v[i] --;
+        uf.merge(u[i], v[i]);
+    }
+    ll k; cin >> k;
+    vl x(k), y(k);
+    map<pll, ll> mp;
+    rep(i, k) {
+        cin >> x[i] >> y[i];
+        x[i] --;
+        y[i] --;
+        ll l1 = uf.leader(x[i]);
+        ll l2 = uf.leader(y[i]);
+
+        mp[{l1, l2}] = 1;
+        mp[{l2, l1}] = 1;
     }
 
-    sort(all(dict));
+    ll q; cin >> q;
+    while(q--) {
+        ll a, b; cin >> a >> b;
+        a --;
+        b --;
+        ll l1 = uf.leader(a);
+        ll l2 = uf.leader(b);
 
-    ll A; cin >> A;
-    vl a(A);
-    rep(i, A) cin >> a[i];
-    ll B; cin >> B;
-    vl b(B);
-    rep(i, B) cin >> b[i];
-
-    ll m = INF;
-    ll M = -1;
-
-    rep(i, A-1) {
-        ll ok = 0;
-        ll ng = n + 1;
-        while(abs(ok - ng) > 1) {
-            ll mid = (ok + ng) / 2;
-            if(dict[mid].first < a[i]) ok = mid;
-            else ng = mid;
-        }
-        map<ll, ll> mp;
-        for(ll k = ok; dict[k].first <= a[i+1]; ++k) {
-            auto it = upper_bound(all(b), dict[k].second);
-            ll idx = it - b.begin();
-            mp[idx] ++;
-            m = min(m, mp[idx]);
-            M = max(M, mp[idx]);
-        }
+        if(mp[{l1, l2}] == 1) no;
+        else yes;
     }
 
-    cout << m << " " << M << endl;
 
     return 0;
 }
