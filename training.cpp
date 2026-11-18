@@ -69,39 +69,31 @@ ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
     ll n; cin >> n;
-    vl c(n);
-    vector<set<ll>> a;
 
-    rep(i, n) {
-        cin >> c[i];
-        rep(j, c[i]) {
-            ll tmp;
-            cin >> tmp;
-            a[i].insert(tmp);
+    vl base(32);
+    base[0] = 1;
+    rep3(i, 1, 32) base[i] = base[i-1] * 2;
+
+    set<ll> st;
+
+    auto dfs = [&](auto self, string s) -> void {
+        rep(i, 32) {
+            ll num = stoll(to_string(base[i]) + s);
+            if(num > 1e9) return;
+            st.insert(num);
+            self(self, to_string(num));
+        }
+    };
+
+    dfs(dfs, "");
+
+    for(ll x : st) {
+        n--;
+        if(n == 0) {
+            cout << x << endl;
+            break;
         }
     }
-
-    ll x; cin >> x;
-    ll m = INF;
-    set<ll> ans;
-
-    rep(i, n) {
-        if(a[i].count(x)) {
-            if(a[i].size() < m) {
-                ans.clear();
-                ans.insert(i + 1);
-                m = a[i].size();
-            }else if(a[i].size() == m) {
-                ans.insert(i + 1);
-            }
-        }
-    }
-
-    cout << m << endl;
-    for(ll x : ans) {
-        cout << x << " ";
-    }cout << endl;
-
 
     return 0;
 }
