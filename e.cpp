@@ -67,8 +67,49 @@ double normd(double a, double b) { return a * a + b * b; }
 
 ll normll(ll a, ll b) { return a * a + b * b; }
 
+struct edge{
+    ll v;
+    ll c;
+};
+
 int main() {
-    
+    ll n, m; cin >> n >> m;
+    vector<vector<edge>> g(n);
+    rep(i, m) {
+        ll u, v, c;
+        cin >> u >> v >> c;
+        g[u-1].push_back({v-1, c});
+    }
+
+    queue<edge> que;
+    set<pll> st;
+    vl dist(n, -1);
+    que.push({0, -1});
+    dist[0] = 0;
+
+    while(!que.empty()) {
+        auto [v, c] = que.front();
+        que.pop();
+
+        for(auto [nv, nc] : g[v]) {
+            if(c == nc) continue;
+            if(!st.empty() and st.count({v, nv})) continue;
+
+            st.insert({v, nv});
+            if(nv == n-1 and dist[n-1] != -1) {
+                dist[nv] = min(dist[nv], dist[v] + 1);
+            } else {
+                dist[nv] = dist[v] + 1;
+                que.push({nv, nc});
+            }
+        }
+    }
+
+    if(dist[n-1] == -1) {
+        cout << -1 << endl;
+    }else {
+        cout << dist[n-1] << endl;
+    }
 
     return 0;
 }

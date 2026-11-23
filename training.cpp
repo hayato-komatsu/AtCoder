@@ -68,32 +68,7 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-
-    vl base(32);
-    base[0] = 1;
-    rep3(i, 1, 32) base[i] = base[i-1] * 2;
-
-    set<ll> st;
-
-    auto dfs = [&](auto self, string s) -> void {
-        rep(i, 32) {
-            ll num = stoll(to_string(base[i]) + s);
-            if(num > 1e9) return;
-            st.insert(num);
-            self(self, to_string(num));
-        }
-    };
-
-    dfs(dfs, "");
-
-    for(ll x : st) {
-        n--;
-        if(n == 0) {
-            cout << x << endl;
-            break;
-        }
-    }
+    
 
     return 0;
 }

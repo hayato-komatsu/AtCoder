@@ -37,16 +37,12 @@ const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 void showvl(vl &v) {
-    ll n = v.size();
-    cout << endl;
-    rep(i, n) cout << v[i] << " ";
+    rep(i, (ll)v.size()) cout << v[i] << " ";
     cout << endl;
 }
 
 void showvvl(vvl &v) {
-    ll n = v.size();
-    cout << endl;
-    rep(i, n) showvl(v[i]);
+    rep(i, (ll)v.size()) showvl(v[i]);
 }
 
 bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
@@ -70,27 +66,55 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl a(n);
-    rep(i, n) cin >> a[i];
-    ll ans = (n * n - n + 2) / 2;
-    map<ll, ll> mp;
-    ll streak = 0;
-    ll sum;
+    ll n;
+    string s;
+    cin >> n >> s;
+
+    vvl sum(n, vl(3));
+    sum[s[0] - 'A'][0] ++;
+    rep3(i, 1, n) {
+        sum[i][s[i] - 'A'] ++;
+        rep(j, 3) {
+            sum[i][j] += sum[i-1][j];
+        }
+    }
+
+    ll ans = 0;
+    map<char, ll> mp;
+    ll r; // 右の境界
+
     rep(i, n) {
-        if(i != 0 and a[i-1] == a[i]) {
-            streak ++;
-            sum = (streak * streak + streak - 2) / 2;
+        ll t = 1;
+        rep(j, 3) {
+            t *= sum[n-1][j] - sum[i][j];
         }
-        else{
-            if(streak > 0) {
-                mp[a[i]] += sum;
-                streak = 0;
-            }else {
-                mp[a[i]] ++;
+        if(t == 0) {
+            r = i - 1;
+            break;
+        }
+    }
+
+    rep(i, n) {
+        // i は左の境界線が含む文字
+        mp[s[i]] ++;
+        if(mp['A'] * mp['B'] * mp['C'] == 0) continue;
+
+        // 右の境界線を二分探索
+        ll ok = n;
+        ll ng = i;
+
+        while(abs(ok - ng) > 1) {
+            ll mid = (ok + ng) / 2;
+
+            ll t = 1;
+            rep(j, 3) {
+                t *= sum[mid][j] - sum[i][j];
             }
-            ans -= mp[a[i]];
+            if(t > 0) ok = mid;
+            else ng = mid;
         }
+
+        ans += max(0LL, r - ok + 1);
     }
 
     cout << ans << endl;

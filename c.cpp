@@ -71,54 +71,30 @@ ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
     ll n; cin >> n;
-    vl a(n), b(n);
-    rep(i, n) cin >> a[i];
-    rep(i, n) cin >> b[i];
-
-    ll start = 0, goal = n - 1;
-    while(1) {
-        if(a[start] == b[start]) {
-            start ++;
-        } else {
-            break;
-        }
+    vl c(n);
+    vpll v;
+    rep(i, n) {
+        cin >> c[i];
+        if(!v.empty() and v.back().first == c[i]) v.back().second ++;
+        else v.push_back({c[i], 1});
     }
 
-    if(start == n) {
-        yes;
-        return 0;
-    }
-
-    while(1) {
-        if(a[goal] == b[goal]) {
-            goal --;
+    ll idx = 0;
+    for(auto [color, cnt] : v) {
+        if(idx == 0) {
+            for(ll i = cnt; i > 0; i--) {
+                cout << i << " ";
+            }
+        }else if(idx == v.size() - 1) {
+            rep3(j, 1, cnt + 1) cout << j << " ";
         }else {
-            break;
+            rep3(i, 1, cnt + 1) {
+                cout << min(i, cnt - i + 1) << " ";
+            }
         }
+        idx ++;
     }
-
-    bool flag = true;
-    if(a[start] == b[goal]) {
-        rep3(i, start, goal) {
-            if(b[i] != a[i+1]) flag = false;
-        }
-        if(flag) {
-            yes;
-            return 0;
-        }
-    }
-    flag = true;
-    if(b[start] == a[goal]) {
-        rep3(i, start, goal) {
-            if(a[i] != b[i+1]) flag = false;
-        }
-        if(flag) {
-            yes;
-            return 0;
-        }
-    }
-
-    no;
+    cout << endl;
 
     return 0;
 }

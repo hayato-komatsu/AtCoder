@@ -70,34 +70,30 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl a(n), b(n);
-    map<ll, ll> mpa, mpb;
+    ll n, m; cin >> n >> m;
+    vs s(n);
+    rep(i, n) cin >> s[i];
+
     rep(i, n) {
-        cin >> a[i];
-        mpa[a[i]] ++;
-    }
-    rep(i, n) {
-        cin >> b[i];
-        mpb[b[i]] ++;
+        bool ok = false;
+        rep(j, m) {
+            if(s[i][j] == 'o') ok = true;
+        }
+        if(!ok) {
+            cout << "Faucet" << " " << i + 1 << endl;
+            return 0;
+        }
     }
 
-    if(a == b) {
-        yes;
-        return 0;
-    }
-    if(mpa != mpb) {
-        no;
-        return 0;
-    }
-    
-    ll i = 0, j = 0;
-    while(i < n or j < n) {
-        if(a[i] != b[j]) {
-            i ++;
+    rep(j, m) {
+        bool ok = false;
+        rep(i, n) {
+            if(s[i][j] == 'o') ok = true;
         }
-        ++i;
-        ++j;
+        if(!ok) {
+            cout << "Drain" << " " << j + 1 << endl;
+            return 0;
+        }
     }
 
 
