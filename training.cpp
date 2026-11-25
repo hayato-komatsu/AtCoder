@@ -68,7 +68,17 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    
+    ll n, q; cin >> n >> q;
+    vl a(n);
+    rep(i, n) cin >> a[i];
+    sort(all(a));
+
+    while(q--) {
+        ll x, y; cin >> x >> y;
+
+        auto it = lower_bound(all(a), x + y);
+        
+    }
 
     return 0;
 }
