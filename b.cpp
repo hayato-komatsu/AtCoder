@@ -71,32 +71,21 @@ ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
     ll n, m; cin >> n >> m;
-    vs s(n);
-    rep(i, n) cin >> s[i];
-
+    vl a(n);
+    set<ll> st;
     rep(i, n) {
-        bool ok = false;
-        rep(j, m) {
-            if(s[i][j] == 'o') ok = true;
-        }
-        if(!ok) {
-            cout << "Faucet" << " " << i + 1 << endl;
-            return 0;
-        }
+        cin >> a[i];
+        st.insert(a[i]);
+    }
+    
+    rep(i, m) {
+        ll x, y; cin >> x >> y;
+        st.erase(x);
+        st.insert(y);
     }
 
-    rep(j, m) {
-        bool ok = false;
-        rep(i, n) {
-            if(s[i][j] == 'o') ok = true;
-        }
-        if(!ok) {
-            cout << "Drain" << " " << j + 1 << endl;
-            return 0;
-        }
-    }
-
-
+    for(ll x:st) cout << x << " ";
+    cout << endl;
 
     return 0;
 }

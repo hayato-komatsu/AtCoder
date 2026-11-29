@@ -70,31 +70,28 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl c(n);
-    vpll v;
+    ll n, k; cin >> n >> k;
+    string s; cin >> s;
+    ll diff = 0;
     rep(i, n) {
-        cin >> c[i];
-        if(!v.empty() and v.back().first == c[i]) v.back().second ++;
-        else v.push_back({c[i], 1});
+        if(s[i] == 'o') diff ++;
     }
-
-    ll idx = 0;
-    for(auto [color, cnt] : v) {
-        if(idx == 0) {
-            for(ll i = cnt; i > 0; i--) {
-                cout << i << " ";
-            }
-        }else if(idx == v.size() - 1) {
-            rep3(j, 1, cnt + 1) cout << j << " ";
-        }else {
-            rep3(i, 1, cnt + 1) {
-                cout << min(i, cnt - i + 1) << " ";
+    ll ans = 0;
+    rep(i, n) {
+        // i は始点
+        bool ok = false; // iを始点にどこか消したか
+        for (ll j = i; j < n; j += k) {
+            if(s[j] == 'o') {
+                s[j] = '.';
+                ok = true;
+            }else{
+                break;
             }
         }
-        idx ++;
+        if(ok) ans ++;
     }
-    cout << endl;
+
+    cout << ans << endl;
 
     return 0;
 }

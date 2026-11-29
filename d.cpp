@@ -37,12 +37,16 @@ const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 void showvl(vl &v) {
-    rep(i, (ll)v.size()) cout << v[i] << " ";
+    ll n = v.size();
+    cout << endl;
+    rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
 void showvvl(vvl &v) {
-    rep(i, (ll)v.size()) showvl(v[i]);
+    ll n = v.size();
+    cout << endl;
+    rep(i, n) showvl(v[i]);
 }
 
 bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
@@ -66,58 +70,40 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n;
-    string s;
-    cin >> n >> s;
+    ll n; cin >> n;
+    vvl dp(n+1, vl(n+2, INF));
+    dp[0][1] = 0; // 初期状態 0 ではレベル1で消費体力は0 
 
-    vvl sum(n, vl(3));
-    sum[s[0] - 'A'][0] ++;
-    rep3(i, 1, n) {
-        sum[i][s[i] - 'A'] ++;
-        rep(j, 3) {
-            sum[i][j] += sum[i-1][j];
-        }
+    vl l(n), p(n);
+
+    rep(i, n) cin >> l[i] >> p[i];
+
+    if(l[n-1] > n + 1) {
+        cout << -1 << endl;
+        return 0;
     }
 
-    ll ans = 0;
-    map<char, ll> mp;
-    ll r; // 右の境界
+    rep(i, n-1) {
+        rep3(j, 1, n+2) {
+            if(dp[i][j] == INF) continue;
 
-    rep(i, n) {
-        ll t = 1;
-        rep(j, 3) {
-            t *= sum[n-1][j] - sum[i][j];
-        }
-        if(t == 0) {
-            r = i - 1;
-            break;
-        }
-    }
-
-    rep(i, n) {
-        // i は左の境界線が含む文字
-        mp[s[i]] ++;
-        if(mp['A'] * mp['B'] * mp['C'] == 0) continue;
-
-        // 右の境界線を二分探索
-        ll ok = n;
-        ll ng = i;
-
-        while(abs(ok - ng) > 1) {
-            ll mid = (ok + ng) / 2;
-
-            ll t = 1;
-            rep(j, 3) {
-                t *= sum[mid][j] - sum[i][j];
+            // i が何体目のモンスターか
+            // j がレベル
+            if(j >= l[i]) {
+                if(j+1 > n+1) continue;
+                dp[i+1][j+1] = min(dp[i+1][j+1], dp[i][j] + p[i]);
             }
-            if(t > 0) ok = mid;
-            else ng = mid;
+            dp[i+1][j] = min(dp[i+1][j], dp[i][j]);
         }
-
-        ans += max(0LL, r - ok + 1);
     }
 
-    cout << ans << endl;
+    ll ans = INF;
+    rep3(j, l[n-1], n+2) {
+        ans = min(ans, dp[n-1][j] + p[n-1]);
+    }
+
+    if(ans == INF) cout << -1 << endl;
+    else cout << ans << endl;
 
     return 0;
 }
