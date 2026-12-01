@@ -68,7 +68,30 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    
+    ll n;
+    string s;
+    cin >> n >> s;
+
+    ll ans = 0;
+    ll r = 0;
+    ll t = 0; // A - B, 1 以上であれば条件を満たすことになる
+
+    rep(l, n) {
+        while(r < n and t >= 0) {
+            if(s[r] == 'A') t ++;
+            else if(s[r] == 'B') t --;
+            r ++;
+            if(t >= 1) ans ++;
+        }
+
+        if(l == r) r ++;
+        else {
+            if(s[l] == 'A') t --;
+            else if(s[l] == 'B') t ++;
+        }
+    }
+
+    cout << ans << endl;
 
     return 0;
 }
