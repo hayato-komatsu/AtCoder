@@ -70,9 +70,14 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll a, b; cin >> a >> b;
-    if(a > 0 and b > 0 or a < 0 and b < 0) yes;
-    else no;
+    ll n; cin >> n;
+    string s; cin >> s;
+
+    rep(i, n) {
+        if(s[i] == 'A') cout << "Alpha ";
+        else if(s[i] == 'B') cout << "Bravo ";
+        else cout << "Charlie ";
+    }cout << endl;
 
     return 0;
 }
