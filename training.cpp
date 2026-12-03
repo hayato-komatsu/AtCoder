@@ -4,7 +4,6 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
-using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
@@ -20,41 +19,44 @@ using vvb = vector<vb>;
 using vs = vector<string>;
 using mint = modint998244353;
 
-#define rep(i, n) for (ll i = 0; i < (n); ++i)
+#define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) (v).begin(), (v).end()
-#define rall(v) (v).rbegin(), (v).rend()
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
 
-#define yes cout << "Yes" << "\n"
-#define no cout << "No" << "\n"
+#define yes cout << "Yes" << endl
+#define no cout << "No" << endl
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列 (上下左右、斜め)
+// 近傍配列
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(const vl &v) {
+void showvl(vl &v) {
     ll n = v.size();
-    rep(i, n) cout << v[i] << (i + 1 == n ? "" : " ");
-    cout << "\n";
+    cout << endl;
+    rep(i, n) cout << v[i] << " ";
+    cout << endl;
 }
 
-void showvvl(const vvl &v) {
+void showvvl(vvl &v) {
     ll n = v.size();
+    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) {
+bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
+
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -64,31 +66,52 @@ void rotate(vector<string> &s) {
 }
 
 double normd(double a, double b) { return a * a + b * b; }
+
 ll normll(ll a, ll b) { return a * a + b * b; }
 
+struct state {
+    ll v;
+    ll dx;
+    ll dy;
+};
+
 int main() {
-    ll tr, tg, tb;
-    cin >> tr >> tg >> tb;
+    ll n, m; cin >> n >> m;
+    vl a(m), b(m), x(m), y(m);
+    vector<vector<state>> g(n);
 
-    ll n; cin >> n;
-    vl r(n), g(n), b(n);
-    rep(i, n) cin >> r[i] >> g[i] >> b[i];
+    rep(i, m) {
+        cin >> a[i] >> b[i] >> x[i] >> y[i];
+        a[i] --;
+        b[i] --;
+        g[a[i]].push_back({b[i], x[i], y[i]});
+        g[b[i]].push_back({a[i], -x[i], -y[i]});
+    }
 
-    rep(i, n) {
-        rep3(j, i+1, n) {
-            rep3(k, j+1, n) {
-                ll nr = r[i] + r[j] + r[k];
-                ll ng = g[i] + g[j] + g[k];
-                ll nb = b[i] + b[j] + b[k];
+    queue<ll> que;
+    vb seen(n, false);
+    que.push(0);
+    seen[0] = true;
+    vpll ans(n);
+    ans[0] = {0, 0};
 
-                if(nr/3 == tr and ng/3 == tg and nb/3 == tb) {
-                    yes;
-                    return 0;
-                }
-            }
+    while(!que.empty()) {
+        ll v = que.front();
+        que.pop();
+
+        for(auto [nv, dx, dy] : g[v]) {
+            if(seen[nv]) continue;
+            seen[nv] = true;
+            ans[nv] = {ans[v].first + dx, ans[v].second + dy};
+            que.push(nv);
         }
     }
-    no;
+
+    rep(i, n) {
+        if(!seen[i]) cout << "undecidable" << endl;
+        else cout << ans[i].first << " " << ans[i].second << endl;
+    }
+
 
     return 0;
 }
