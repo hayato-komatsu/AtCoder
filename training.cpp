@@ -69,48 +69,28 @@ double normd(double a, double b) { return a * a + b * b; }
 
 ll normll(ll a, ll b) { return a * a + b * b; }
 
-struct state {
-    ll v;
-    ll dx;
-    ll dy;
-};
-
 int main() {
-    ll n, m; cin >> n >> m;
-    vl a(m), b(m), x(m), y(m);
-    vector<vector<state>> g(n);
-
-    rep(i, m) {
-        cin >> a[i] >> b[i] >> x[i] >> y[i];
-        a[i] --;
-        b[i] --;
-        g[a[i]].push_back({b[i], x[i], y[i]});
-        g[b[i]].push_back({a[i], -x[i], -y[i]});
-    }
-
-    queue<ll> que;
-    vb seen(n, false);
-    que.push(0);
-    seen[0] = true;
-    vpll ans(n);
-    ans[0] = {0, 0};
-
-    while(!que.empty()) {
-        ll v = que.front();
-        que.pop();
-
-        for(auto [nv, dx, dy] : g[v]) {
-            if(seen[nv]) continue;
-            seen[nv] = true;
-            ans[nv] = {ans[v].first + dx, ans[v].second + dy};
-            que.push(nv);
-        }
-    }
-
+    ll n; cin >> n;
+    vl s(n), c(n);
+    map<ll, ll> mp;
     rep(i, n) {
-        if(!seen[i]) cout << "undecidable" << endl;
-        else cout << ans[i].first << " " << ans[i].second << endl;
+        cin >> s[i] >> c[i];
+        mp[s[i]] = c[i];
     }
+
+    ll ans = 0;
+
+    for(auto [key, val] : mp) {
+        if(val < 2) {
+            ans += val;
+            continue;
+        }
+        mp[2 * key] += val / 2;
+        mp[key] = val % 2;
+        ans += mp[key];
+    }
+
+    cout << ans << endl;
 
 
     return 0;
