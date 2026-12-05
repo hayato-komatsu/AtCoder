@@ -70,40 +70,66 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vvl dp(n+1, vl(n+2, INF));
-    dp[0][1] = 0; // 初期状態 0 ではレベル1で消費体力は0 
+    ll n, m; cin >> n >> m;
+    set<pll> s, t, ss, ans; // r が小さいもの順、同じなら c が小さいもの順
 
-    vl l(n), p(n);
-
-    rep(i, n) cin >> l[i] >> p[i];
-
-    if(l[n-1] > n + 1) {
-        cout << -1 << endl;
-        return 0;
+    rep(i, n) {
+        ll sr, sc; cin >> sr >> sc;
+        s.insert({sr, sc});
+    }
+    rep(i, m) {
+        ll tr, tc; cin >> tr >> tc;
+        t.insert({tr, tc});
     }
 
-    rep(i, n-1) {
-        rep3(j, 1, n+2) {
-            if(dp[i][j] == INF) continue;
+    ll dx = t.begin()->first - s.begin()->first;
+    ll dy = t.begin()->second - s.begin()->second;
 
-            // i が何体目のモンスターか
-            // j がレベル
-            if(j >= l[i]) {
-                if(j+1 > n+1) continue;
-                dp[i+1][j+1] = min(dp[i+1][j+1], dp[i][j] + p[i]);
-            }
-            dp[i+1][j] = min(dp[i+1][j], dp[i][j]);
+    for(auto [r, c] : s) {
+        ll nr = r + dx;
+        ll nc = c + dy;
+        if(t.count({nr, nc})) {
+            ss.insert({nr, nc});
+        }else {
+            cout << -1 << endl;
+            return 0;
         }
     }
 
-    ll ans = INF;
-    rep3(j, l[n-1], n+2) {
-        ans = min(ans, dp[n-1][j] + p[n-1]);
+    ans.insert({dx, dy});
+
+    auto show = [&]() -> void {
+        for(auto [r, c] : t) {
+            cout << r << " " << c << endl;
+        }
+        return ;
+    };
+
+    // 右下で今度は試す
+    dx = t.rbegin()->first - s.rbegin()->first;
+    dy = t.rbegin()->second - s.rbegin()->second;
+
+    for(auto [r, c] : s) {
+        ll nr = r + dx;
+        ll nc = c + dy;
+        if(t.count({nr, nc})) {
+            ss.insert({nr, nc});
+        }else {
+            cout << -1 << endl;
+            return 0;
+        }
     }
 
-    if(ans == INF) cout << -1 << endl;
-    else cout << ans << endl;
+    ans.insert({dx, dy});
+
+    if(ss == t) {
+        cout << ans.size() << endl;
+        for(auto [r, c] : ans) {
+            cout << r << " " << c << endl;
+        }
+    }else {
+        cout << -1 << endl;
+    }
 
     return 0;
 }

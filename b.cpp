@@ -70,22 +70,25 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl a(n);
-    set<ll> st;
-    rep(i, n) {
-        cin >> a[i];
-        st.insert(a[i]);
-    }
-    
-    rep(i, m) {
-        ll x, y; cin >> x >> y;
-        st.erase(x);
-        st.insert(y);
+    double a, b; cin >> a >> b;
+
+    if(b >= 2 * a) {
+        cout << -1 << endl;
+        return 0;
     }
 
-    for(ll x:st) cout << x << " ";
-    cout << endl;
+    double sum = 0;
+    double base = 1.0;
+    ll ans = 1;
+    while(1) {
+        sum += a / base;
+        base *= 2.0;
+        if(sum >= b) {
+            cout << ans << endl;
+            break;
+        }
+        ans ++;
+    }
 
     return 0;
 }
