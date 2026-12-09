@@ -5,23 +5,20 @@ using namespace atcoder;
 using ll = long long;
 using ld = long double;
 using ull = unsigned long long;
-using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
-using vvvl = vector<vvl>;
-using vm = vector<mint>;
-using vvm = vector<vector<mint>>;
-using vvvm = vector<vector<vector<mint>>>;
-using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
+using vvvl = vector<vvl>;
+using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
+using mint = modint998244353;
 
 #define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -42,8 +39,8 @@ const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 void showvl(const vl &v) {
     ll n = v.size();
-    rep(i, n) cout << v[i] << " ";
-    cout << endl;
+    rep(i, n) cout << v[i] << (i + 1 == n ? "" : " ");
+    cout << "\n";
 }
 
 void showvvl(const vvl &v) {
@@ -67,59 +64,34 @@ void rotate(vector<string> &s) {
 }
 
 double normd(double a, double b) { return a * a + b * b; }
-
 ll normll(ll a, ll b) { return a * a + b * b; }
 
-struct state{
-    ll r;
-    ll c;
-    ll d;
-};
-
 int main() {
-    ll h, w; cin >> h >> w;
-    vs s(h);
-    rep(i, h) cin >> s[i];
+    ll t; cin >> t;
 
-    queue<state> que;
-    vvvl dist(h, vvl(w, vl(4, -1)));
-    vector<vector<vector<string>>> ans(h, vector<vs> (w, vs(4, "")));
+    while(t--) {
+        ll n; cin >> n;
+        set<pll> st;
+        rep(i, n) {
+            ll a, b; cin >> a >> b;
+            st.insert({a, b});
+        }
 
-    rep(i, h) {
-        rep(j, w) {
-            if(s[i][j] == 'S') {
-                rep(d, 4) {
-                    dist[i][j][d] = 0;
-                    que.push({i, j, d});
-                    ans[]
-                }
+        ll m = (*st.begin()).first; // 一番クーポンを安く手に入れれる値段
+
+        ll ans = 0;
+        ll nt = 0; // 現在のクーポン枚数
+
+        rep3(i, 1, n) {
+            auto [a, b] = v[i];
+
+            if(m + b < a) {
+                // クーポンなしで買う
+                
             }
         }
+
     }
-
-    while(!que.empty()) {
-        auto [r, c, d] = que.front();
-        que.pop();
-
-        if(s[r][c] == 'G') {
-            yes;
-            return 0;
-        }
-
-        rep(nd, 4) {
-            ll nr = r + dr[nd];
-            ll nc = c + dc[nd];
-
-            if(!inside(nr, nc, h, w)) continue;
-            if(dist[nr][nc][nd] != -1) continue;
-            if(s[nr][nc] == '#') continue;
-            if(s[r][c] == 'o' and d != nd) continue;
-            if(s[r][c] == 'x' and d == nd) continue;
-            dist[nr][nc][nd] = dist[r][c][d] + 1;
-            que.push({nr, nc, nd});
-        }
-    }
-    no;
 
     return 0;
 }
