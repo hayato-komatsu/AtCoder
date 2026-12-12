@@ -5,20 +5,23 @@ using namespace atcoder;
 using ll = long long;
 using ld = long double;
 using ull = unsigned long long;
+using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vvvl = vector<vvl>;
+using vm = vector<mint>;
+using vvm = vector<vector<mint>>;
+using vvvm = vector<vector<vector<mint>>>;
+using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
-using vvvl = vector<vvl>;
-using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
-using mint = modint998244353;
 
 #define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
@@ -39,8 +42,8 @@ const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
 void showvl(const vl &v) {
     ll n = v.size();
-    rep(i, n) cout << v[i] << (i + 1 == n ? "" : " ");
-    cout << "\n";
+    rep(i, n) cout << v[i] << " ";
+    cout << endl;
 }
 
 void showvvl(const vvl &v) {
@@ -64,34 +67,38 @@ void rotate(vector<string> &s) {
 }
 
 double normd(double a, double b) { return a * a + b * b; }
+
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll t; cin >> t;
-
-    while(t--) {
-        ll n; cin >> n;
-        set<pll> st;
-        rep(i, n) {
-            ll a, b; cin >> a >> b;
-            st.insert({a, b});
-        }
-
-        ll m = (*st.begin()).first; // 一番クーポンを安く手に入れれる値段
-
-        ll ans = 0;
-        ll nt = 0; // 現在のクーポン枚数
-
-        rep3(i, 1, n) {
-            auto [a, b] = v[i];
-
-            if(m + b < a) {
-                // クーポンなしで買う
-                
-            }
-        }
-
+    ll n; cin >> n;
+    vl a(n);
+    rep(i, n) {
+        cin >> a[i];
+        a[i] --;
     }
+
+    vl l(n), r(n);
+    l[a[0]] ++;
+    rep3(j, 2, n) r[a[j]] ++;
+
+    ll s = 0;
+    rep(x, n) {
+        s += l[x] * r[x];
+    }
+
+    ll ans = 0;
+    rep3(j, 1, n-1) {
+        ans += s - l[a[j]] * r[a[j]];
+// 1. l[a[j]] を +1 する（この時点の r[a[j]] を使う）
+s += r[a[j]];
+l[a[j]]++;
+
+// 2. r[a[j+1]] を -1 する（更新後の l[a[j+1]] を使う）
+s -= l[a[j+1]];
+r[a[j+1]]--;    }
+
+    cout << ans << endl;
 
     return 0;
 }

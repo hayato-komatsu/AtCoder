@@ -4,59 +4,60 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
+using ull = unsigned long long;
+using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vvvl = vector<vvl>;
+using vm = vector<mint>;
+using vvm = vector<vector<mint>>;
+using vvvm = vector<vector<vector<mint>>>;
+using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
-using vvvl = vector<vvl>;
-using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
-using mint = modint998244353;
 
-#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) v.begin(), v.end()
-#define rall(v) v.rbegin(), v.rend()
+#define all(v) (v).begin(), (v).end()
+#define rall(v) (v).rbegin(), (v).rend()
 
-#define yes cout << "Yes" << endl
-#define no cout << "No" << endl
+#define yes cout << "Yes" << "\n"
+#define no cout << "No" << "\n"
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列
+// 近傍配列 (上下左右、斜め)
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(vl &v) {
+void showvl(const vl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
-void showvvl(vvl &v) {
+void showvvl(const vvl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+bool inside(int r, int c, int H, int W) {
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
-
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -70,66 +71,73 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    set<pll> s, t, ss, ans; // r が小さいもの順、同じなら c が小さいもの順
+    // 愚直：全部屋をシミュレーション
+    // 人と人とが合流する所さえ見ればよい
+    // それは入り次数が2以上の点でしかありえない
+    // その点からさかのぼって同じ距離にある点同士は x, y
+    // つまり
+    // 逆グラフを定義
+    // 出次数2以上の点を探す
+    // その点から進んで等距離の点同士をカウント
+
+    // 今、どの頂点がどの部屋にいるかを考えている
+    // 主客転倒で、この部屋がどの頂点に居られるのかを考えてみる
+
+    // 人がいる部屋数が収束したときそれぞれの部屋でコンビネーションしたらええか
+
+    ll n; cin >> n;
+    vl p(n), outdeg(n);
+    vvl g(n);
 
     rep(i, n) {
-        ll sr, sc; cin >> sr >> sc;
-        s.insert({sr, sc});
-    }
-    rep(i, m) {
-        ll tr, tc; cin >> tr >> tc;
-        t.insert({tr, tc});
+        cin >> p[i];
+        p[i] --;
+        g[i].push_back(p[i]);
     }
 
-    ll dx = t.begin()->first - s.begin()->first;
-    ll dy = t.begin()->second - s.begin()->second;
+    map<pll, vl> dp; // 部屋、時刻で誰がおるか
 
-    for(auto [r, c] : s) {
-        ll nr = r + dx;
-        ll nc = c + dy;
-        if(t.count({nr, nc})) {
-            ss.insert({nr, nc});
-        }else {
-            cout << -1 << endl;
-            return 0;
+    rep(i, n) dp[{i, i}].push_back(i);
+
+    rep(j, n) {
+        map<pll, vl> ndp;
+
+        for(auto [key, val] : dp) {
+            auto [r, t] = key;
+            for(ll nr : g[r]) {
+                ndp[{nr, t + 1}] = val;
+                for(ll x : dp[r])
+            }
+
         }
     }
 
-    ans.insert({dx, dy});
+    ll ans = 0;
+    rep(i, n) {
+        if(outdeg[i] < 2) continue;
 
-    auto show = [&]() -> void {
-        for(auto [r, c] : t) {
-            cout << r << " " << c << endl;
-        }
-        return ;
-    };
+        queue<ll> que;
+        vl dist(n, -1);
+        map<ll, ll> mp;
+        // 距離とその個数
+        que.push(i);
+        dist[i] = 0;
+        mp[0] = 1;
 
-    // 右下で今度は試す
-    dx = t.rbegin()->first - s.rbegin()->first;
-    dy = t.rbegin()->second - s.rbegin()->second;
+        while(!que.empty()) {
+            ll v = que.front();
+            que.pop();
 
-    for(auto [r, c] : s) {
-        ll nr = r + dx;
-        ll nc = c + dy;
-        if(t.count({nr, nc})) {
-            ss.insert({nr, nc});
-        }else {
-            cout << -1 << endl;
-            return 0;
+            for(ll nv : rg[v]) {
+                dist[nv] = dist[v] + 1;
+                mp[dist[nv]] ++;
+                ans += mp[dist[nv]] - 1;
+                que.push(nv);
+            }
         }
     }
 
-    ans.insert({dx, dy});
-
-    if(ss == t) {
-        cout << ans.size() << endl;
-        for(auto [r, c] : ans) {
-            cout << r << " " << c << endl;
-        }
-    }else {
-        cout << -1 << endl;
-    }
+    cout << ans << endl;
 
     return 0;
 }
