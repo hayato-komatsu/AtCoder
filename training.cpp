@@ -71,32 +71,56 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vl a(n);
-    rep(i, n) {
-        cin >> a[i];
-        a[i] --;
+    ll n = 9;
+    vvl c(n, vl(n));
+    rep(i, 3) rep(j, 3) cin >> c[i][j];
+
+    double ans = 1.0;
+    // まずは行から
+    rep(i, 3) {
+        bool f = false; // ダブりがあるか
+        set<ll> st;
+        rep(j, 3) {
+            if(!st.empty() and st.count(c[i][j])) {
+                f = true;
+            }
+            st.insert(c[i][j]);
+        }
+        if(f) {
+            ans = ans * 2.0 / 3.0;
+        }
     }
 
-    vl l(n), r(n);
-    l[a[0]] ++;
-    rep3(j, 2, n) r[a[j]] ++;
-
-    ll s = 0;
-    rep(x, n) {
-        s += l[x] * r[x];
+    rep(j, 3) {
+        bool f = false; // ダブりがあるか
+        set<ll> st;
+        rep(i, 3) {
+            if(!st.empty() and st.count(c[i][j])) {
+                f = true;
+            }
+            st.insert(c[i][j]);
+        }
+        if(f) {
+            ans = ans * 2.0 / 3.0;
+        }
     }
 
-    ll ans = 0;
-    rep3(j, 1, n-1) {
-        ans += s - l[a[j]] * r[a[j]];
-// 1. l[a[j]] を +1 する（この時点の r[a[j]] を使う）
-s += r[a[j]];
-l[a[j]]++;
+    // 斜め
+    bool f = false; // ダブりがあるか
+    set<ll> st;
+    rep(i, 3) {
+        if(!st.empty() and st.count(c[i][i])) f = true;
+        st.insert(c[i][i]);
+    }
+    if(f) ans = ans * 2.0 / 3.0;
 
-// 2. r[a[j+1]] を -1 する（更新後の l[a[j+1]] を使う）
-s -= l[a[j+1]];
-r[a[j+1]]--;    }
+    f = false; // ダブりがあるか
+    st.clear();
+    rep(i, 3) {
+        if(!st.empty() and st.count(c[i][2-i])) f = true;
+        st.insert(c[i][2-i]);
+    }
+    if(f) ans = ans * 2.0 / 3.0;
 
     cout << ans << endl;
 
