@@ -4,60 +4,59 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
-using ull = unsigned long long;
-using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
-using vvvl = vector<vvl>;
-using vm = vector<mint>;
-using vvm = vector<vector<mint>>;
-using vvvm = vector<vector<vector<mint>>>;
-using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
+using vvvl = vector<vvl>;
+using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
+using mint = modint998244353;
 
-#define rep(i, n) for (ll i = 0; i < (n); ++i)
+#define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) (v).begin(), (v).end()
-#define rall(v) (v).rbegin(), (v).rend()
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
 
-#define yes cout << "Yes" << "\n"
-#define no cout << "No" << "\n"
+#define yes cout << "Yes" << endl
+#define no cout << "No" << endl
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列 (上下左右、斜め)
+// 近傍配列
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(const vl &v) {
+void showvl(vl &v) {
     ll n = v.size();
+    cout << endl;
     rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
-void showvvl(const vvl &v) {
+void showvvl(vvl &v) {
     ll n = v.size();
+    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) {
+bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
+
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -71,54 +70,20 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    // 愚直解
-    // bit全探索 2^100　おわり
-    // 無駄
-    // 既に全部P以上になっているのに足している
-    // 枝刈りのdfs?
-    // パラメータ足す
-    // 全部超えていたら　コスト更新
-    // ではなかったら、再び潜る
+    ll n; cin >> n;
+    vl t(n), x(n);
+    rep(i, n) cin >> t[i] >> x[i];
 
-    ll n, k, p; cin >> n >> k >> p;
-    vl c(n), parameters(k);
-    vvl a(n, vl(k));
+    vector<vector<multiset<ll>>> dp(n+1);
+
+    dp[0].push_back({});
+
     rep(i, n) {
-        cin >> c[i];
-        rep(j, k) cin >> a[i][j];
-    }
-    vb used(n, false);
-
-    ll ans = INF;
-    auto dfs = [&](auto self, ll sum_cost) -> void {
-        rep(i, n) {
-            if(used[i]) continue;
-            used[i] = true;
-
-            rep(j, k) parameters[j] += a[i][j];
-
-            bool f = true;
-            rep(j, k) {
-                if(parameters[j] < p) f = false;
-            }
-
-            if(f) {
-                ans = min(ans, sum_cost + c[i]);
-                return;
-            }else {
-                self(self, sum_cost + c[i]);
-            }
-
-            rep(j, k) parameters[j] -= a[i][j];
-
-            used[i] = false;
+        if(t[i] == 1) {
+            // 拾う場合
+            
         }
-    };
-
-    dfs(dfs, 0);
-
-    if(ans == INF) cout << -1 << endl;
-    else cout << ans << endl;
+    }
 
     return 0;
 }
