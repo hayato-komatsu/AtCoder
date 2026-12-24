@@ -70,19 +70,14 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    string s, t, u;
-    cin >> s >> t >> u;
+    ll a, b, k; cin >> a >> b >> k;
 
-    for(char c:s) {
-        for(char cc:t) {
-            string s1 = {c, cc};
-            if(s1 == u) {
-                yes;
-                return 0;
-            }
-        }
+    ll sum = 1;
+    rep3(i, 1, a) {
+        // i は b の移動回数
+        sum = sum * (b + i - 1) / i;
+        if()
     }
-    no;
 
     return 0;
 }

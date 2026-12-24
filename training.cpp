@@ -71,41 +71,11 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, m; cin >> n >> m;
-    vl k(m), c(m);
-    vvl a(m);
+    ll n; cin >> n;
+    vl a(n);
+    rep(i, n) cin >> a[i];
 
-    rep(i, m) {
-        cin >> k[i] >> c[i];
-        a[i].resize(k[i]);
-        rep(j, k[i]) {
-            cin >> a[i][j];
-            a[i][j] --;
-        }
-    }
-
-    vector<tuple<ll, ll, ll>> edges;
-    rep(i, m) {
-        rep(j, k[i] - 1) {
-            edges.push_back({c[i], a[i][j], a[i][j + 1]});
-        }
-    }
-
-    sort(all(edges));
-
-    dsu uf(n);
-    ll ans = 0;
-    for(auto [cost, u, v] : edges) {
-        if(uf.same(u, v)) continue;
-        uf.merge(u, v);
-        ans += cost;
-    }
-
-    if(uf.groups().size() == 1){
-        cout << ans << endl;
-    }else{
-        cout << -1 << endl;
-    }
+    
 
     return 0;
 }
