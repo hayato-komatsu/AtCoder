@@ -1,69 +1,45 @@
 # Union-Find
-- 素集合データ構造
-- 複数の要素が「同じグループに属しているか」を高速に管理・判定するためのデータ構造
-- グラフの連結成分の管理や、閉路の検出に非常によく使われる
 
-| 関数 | 動作 | 計算量 |
-| --- | --- | -- |
-| `dsu uf(n);` | $n$ 頂点で初期化 | $O(n)$ |
-| `uf.merge(u, v)` | 頂点 $u$ と $v$ を同じグループに統合する（頂点は 0 からスタート） | $O(\alpha(n))$ |
-| `uf.same(u, v)` | $u$ と $v$ が同じグループか判定する（`bool`）| $O(\alpha(n))$ |
-| `uf.leader(u)` | 頂点 $u$ の属するグループの代表元（根）を返す | $O(\alpha(n))$ |
-| `uf.size(u)` | 頂点 $u$ の属するグループの要素数を返す | $O(\alpha(n))$ |
-| `uf.groups()` | 各連結成分ごとに頂点をまとめたリスト（`vector<vector<int>>`）を返す | $O(n)$ |
+### 概要
+- いくつかの要素のグループ分けを管理し、「同じグループか」をすぐ答えるデータ構造（素集合データ構造）
+- グラフの連結成分の管理や、閉路の検出によく使う
+- 計算量：1回の操作が、ほぼ $O(1)$ （正しくは $O(\alpha(N))$ で、 $\alpha(N)$ は $4$ 以下と思ってよい）
 
-### C++での実装
-```C++
-#include <bits/stdc++.h>
-#include <atcoder/all>
-using namespace std;
-using namespace atcoder;
+### 使える前提条件
+- つながりは**増えるだけ**で、切れることがない
+- つながりに向きがない（A と B がつながれば、B と A もつながる）
+- 合わない時
+    - つながりが減っていく → 操作を逆から見て「増える」に変える
+    - 向きがある → DFS か、強連結成分分解
+    - 2点の距離や道順がほしい → BFS / DFS
 
-int main() {
-    int n = 5;
-    dsu uf(n); // 0, 1, 2, 3, 4 の 5 頂点
+### 消せる無駄
+- 辺が増えるたびに、つながりをBFSやDFSで最初から調べ直している
 
-    // 0 と 1、1 と 2 をつなぐ
-    uf.merge(0, 1);
-    uf.merge(1, 2);
+### アルゴリズム
+グループを木の形で持つ。木の一番上の要素（根）が、グループの代表になる。
 
-    // 3 と 4 をつなぐ
-    uf.merge(3, 4);
+- **同じグループか**：2つの要素から親をたどり、根が同じなら同じグループ
+- **グループを合わせる**：片方の根を、もう片方の根の子にする
 
-    // 判定
-    cout << uf.same(0, 2) << "\n";  // 1
-    cout << uf.same(0, 3) << "\n";  // 0
+速くする工夫が2つある。
 
-    // サイズ・代表元
-    cout << uf.size(0) << "\n";    // 3 (0, 1, 2)
-    cout << uf.leader(2) << "\n";  // グループの代表元番号
+- 経路圧縮：根をたどったら、通った要素を根に直接つなぎ直す
+- union by size：小さいグループの根を、大きいグループの根の子にする
 
-    // グループ一覧の取得
-    vvi g = uf.groups();
-    cout << "グループ数: " << g.size() << "\n"; // 2
+#### ACL を使う
+`#include <atcoder/dsu>` （または `<atcoder/all>` ）で使える。頂点は $0$ から始まる。
 
-    for (vi group : g) {
-        cout << "[ ";
-        for (int v : group) cout << v << " ";
-        cout << "]\n";
-    }
-    // 出力例:
-    // [ 0 1 2 ]
-    // [ 3 4 ]
+| 書き方 | すること | 計算量 |
+| --- | --- | --- |
+| `dsu uf(n);` | $n$ 頂点で作る | $O(n)$ |
+| `uf.merge(u, v)` | $u$ と $v$ のグループを合わせる | ほぼ $O(1)$ |
+| `uf.same(u, v)` | 同じグループか（`bool`） | ほぼ $O(1)$ |
+| `uf.leader(u)` | $u$ のグループの代表 | ほぼ $O(1)$ |
+| `uf.size(u)` | $u$ のグループの要素数 | ほぼ $O(1)$ |
+| `uf.groups()` | グループごとの頂点の一覧（`vector<vector<int>>`） | $O(n)$ |
 
-    return 0;
-}
-```
-
-
-### 内部の仕組み
-- 内部では各グループを木構造として管理している
-- 根（root）: 木の最頂点にある要素
-- 2つの要素からそれぞれ親を上に辿っていき、最終的に到達する根が一致すれば、同じグループであると判定する
-- 統合の処理: 片方の木の根から、もう片方の木の根に対して辺を張ることでグループを合体させる
-
-構造体で実装する。
-
+#### 自分で書く
 ```C++
 struct UnionFind {
     vector<int> par, siz;
@@ -76,24 +52,91 @@ struct UnionFind {
         return par[x] = root(par[x]); // 経路圧縮
     }
 
-    // x と y が同じグループに属するかどうか (根が一致するかどうか)
+    // 同じグループか
     bool issame(int x, int y) {
         return root(x) == root(y);
     }
 
-    // x を含むグループと y を含むグループを併合する
+    // グループを合わせる。もう同じグループなら false
     bool unite(int x, int y) {
         int rx = root(x), ry = root(y);
-        if (rx == ry) return false; // すでに同じグループ
-        // union by size
-        if (siz[rx] < siz[ry]) swap(rx, ry);
+        if (rx == ry) return false;
+        if (siz[rx] < siz[ry]) swap(rx, ry); // union by size
         par[ry] = rx;
         siz[rx] += siz[ry];
         return true;
     }
 };
+```
+
+### 例題
+[競プロ典型90問 012 - Red Painting](https://atcoder.jp/contests/typical90/tasks/typical90_l)
+
+#### 問題
+$H \times W$ のマス目があり、最初は全部白い。 $Q$ 個の操作を順に行う。
+
+- `1 r c`：マス $(r, c)$ を赤くぬる（同じマスは2回ぬられない）
+- `2 ra ca rb cb`：2つのマスが両方とも赤で、赤いマスだけを上下左右に通って行き来できるか答える
+
+#### 制約
+- $1 \le H, W \le 2000$
+- $1 \le Q \le 10^5$
+
+#### 愚直解
+- 質問のたびに、赤いマスの上をBFSで調べる
+- 赤いマスは最大 $Q$ 個なので、1回 $O(Q)$ 、全部で $O(Q^2) = 10^{10}$ 回。間に合わない
+
+#### 改善
+1. 無駄はどこか
+    - 1マスぬって変わるのは、そのマスと上下左右のつながりだけ。なのに、質問のたびに全部のつながりを調べ直している
+    - 知りたいのは「行き来できるか」だけで、道順はいらない
+2. 前提条件を満たすか
+    - 赤いマスが白に戻ることはないので、つながりは増えるだけ
+    - 行き来に向きはない
+3. どう消えるか
+    - ぬった時に、上下左右の赤いマスとグループを合わせる。質問では同じグループかを見る
+    - マス $(r, c)$ は $r \times W + c$ という1つの番号にする
+4. 計算量
+    - 準備 $O(HW)$ と、1回ほぼ $O(1)$ の操作が $Q$ 回なので間に合う
+
+#### 実装例
+```C++
+#include <bits/stdc++.h>
+#include <atcoder/dsu>
+using namespace std;
+
+const int dr[] = {-1, 1, 0, 0};
+const int dc[] = {0, 0, -1, 1};
 
 int main() {
-    UnionFind uf(3); // 3頂点
+    int h, w, q;
+    cin >> h >> w >> q;
+    atcoder::dsu uf(h * w);
+    vector<vector<bool>> red(h, vector<bool>(w, false));
+
+    while (q--) {
+        int type;
+        cin >> type;
+        if (type == 1) {
+            int r, c;
+            cin >> r >> c;
+            r--; c--;
+            red[r][c] = true;
+            for (int d = 0; d < 4; d++) {
+                int nr = r + dr[d], nc = c + dc[d];
+                if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;
+                if (red[nr][nc]) uf.merge(r * w + c, nr * w + nc);
+            }
+        } else {
+            int ra, ca, rb, cb;
+            cin >> ra >> ca >> rb >> cb;
+            ra--; ca--; rb--; cb--;
+            bool ok = red[ra][ca] && red[rb][cb] && uf.same(ra * w + ca, rb * w + cb);
+            cout << (ok ? "Yes" : "No") << "\n";
+        }
+    }
 }
 ```
+
+### 補足
+- 同じマスを聞かれることがあるので、赤いかどうかも調べる。白いマスでも、自分自身とは同じグループになってしまう
