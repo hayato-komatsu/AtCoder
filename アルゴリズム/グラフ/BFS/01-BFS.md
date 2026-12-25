@@ -61,12 +61,12 @@
 
 ```C++
 struct edge {
-    int to;
-    int cost;
+    ll to;
+    ll cost;
 };
 
 int main() {
-    int n = 4; // 頂点の数
+    ll n = 4; // 頂点の数
 
     // 隣接リストによるグラフ表現
     vector<vector<edge>> g = {
@@ -78,18 +78,18 @@ int main() {
 
     vl dist(n, INF);
 
-    deque<int> dq;
+    deque<ll> dq;
 
     dist[0] = 0;
     dq.push_back(0);
 
     while (!dq.empty()) {
-        int v = dq.front();
+        ll v = dq.front();
         dq.pop_front();
 
         for (auto e : g[v]) {
-            int next_v = e.to;
-            int cost = e.cost;
+            ll next_v = e.to;
+            ll cost = e.cost;
 
             // より短い経路が見つかった場合のみ更新
             if(dist[next_v] > dist[v] + cost) {

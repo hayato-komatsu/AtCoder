@@ -48,12 +48,12 @@
 
 #### 実装例
 ```C++
-int n; cin >> n;
-vi ans;
+ll n; cin >> n;
+vl ans;
 
-auto dfs = [&](auto self, int step) -> void {
+auto dfs = [&](auto self, ll step) -> void {
     if(step == n) {
-        for(int x : ans) cout << x;
+        for(ll x : ans) cout << x;
         cout << endl;
         return;
     }

@@ -45,7 +45,7 @@ using namespace std;
 using namespace atcoder;
 
 int main() {
-    int n = 5;
+    ll n = 5;
     dsu uf(n); // 0, 1, 2, 3, 4 の 5 頂点
 
     // 0 と 1、1 と 2 をつなぐ
@@ -64,12 +64,12 @@ int main() {
     cout << uf.leader(2) << "\n";  // グループの代表元番号
 
     // グループ一覧の取得
-    vvi g = uf.groups();
+    vvi g = uf.groups(); // ACL が int で返すので、ここは vvi のまま
     cout << "グループ数: " << g.size() << "\n"; // 2
 
     for (vi group : g) {
         cout << "[ ";
-        for (int v : group) cout << v << " ";
+        for (ll v : group) cout << v << " ";
         cout << "]\n";
     }
     // 出力例:
@@ -83,24 +83,24 @@ int main() {
 #### 自分で書く
 ```C++
 struct UnionFind {
-    vector<int> par, siz;
+    vector<ll> par, siz;
 
-    UnionFind(int n) : par(n, -1), siz(n, 1) {}
+    UnionFind(ll n) : par(n, -1), siz(n, 1) {}
 
     // 根を求める
-    int root(int x) {
+    ll root(ll x) {
         if (par[x] == -1) return x;
         return par[x] = root(par[x]); // 経路圧縮
     }
 
     // x と y が同じグループに属するかどうか (根が一致するかどうか)
-    bool issame(int x, int y) {
+    bool issame(ll x, ll y) {
         return root(x) == root(y);
     }
 
     // x を含むグループと y を含むグループを併合する
-    bool unite(int x, int y) {
-        int rx = root(x), ry = root(y);
+    bool unite(ll x, ll y) {
+        ll rx = root(x), ry = root(y);
         if (rx == ry) return false; // すでに同じグループ
         // union by size
         if (siz[rx] < siz[ry]) swap(rx, ry);

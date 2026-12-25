@@ -60,7 +60,7 @@
 unordered_map<long long, long long> dp;
 dp[0] = 0;
 
-for (int x : items) {
+for (ll x : items) {
     unordered_map<long long, long long> next_dp;
     for (const auto& [val, cost] : dp) {
         next_dp[val] = max(next_dp[val], cost);

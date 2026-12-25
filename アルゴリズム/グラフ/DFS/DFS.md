@@ -29,24 +29,25 @@
 ```C++
 #include <bits/stdc++.h>
 using namespace std;
-#define rep(i,n) for(int i=0;i<(n);i++)
+using ll = long long;
+#define rep(i,n) for(ll i=0;i<(n);i++)
 
 // グローバル変数、または引数でグラフと訪問フラグを管理する
-vector<vector<int>> g;
+vector<vector<ll>> g;
 vector<bool> seen;
 
-void dfs(int v) {
+void dfs(ll v) {
     seen[v] = true; // 現在の頂点 v を訪問済みにする
 
     // 頂点 v から行けるすべての頂点 next_v を調べる
-    for (int next_v : g[v]) {
+    for (ll next_v : g[v]) {
         if (seen[next_v]) continue; // 訪問済みならスルー
         dfs(next_v); // 行き止まるまで、さらに奥深くへ再帰的に進む
     }
 }
 
 int main() {
-    int n = 4;
+    ll n = 4;
     g = {{1, 2}, {2, 3}, {3}, {}};
     seen.assign(n, false); // 全て未訪問(false)で初期化
 
@@ -60,19 +61,20 @@ int main() {
 ```C++
 #include <bits/stdc++.h>
 using namespace std;
+using ll = long long;
 
 int main() {
-    int n = 5; // 頂点数
-    vector<vector<int>> g(n);
+    ll n = 5; // 頂点数
+    vector<vector<ll>> g(n);
     g[0] = {1, 2};
     g[1] = {3, 4};
 
     vector<bool> visited(n, false);
 
-    auto dfs = [&](auto self, int v) -> void {
+    auto dfs = [&](auto self, ll v) -> void {
         visited[v] = true;
 
-        for (int next_v : g[v]) {
+        for (ll next_v : g[v]) {
             if (!visited[next_v]) {
                 self(self, next_v); // 次の頂点へ再帰
             }
@@ -89,7 +91,7 @@ int main() {
 - 呼ぶ時も `self(self, 次の状態)` と書く
 - `[&]`：外側の変数（`g` や `visited` ）を、そのまま使ったり書きかえたりできるようにする
 - `-> void`：何を返すかを書く
-- 値を返すなら `-> int` などにする
+- 値を返すなら `-> ll` などにする
 
 #### 書き方3： `stack`
 - 再帰が深くなりすぎて落ちる心配がない
@@ -97,27 +99,28 @@ int main() {
 ```C++
 #include <bits/stdc++.h>
 using namespace std;
-#define rep(i,n) for(int i=0;i<(n);i++)
+using ll = long long;
+#define rep(i,n) for(ll i=0;i<(n);i++)
 
 int main() {
-    int n = 4;
-    vector<vector<int>> g = {{1, 2}, {2, 3}, {3}, {}};
+    ll n = 4;
+    vector<vector<ll>> g = {{1, 2}, {2, 3}, {3}, {}};
     vector<bool> seen(n, false);
     
-    stack<int> stk; // 探索用のスタック
+    stack<ll> stk; // 探索用のスタック
 
     // 初期化（スタート地点をスタックに入れて訪問済みにする）
     stk.push(0);
 
     while (!stk.empty()) {
-        int v = stk.top(); // スタックの先頭（一番最後に入れた要素）を取り出す
+        ll v = stk.top(); // スタックの先頭（一番最後に入れた要素）を取り出す
         stk.pop();
 
         if (seen[v]) continue; // 取り出したとき、すでに訪問済みならスルー
         seen[v] = true;
 
         // 次に行ける頂点をスタックに積む
-        for (int next_v : g[v]) {
+        for (ll next_v : g[v]) {
             if (seen[next_v]) continue;
             stk.push(next_v); // 後から入れたものが先に探索される
         }
@@ -190,7 +193,7 @@ cout << ans << endl;
 - だめだと分かった枝をそこで切る「枝刈り」で減らす
 
 ```C++
-auto dfs = [&](auto self, int v, int count) -> void {
+auto dfs = [&](auto self, ll v, ll count) -> void {
     // 終了条件（ベースケース）
     if (count == n) {
         ans++;
@@ -201,7 +204,7 @@ auto dfs = [&](auto self, int v, int count) -> void {
     seen[v] = true;
 
     // 次の状態へ遷移
-    for (int to : g[v]) {
+    for (ll to : g[v]) {
         if (!seen[to]) {
             self(self, to, count + 1);
         }

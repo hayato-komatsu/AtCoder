@@ -60,9 +60,9 @@
 - 4頂点のグラフの例
 
 ```C++
-int n = 4; // 頂点の数
+ll n = 4; // 頂点の数
 // 隣接リストによるグラフ表現
-vector<vector<int>> g = {
+vector<vector<ll>> g = {
     {1, 2}, // 0番から1, 2へ行ける
     {2, 3}, // 1番から2, 3へ行ける
     {3},    // 2番から3へ行ける
@@ -70,10 +70,10 @@ vector<vector<int>> g = {
 };
 
 // 各頂点への最短距離を記録する配列（-1で初期化して未訪問を表す）
-vector<int> dist(n, -1);
+vector<ll> dist(n, -1);
 
 // 探索に使うキュー
-queue<int> que;
+queue<ll> que;
 
 // スタート地点（頂点0）の初期化
 dist[0] = 0;
@@ -81,11 +81,11 @@ que.push(0); // キューにスタートを追加
 
 // キューが空になるまで探索を続ける
 while (!que.empty()) {
-    int v = que.front(); // キューの先頭から現在の頂点を取り出す
+    ll v = que.front(); // キューの先頭から現在の頂点を取り出す
     que.pop();
 
     // 現在の頂点 v から行けるすべての頂点 next_v を調べる
-    for (int next_v : g[v]) {
+    for (ll next_v : g[v]) {
         // すでに訪問済みならスルー
         if (dist[next_v] != -1) continue;
 

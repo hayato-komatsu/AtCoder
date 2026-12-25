@@ -58,7 +58,7 @@ $$
 #### 実装例
 ```C++
 int main() {
-    int n, m, k;
+    ll n, m, k;
     cin >> n >> m >> k;
 
     vvl dp(n + 1, vl(k + 1));

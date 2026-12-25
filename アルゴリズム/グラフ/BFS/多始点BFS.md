@@ -64,18 +64,18 @@
 using namespace std;
 
 // 4方向の移動ベクトル
-const int dr[] = {-1, 1, 0, 0};
-const int dc[] = {0, 0, -1, 1};
+const ll dr[] = {-1, 1, 0, 0};
+const ll dc[] = {0, 0, -1, 1};
 
 int main() {
-    int h, w;
+    ll h, w;
     cin >> h >> w;
     vector<string> grid(h);
     rep(i, h) cin >> grid[i];
 
     // -1 は「未到達」を表す
-    vvi dist(h, vi(w, -1));
-    queue<pii> que;
+    vvl dist(h, vl(w, -1));
+    queue<pll> que;
 
     // 条件を満たすマスをすべてキューに入れる
     rep(i, h) {
@@ -93,8 +93,8 @@ int main() {
         que.pop();
 
         rep(d, 4) {
-            int nr = r + dr[d];
-            int nc = c + dc[d];
+            ll nr = r + dr[d];
+            ll nc = c + dc[d];
 
             // 必ず先に範囲外チェック
             if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;

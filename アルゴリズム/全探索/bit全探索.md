@@ -29,10 +29,11 @@
 ```C++
 #include <bits/stdc++.h>
 using namespace std;
-#define rep(i,n) for(int i=0;i<(n);i++)
+using ll = long long;
+#define rep(i,n) for(ll i=0;i<(n);i++)
 
 int main() {
-    int n = 3; // 要素の数
+    ll n = 3; // 要素の数
     vector<string> items = {"リンゴ", "ミカン", "バナナ"};
 
     // 1 << n は 2^n という意味である。
