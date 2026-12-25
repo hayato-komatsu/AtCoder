@@ -20,11 +20,12 @@
 
 ### 例題
 #### 問題
-- 長さ $N$ の数列で、どの要素も $0$ 以上 $M$ 以下の整数、合計がちょうど $K$ のものは何通りあるか。 $998244353$ で割った余りを求める
+- 長さ $N$ の数列で、どの要素も $0$ 以上 $M$ 以下の整数、合計がちょうど $K$ のものは何通りあるか
 
 #### 制約
 - $1 \le N \le 100$
 - $1 \le M, K \le 10^5$
+- 答えも途中の値も `ll` に入る
 
 #### 愚直解
 - 全部の数列を作ると $(M + 1)^N$ 通りで間に合わない
@@ -55,29 +56,30 @@ $$
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
-
 int main() {
     int n, m, k;
     cin >> n >> m >> k;
-    const long long MOD = 998244353;
 
-    vector<long long> dp(k + 1, 0); // 今の段だけ持つ
-    dp[0] = 1;
+    vvl dp(n + 1, vl(k + 1));
+    dp[0][0] = 1;
 
-    for (int i = 0; i < n; i++) {
-        vector<long long> sum(k + 2, 0);
-        for (int j = 0; j <= k; j++) sum[j + 1] = (sum[j] + dp[j]) % MOD;
+    rep(i, n) {
+        vl sum(k + 2);
+        rep(j, k + 1) {
+            sum[j + 1] = sum[j] + dp[i][j];
+        }
 
-        for (int j = 0; j <= k; j++) {
-            dp[j] = (sum[j + 1] - sum[max(0, j - m)] + MOD) % MOD;
+        rep(j, k + 1) {
+            dp[i + 1][j] = sum[j + 1] - sum[max<ll>(0, j - m)];
         }
     }
-    cout << dp[k] << endl;
+
+    cout << dp[n][k] << "\n";
+
+    return 0;
 }
 ```
 
 ### 補足
-- $j$ は $K$ まで見るので、ループは `j <= k` 。`j < k` にすると、答えの $dp[N][K]$ が計算されない
-- 余りどうしの引き算は負になることがあるので、`MOD` を足してから割る
+- $j$ は $K$ まで見るので、ループは `rep(j, k + 1)` 。`rep(j, k)` にすると、答えの $dp[N][K]$ が計算されない
+- 余りを求める問題なら `mint` で持つ。`ll` のまま引き算をすると、負になることがある

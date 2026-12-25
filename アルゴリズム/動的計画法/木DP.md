@@ -58,34 +58,36 @@ DFS の引数に1つ前の頂点 $p$ を持たせ、`nv == p` を飛ばせば、
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+ll n; cin >> n;
+vvl g(n), dp(n, vl(2));
 
-int main() {
-    int n;
-    cin >> n;
-    vector<vector<int>> g(n);
-    for (int i = 0; i < n - 1; i++) {
-        int u, v;
-        cin >> u >> v;
-        u--; v--;
-        g[u].push_back(v);
-        g[v].push_back(u);
-    }
-
-    vector<array<int, 2>> dp(n);
-    auto dfs = [&](auto self, int v, int p) -> void {
-        dp[v][0] = 0;
-        dp[v][1] = 1;
-        for (int nv : g[v]) {
-            if (nv == p) continue; // 親には戻らない
-            self(self, nv, v);     // 先に子を計算する
-            dp[v][0] += max(dp[nv][0], dp[nv][1]);
-            dp[v][1] += dp[nv][0];
-        }
-    };
-    dfs(dfs, 0, -1);
-
-    cout << max(dp[0][0], dp[0][1]) << endl;
+rep(i, n-1) {
+    ll u, v;
+    cin >> u >> v;
+    --u; --v;
+    g[u].push_back(v);
+    g[v].push_back(u);
 }
+
+auto dfs = [&](auto self, ll v, ll p) -> void {
+    dp[v][0] = 0;
+    dp[v][1] = 1;
+
+    for(ll nv : g[v]) {
+        if(nv == p) continue; // 親への逆流を防ぐ
+
+        // 子を先に探索
+        self(self, nv, v);
+
+        // 帰りがけに子の計算結果を集約
+        dp[v][0] += max(dp[nv][0], dp[nv][1]);
+        dp[v][1] += dp[nv][0];
+    }
+};
+
+// 頂点 0 を根として探索
+dfs(dfs, 0, -1);
+
+// 根における最大値が全体の最適解
+cout << max(dp[0][0], dp[0][1]) << endl;
 ```

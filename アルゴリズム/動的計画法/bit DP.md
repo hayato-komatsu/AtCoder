@@ -55,37 +55,31 @@
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
-using ll = long long;
+ll n; cin >> n;
+vvl cost(n, vl(n));
+rep(i, n) rep(j, n) cin >> cost[i][j];
 
-int main() {
-    int n;
-    cin >> n;
-    vector<vector<ll>> cost(n, vector<ll>(n));
-    for (auto &row : cost) for (ll &x : row) cin >> x;
+vvl dp(1 << n, vl(n, INF));
+dp[1][0] = 0;
 
-    const ll INF = 1LL << 60;
-    vector<vector<ll>> dp(1 << n, vector<ll>(n, INF));
-    dp[1][0] = 0; // 都市 0 だけ訪れて、都市 0 にいる
+rep(mask, (1 << n)) {
+    rep(v, n) {
+        if(dp[mask][v] == INF) continue;
 
-    for (int mask = 0; mask < (1 << n); mask++) {
-        for (int v = 0; v < n; v++) {
-            if (dp[mask][v] == INF) continue;
-            for (int u = 0; u < n; u++) {
-                if ((mask >> u) & 1) continue; // もう訪れた
-                int nmask = mask | (1 << u);
-                dp[nmask][u] = min(dp[nmask][u], dp[mask][v] + cost[v][u]);
+        rep(u, n) {
+            // 都市 u が未訪問か確認
+            if(!((mask >> u) & 1)) {
+                ll nxt = mask | (1 << u);
+                dp[nxt][u] = min(dp[nxt][u], dp[mask][v] + cost[v][u]);
             }
         }
     }
-
-    ll ans = INF;
-    for (int v = 1; v < n; v++) {
-        ans = min(ans, dp[(1 << n) - 1][v] + cost[v][0]);
-    }
-    cout << ans << endl;
 }
+
+ll ans = INF;
+rep(v, n) ans = min(ans, dp[(1 << n) - 1][v] + cost[v][0]);
+
+cout << ans << endl;
 ```
 
 ### 補足

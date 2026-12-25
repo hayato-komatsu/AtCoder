@@ -29,15 +29,15 @@
 
 ### 例題
 #### 問題
-- $N$ 頂点 $M$ 辺の有向グラフがある。各辺の重みは $0$ か $1$
-- 頂点 $1$ から各頂点への最短距離を出力する。行けなければ $-1$
+- $N$ 頂点 $M$ 辺の有向グラフがある（頂点の番号は $0$ から）。各辺の重みは $0$ か $1$
+- 頂点 $0$ から各頂点への最短距離を出力する。行けなければ $-1$
 
 #### 制約
 - $1 \le N \le 10^6$
 - $0 \le M \le 10^6$
 
 #### 愚直解
-- 頂点 $1$ からの行き方を全部試し、重みの合計が一番小さいものを選ぶ
+- 頂点 $0$ からの行き方を全部試し、重みの合計が一番小さいものを選ぶ
 - 行き方は指数的な数になるので間に合わない
 
 #### 改善
@@ -52,39 +52,55 @@
     - $O(N + M)$
 
 #### 実装例
+4頂点のグラフの例。
+
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+struct edge {
+    int to;
+    int cost;
+};
 
 int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<vector<pair<int, int>>> g(n); // （行き先, 重み）
-    for (int i = 0; i < m; i++) {
-        int u, v, c;
-        cin >> u >> v >> c;
-        u--; v--;
-        g[u].push_back({v, c});
-    }
+    int n = 4; // 頂点の数
 
-    const int INF = 1e9;
-    vector<int> dist(n, INF);
+    // 隣接リストによるグラフ表現
+    vector<vector<edge>> g = {
+        {{1, 1}, {2, 0}}, // 0番から 1へ(コスト1), 2へ(コスト0)
+        {{2, 0}, {3, 1}}, // 1番から 2へ(コスト0), 3へ(コスト1)
+        {{3, 1}},         // 2番から 3へ(コスト1)
+        {}                // 3番からはどこにも行けない
+    };
+
+    vl dist(n, INF);
+
     deque<int> dq;
+
     dist[0] = 0;
     dq.push_back(0);
 
     while (!dq.empty()) {
         int v = dq.front();
         dq.pop_front();
-        for (auto [nv, cost] : g[v]) {
-            if (dist[v] + cost >= dist[nv]) continue; // 短くならない
-            dist[nv] = dist[v] + cost;
-            if (cost == 0) dq.push_front(nv);
-            else dq.push_back(nv);
+
+        for (auto e : g[v]) {
+            int next_v = e.to;
+            int cost = e.cost;
+
+            // より短い経路が見つかった場合のみ更新
+            if(dist[next_v] > dist[v] + cost) {
+                dist[next_v] = dist[v] + cost;
+
+                if(cost == 0) dq.push_front(next_v);
+                else dq.push_back(next_v);
+            }
         }
     }
 
-    for (int i = 0; i < n; i++) cout << (dist[i] == INF ? -1 : dist[i]) << "\n";
+    // 結果出力
+    rep(i, n) {
+        if(dist[i] == INF) cout << -1 << endl; // i は到達不能
+        else cout << dist[i] << endl; // iへの最短距離は dist[i]
+    }
 }
 ```
 

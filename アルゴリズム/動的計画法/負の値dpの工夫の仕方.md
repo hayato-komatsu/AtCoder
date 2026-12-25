@@ -15,14 +15,14 @@
 
 ### アルゴリズム
 1. `dp` を「値 → その値での一番よい答え」の `map` にする。最初は `dp[0] = 0` だけ入れる
-2. 要素 $x$ ごとに、新しい `map` の `ndp` を作る
-    - `dp` に入っている（値, 答え）を全部見て、「使わない」「使う」の両方を `ndp` に入れる
+2. 要素 $x$ ごとに、新しい `map` の `next_dp` を作る
+    - `dp` に入っている（値, 答え）を全部見て、「使わない」「使う」の両方を `next_dp` に入れる
     - 同じ値があれば、よい方を残す
-3. `dp` を `ndp` に置きかえる。`dp = move(ndp)` とすると、中身をコピーせずに渡せる
+3. `dp` を `next_dp` に置きかえる。`dp = move(next_dp)` とすると、中身をコピーせずに渡せる
 
 ### 例題
 #### 問題
-- $N$ 個の整数 $A_1, ..., A_N$ がある（負の数もある）。いくつか選び、合計をちょうど $K$ にする
+- $N$ 個の整数 $A_1, ..., A_N$ がある（負の数もある。コードでは `items` ）。いくつか選び、合計をちょうど $K$ にする
 - 選べる個数の最大値を求める。できなければ $-1$
 
 #### 制約
@@ -47,46 +47,43 @@
     - $N \times 2 \times 10^4 = 2 \times 10^6$ 回くらいなので間に合う
 
 #### 実装例
+`dp.count(k)` が $1$ なら `dp[k]` が答え、 $0$ なら $-1$ 。
+
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+unordered_map<long long, long long> dp;
+dp[0] = 0;
 
-int main() {
-    int n, k;
-    cin >> n >> k;
-    vector<int> a(n);
-    for (int &x : a) cin >> x;
-
-    unordered_map<int, int> dp; // 合計 → 選んだ個数の最大値
-    dp[0] = 0;
-
-    for (int x : a) {
-        unordered_map<int, int> ndp = dp; // x を選ばない
-        for (auto [sum, cnt] : dp) {      // x を選ぶ
-            ndp[sum + x] = max(ndp[sum + x], cnt + 1);
-        }
-        dp = move(ndp);
+for (int x : items) {
+    unordered_map<long long, long long> next_dp;
+    for (const auto& [val, cost] : dp) {
+        next_dp[val] = max(next_dp[val], cost);
+        next_dp[val + x] = max(next_dp[val + x], cost + 1);
     }
-
-    cout << (dp.count(k) ? dp[k] : -1) << endl;
+    dp = move(next_dp);
+    // std::move を使ってポインタ・内部バッファの付け替えのみでテーブルを更新します（コピーのオーバーヘッドを回避して $O(1)$ で更新）。
 }
 ```
 
 ### 補足
+- `next_dp` より `ndp` を使おう
+
 #### 初めて入れる値に注意
-- `ndp[y]` は、まだない時に勝手に $0$ として作られる。この例題は個数が $0$ 以上なので困らないが、答えが負になる問題や、最小値を求める問題では、`count` であるかを調べてから比べる
+- `next_dp[y]` は、まだない時に勝手に $0$ として作られる。この例題は個数が $0$ 以上なので困らないが、答えが負になる問題や、最小値を求める問題では、`count` であるかを調べてから比べる
 
 #### 全体をずらして配列に入れる方法
 - 合計が $-L$ 以上なら、番号を「合計 $+ L$ 」にすれば $0$ 以上になる
 - 「作れるか」だけなら `bitset` が使え、約 $64$ 倍速くなる
 
 ```C++
-const int L = 10000; // 合計は -L 以上 L 以下
+const ll L = 10000; // 合計は -L 以上 L 以下
 bitset<2 * L + 1> dp;
 dp[0 + L] = 1; // 合計 0
-for (int x : a) {
-    if (x >= 0) dp |= dp << x;
-    else dp |= dp >> (-x);
+
+for(ll x : items) {
+    if(x >= 0) dp |= (dp << x);
+    else dp |= (dp >> (-x));
 }
-bool ok = dp[k + L]; // 合計 k が作れるか
+
+if(dp[k + L]) yes; // 合計 k が作れる
+else no;
 ```

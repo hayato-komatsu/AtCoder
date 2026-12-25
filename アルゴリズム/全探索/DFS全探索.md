@@ -45,30 +45,23 @@
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+int n; cin >> n;
+vi ans;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> cur; // 今までに決めた文字
+auto dfs = [&](auto self, int step) -> void {
+    if(step == n) {
+        for(int x : ans) cout << x;
+        cout << endl;
+        return;
+    }
 
-    auto dfs = [&](auto self, int step) -> void {
-        // 全部決め終わった
-        if (step == n) {
-            for (int x : cur) cout << x;
-            cout << "\n";
-            return;
-        }
-
-        for (int x = 0; x < 2; x++) {
-            cur.push_back(x);
-            self(self, step + 1);
-            cur.pop_back(); // バックトラック
-        }
-    };
-    dfs(dfs, 0);
-}
+    rep(i, 2) {
+        ans.push_back(i);
+        self(self, step + 1);
+        ans.pop_back(); // バックトラック
+    }
+};
+dfs(dfs, 0);
 ```
 
 ### 補足

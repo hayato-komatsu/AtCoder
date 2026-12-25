@@ -30,15 +30,15 @@
 
 ### 例題
 #### 問題
-- $N$ 頂点 $M$ 辺の有向グラフがある
-- 頂点 $1$ から各頂点へ行くのに通る辺の数の最小値を出力する。行けなければ $-1$
+- $N$ 頂点 $M$ 辺の有向グラフがある（頂点の番号は $0$ から）
+- 頂点 $0$ から各頂点へ行くのに通る辺の数の最小値を求める。行けなければ $-1$
 
 #### 制約
 - $1 \le N \le 2 \times 10^5$
 - $0 \le M \le 2 \times 10^5$
 
 #### 愚直解
-- 頂点 $1$ からの行き方を全部試し、頂点ごとに一番短いものを選ぶ
+- 頂点 $0$ からの行き方を全部試し、頂点ごとに一番短いものを選ぶ
 - 分かれ道のたびに行き方が増え、指数的な数になるので間に合わない
 
 #### 改善
@@ -53,37 +53,47 @@
     - 各頂点と各辺を1回ずつ見るだけなので $O(N + M)$
 
 #### 実装例
+4頂点のグラフの例。
+
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+int n = 4; // 頂点の数
+// 隣接リストによるグラフ表現
+vector<vector<int>> g = {
+    {1, 2}, // 0番から1, 2へ行ける
+    {2, 3}, // 1番から2, 3へ行ける
+    {3},    // 2番から3へ行ける
+    {}      // 3番からはどこにも行けない
+};
 
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<vector<int>> g(n);
-    for (int i = 0; i < m; i++) {
-        int u, v;
-        cin >> u >> v;
-        u--; v--;
-        g[u].push_back(v); // 無向グラフなら g[v].push_back(u) も書く
+// 各頂点への最短距離を記録する配列（-1で初期化して未訪問を表す）
+vector<int> dist(n, -1);
+
+// 探索に使うキュー
+queue<int> que;
+
+// スタート地点（頂点0）の初期化
+dist[0] = 0;
+que.push(0); // キューにスタートを追加
+
+// キューが空になるまで探索を続ける
+while (!que.empty()) {
+    int v = que.front(); // キューの先頭から現在の頂点を取り出す
+    que.pop();
+
+    // 現在の頂点 v から行けるすべての頂点 next_v を調べる
+    for (int next_v : g[v]) {
+        // すでに訪問済みならスルー
+        if (dist[next_v] != -1) continue;
+
+        // 未訪問の場合、距離を「現在の距離 + 1」で確定させる
+        dist[next_v] = dist[v] + 1;
+        que.push(next_v); // 次に探索するためキューにいれる
     }
+}
 
-    vector<int> dist(n, -1); // -1 は未訪問
-    queue<int> que;
-    dist[0] = 0;
-    que.push(0);
-
-    while (!que.empty()) {
-        int v = que.front();
-        que.pop();
-        for (int nv : g[v]) {
-            if (dist[nv] != -1) continue; // もう来たことがある
-            dist[nv] = dist[v] + 1;
-            que.push(nv);
-        }
-    }
-
-    for (int i = 0; i < n; i++) cout << dist[i] << "\n";
+// 結果出力
+rep(i, n) {
+    cout << "頂点 " << i << " への最短距離: " << dist[i] << endl;
 }
 ```
 

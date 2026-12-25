@@ -47,24 +47,19 @@
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+ll n; cin >> n;
+string s; cin >> s;
+string t = "atcoder";
+const ll MOD = 1000000007;
 
-int main() {
-    int n;
-    string s, t = "atcoder";
-    cin >> n >> s;
-    const long long MOD = 1000000007;
+vl dp(t.size() + 1); // dp[j] = t の先頭 j 文字を作る選び方の数
+dp[0] = 1;
 
-    int len = t.size();
-    vector<long long> dp(len + 1, 0); // dp[j] = t の先頭 j 文字を作る選び方の数
-    dp[0] = 1;
-
-    for (char c : s) {
-        for (int j = len - 1; j >= 0; j--) { // 大きい方から
-            if (c == t[j]) dp[j + 1] = (dp[j + 1] + dp[j]) % MOD;
-        }
+for(char c : s) {
+    repr(j, t.size()) { // 大きい方から
+        if(c == t[j]) dp[j + 1] = (dp[j + 1] + dp[j]) % MOD;
     }
-    cout << dp[len] << endl;
 }
+
+cout << dp[t.size()] << endl;
 ```

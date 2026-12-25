@@ -39,6 +39,48 @@
 | `uf.size(u)` | $u$ のグループの要素数 | ほぼ $O(1)$ |
 | `uf.groups()` | グループごとの頂点の一覧（`vector<vector<int>>`） | $O(n)$ |
 
+```C++
+#include <bits/stdc++.h>
+#include <atcoder/all>
+using namespace std;
+using namespace atcoder;
+
+int main() {
+    int n = 5;
+    dsu uf(n); // 0, 1, 2, 3, 4 の 5 頂点
+
+    // 0 と 1、1 と 2 をつなぐ
+    uf.merge(0, 1);
+    uf.merge(1, 2);
+
+    // 3 と 4 をつなぐ
+    uf.merge(3, 4);
+
+    // 判定
+    cout << uf.same(0, 2) << "\n";  // 1
+    cout << uf.same(0, 3) << "\n";  // 0
+
+    // サイズ・代表元
+    cout << uf.size(0) << "\n";    // 3 (0, 1, 2)
+    cout << uf.leader(2) << "\n";  // グループの代表元番号
+
+    // グループ一覧の取得
+    vvi g = uf.groups();
+    cout << "グループ数: " << g.size() << "\n"; // 2
+
+    for (vi group : g) {
+        cout << "[ ";
+        for (int v : group) cout << v << " ";
+        cout << "]\n";
+    }
+    // 出力例:
+    // [ 0 1 2 ]
+    // [ 3 4 ]
+
+    return 0;
+}
+```
+
 #### 自分で書く
 ```C++
 struct UnionFind {
@@ -52,21 +94,26 @@ struct UnionFind {
         return par[x] = root(par[x]); // 経路圧縮
     }
 
-    // 同じグループか
+    // x と y が同じグループに属するかどうか (根が一致するかどうか)
     bool issame(int x, int y) {
         return root(x) == root(y);
     }
 
-    // グループを合わせる。もう同じグループなら false
+    // x を含むグループと y を含むグループを併合する
     bool unite(int x, int y) {
         int rx = root(x), ry = root(y);
-        if (rx == ry) return false;
-        if (siz[rx] < siz[ry]) swap(rx, ry); // union by size
+        if (rx == ry) return false; // すでに同じグループ
+        // union by size
+        if (siz[rx] < siz[ry]) swap(rx, ry);
         par[ry] = rx;
         siz[rx] += siz[ry];
         return true;
     }
 };
+
+int main() {
+    UnionFind uf(3); // 3頂点
+}
 ```
 
 ### 例題
@@ -101,39 +148,27 @@ $H \times W$ のマス目があり、最初は全部白い。 $Q$ 個の操作�
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-#include <atcoder/dsu>
-using namespace std;
+ll h, w, q; cin >> h >> w >> q;
+dsu uf(h * w);
+vvb red(h, vb(w, false));
 
-const int dr[] = {-1, 1, 0, 0};
-const int dc[] = {0, 0, -1, 1};
-
-int main() {
-    int h, w, q;
-    cin >> h >> w >> q;
-    atcoder::dsu uf(h * w);
-    vector<vector<bool>> red(h, vector<bool>(w, false));
-
-    while (q--) {
-        int type;
-        cin >> type;
-        if (type == 1) {
-            int r, c;
-            cin >> r >> c;
-            r--; c--;
-            red[r][c] = true;
-            for (int d = 0; d < 4; d++) {
-                int nr = r + dr[d], nc = c + dc[d];
-                if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;
-                if (red[nr][nc]) uf.merge(r * w + c, nr * w + nc);
-            }
-        } else {
-            int ra, ca, rb, cb;
-            cin >> ra >> ca >> rb >> cb;
-            ra--; ca--; rb--; cb--;
-            bool ok = red[ra][ca] && red[rb][cb] && uf.same(ra * w + ca, rb * w + cb);
-            cout << (ok ? "Yes" : "No") << "\n";
+rep(i, q) {
+    ll t; cin >> t;
+    if(t == 1) {
+        ll r, c; cin >> r >> c;
+        r--; c--;
+        red[r][c] = true;
+        rep(d, 4) {
+            ll nr = r + dr[d];
+            ll nc = c + dc[d];
+            if(!inside(nr, nc, h, w)) continue;
+            if(red[nr][nc]) uf.merge(r * w + c, nr * w + nc);
         }
+    }else {
+        ll ra, ca, rb, cb; cin >> ra >> ca >> rb >> cb;
+        ra--; ca--; rb--; cb--;
+        if(red[ra][ca] and red[rb][cb] and uf.same(ra * w + ca, rb * w + cb)) yes;
+        else no;
     }
 }
 ```

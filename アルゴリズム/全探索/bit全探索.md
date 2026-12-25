@@ -24,6 +24,29 @@
 
 例： $N = 3$ の時、 $i = 5 = 101_{(2)}$ は「0番目と2番目を選ぶ」を表す。
 
+#### 実装
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+#define rep(i,n) for(int i=0;i<(n);i++)
+
+int main() {
+    int n = 3; // 要素の数
+    vector<string> items = {"リンゴ", "ミカン", "バナナ"};
+
+    // 1 << n は 2^n という意味である。
+    // n = 3 の場合、1 << 3 は 8 になり、i は 0 から 7 までループする。
+    rep(i, (1 << n)) {        
+        rep(j, n) {
+            // i の j 番目のビットが 1（選ばれている）かどうかを判定
+            if ((i >> j) & 1) {
+                cout << items[j] << endl;
+            }
+        }
+    }
+}
+```
+
 ### 例題
 [ABC128 C - Switches](https://atcoder.jp/contests/abc128/tasks/abc128_c)
 
@@ -53,39 +76,32 @@
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<vector<int>> s(m); // s[i] = 電球 i につながるスイッチ
-    for (int i = 0; i < m; i++) {
-        int k;
-        cin >> k;
-        s[i].resize(k);
-        for (int &x : s[i]) {
-            cin >> x;
-            x--;
-        }
+ll n, m; cin >> n >> m;
+vvl s(m); // s[i] = 電球 i につながるスイッチ
+rep(i, m) {
+    ll k; cin >> k;
+    rep(j, k) {
+        ll x; cin >> x;
+        s[i].push_back(x - 1);
     }
-    vector<int> p(m);
-    for (int &x : p) cin >> x;
-
-    int ans = 0;
-    for (int bit = 0; bit < (1 << n); bit++) {
-        bool ok = true;
-        for (int i = 0; i < m; i++) {
-            int cnt = 0; // on になっているスイッチの個数
-            for (int x : s[i]) {
-                if ((bit >> x) & 1) cnt++;
-            }
-            if (cnt % 2 != p[i]) ok = false;
-        }
-        if (ok) ans++;
-    }
-    cout << ans << endl;
 }
+vl p(m);
+rep(i, m) cin >> p[i];
+
+ll ans = 0;
+rep(bit, (1 << n)) {
+    bool ok = true;
+    rep(i, m) {
+        ll cnt = 0; // on になっているスイッチの個数
+        for(ll x : s[i]) {
+            if((bit >> x) & 1) cnt++;
+        }
+        if(cnt % 2 != p[i]) ok = false;
+    }
+    if(ok) ans++;
+}
+
+cout << ans << endl;
 ```
 
 ### 補足

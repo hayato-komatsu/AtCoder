@@ -49,62 +49,82 @@
     - 同じマスでも、ハンマーが残っているかで動ける所が変わる
     - 様子は「まだ使っていない」「使った」の2種類だけ
 3. どう消えるか
-    - `dist[r][c][used]` として、1回だけBFSをする
-    - 壁へ進めるのは `used = 0` の時だけで、進むと `used = 1` になる
+    - `dist[r][c][count]` （ `count` は壁を壊した回数）として、1回だけBFSをする
+    - 壁へ進めるのは `count = 0` の時だけで、進むと `count = 1` になる
 4. 計算量
     - $O(HW \times 2)$ なので間に合う
 
 #### 実装例
 ```C++
-#include <bits/stdc++.h>
-using namespace std;
+struct state {
+    ll r, c;
+    ll cnt; // 壁破壊を使った回数
+};
 
-const int dr[] = {-1, 1, 0, 0};
-const int dc[] = {0, 0, -1, 1};
+const ll dr[] = {-1, 1, 0, 0};
+const ll dc[] = {0, 0, -1, 1};
 
 int main() {
-    int h, w;
-    cin >> h >> w;
-    vector<string> s(h);
-    for (auto &row : s) cin >> row;
+    ll h, w; cin >> h >> w;
 
-    int sr = 0, sc = 0, gr = 0, gc = 0;
-    for (int i = 0; i < h; i++) {
-        for (int j = 0; j < w; j++) {
-            if (s[i][j] == 'S') { sr = i; sc = j; }
-            if (s[i][j] == 'G') { gr = i; gc = j; }
+    vs grid(h);
+    ll sr, sc, gr, gc;
+
+    rep(i, h) {
+        cin >> grid[i];
+        rep(j, w) {
+            if(grid[i][j] == 'S') {
+                sr = i;
+                sc = j;
+            }else if(grid[i][j] == 'G') {
+                gr = i;
+                gc = j;
+            }
         }
     }
 
-    // dist[r][c][used]  used = ハンマーを使った回数
-    vector<vector<array<int, 2>>> dist(h, vector<array<int, 2>>(w, {-1, -1}));
-    queue<array<int, 3>> que;
+    vvvl dist(h, vvl(w, vl(2, -1)));
+    queue<state> que;
+
+    // スタート地点の設定
     dist[sr][sc][0] = 0;
     que.push({sr, sc, 0});
 
     while (!que.empty()) {
-        auto [r, c, used] = que.front();
+        auto [r, c, count] = que.front();
         que.pop();
-        for (int d = 0; d < 4; d++) {
-            int nr = r + dr[d], nc = c + dc[d];
-            if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;
 
-            int nused = used;
-            if (s[nr][nc] == '#') nused++; // 壁に入るにはハンマーを使う
-            if (nused > 1) continue;
-            if (dist[nr][nc][nused] != -1) continue;
+        rep(i, 4) {
+            ll nr = r + dr[i];
+            ll nc = c + dc[i];
 
-            dist[nr][nc][nused] = dist[r][c][used] + 1;
-            que.push({nr, nc, nused});
+            if (!inside(nr, nc, h, w)) continue;
+
+            char nv = grid[nr][nc];
+
+            if (nv == '.' or nv == 'S' or nv == 'G') {
+                if (dist[nr][nc][count] == -1) {
+                    dist[nr][nc][count] = dist[r][c][count] + 1;
+                    que.push({nr, nc, count});
+                }
+            }else if (nv == '#' and count == 0) {
+                if (dist[nr][nc][1] == -1) {
+                    dist[nr][nc][1] = dist[r][c][0] + 1;
+                    que.push({nr, nc, 1});
+                }
+            }
         }
     }
 
-    int a = dist[gr][gc][0], b = dist[gr][gc][1];
-    int ans;
-    if (a == -1) ans = b;
-    else if (b == -1) ans = a;
-    else ans = min(a, b);
+    ll ans = INF;
+    rep(i, 2) {
+        if(dist[gr][gc][i] != -1) ans = min(ans, dist[gr][gc][i]);
+    }
+    if(ans == INF) ans = -1;
+
     cout << ans << endl;
+
+    return 0;
 }
 ```
 

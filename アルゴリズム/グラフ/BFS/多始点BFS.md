@@ -25,71 +25,88 @@
 「全部の出発点に、距離 $0$ でつながる場所」が1つあると思えば、出発点が1つのBFSと同じになる。
 
 ### 例題
-[ABC405 D - Escape Route](https://atcoder.jp/contests/abc405/tasks/abc405_d)
-
 #### 問題
-- $H \times W$ のマス目に、通路 `.` 、壁 `#` 、非常口 `E` がある
-- 各通路マスに矢印 `^` `v` `<` `>` を書く。どの通路マスから矢印の通りに進んでも、一番近い非常口に最短で着くようにする
+- $H \times W$ のマス目に、始点 `S` （何個でもある）、通路 `.` 、壁 `#` がある
+- 上下左右に動く時、各マスから一番近い `S` までの最短手数を求める。行けなければ $-1$
 
 #### 制約
-- $2 \le H, W \le 1000$
-- どの通路マスからも、どれかの非常口に行ける
+- $1 \le H, W \le 1000$
 
 #### 愚直解
-- 通路マスごとにBFSをして、一番近い非常口への最初の1歩を調べる
-- BFSが1回 $O(HW)$ 、マスが $HW$ 個なので $O((HW)^2) = 10^{12}$ 回。間に合わない
+- `S` ごとにBFSをして、マスごとに一番小さい距離を選ぶ
+- BFSが1回 $O(HW)$ 、`S` が最大 $HW$ 個なので $O((HW)^2) = 10^{12}$ 回。間に合わない
 
 #### 改善
 1. 無駄はどこか
-    - 隣どうしのマスは、非常口までの道がほとんど同じなのに、マスごとに調べ直している
-    - 移動は逆向きにもたどれるので、非常口の方から広げると、1回でたくさんのマスの距離が分かる
-    - ただし、非常口ごとにBFSをすると、非常口が多い時にまた $O((HW)^2)$ になる
+    - 遠い `S` から来た距離は、近い `S` に負けて捨てられる。それなのに、全部の `S` から全部のマスを調べている
 2. 前提条件を満たすか
-    - どの非常口でもよく、一番近いものだけ分かればよい。1歩の重みも全部同じ
+    - どの `S` から来たかは関係なく、一番近いものだけ分かればよい。1歩の重みも全部同じ
 3. どう消えるか
-    - 全部の非常口を最初に `queue` に入れて、1回だけBFSをする
-    - マス $A$ から隣のマス $B$ へ広がったら、 $B$ の矢印は $A$ の向き（広がった向きの逆）にする
+    - 全部の `S` を最初に `queue` に入れて、1回だけBFSをする
+    - 近い順に広がるので、最初に来たものが一番近い `S` からの距離になる
 4. 計算量
     - $O(HW)$ なので間に合う
 
 #### 実装例
+答えは `dist` に入る。
+
 ```C++
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <queue>
+
 using namespace std;
 
-const int dr[] = {-1, 1, 0, 0}; // 上、下、左、右
+// 4方向の移動ベクトル
+const int dr[] = {-1, 1, 0, 0};
 const int dc[] = {0, 0, -1, 1};
-const string arrow = "v^><";    // 広がった向きの逆の矢印
 
 int main() {
     int h, w;
     cin >> h >> w;
-    vector<string> s(h);
-    for (auto &row : s) cin >> row;
+    vector<string> grid(h);
+    rep(i, h) cin >> grid[i];
 
-    queue<pair<int, int>> que;
-    // 全部の非常口を入れる
-    for (int i = 0; i < h; i++) {
-        for (int j = 0; j < w; j++) {
-            if (s[i][j] == 'E') que.push({i, j});
+    // -1 は「未到達」を表す
+    vvi dist(h, vi(w, -1));
+    queue<pii> que;
+
+    // 条件を満たすマスをすべてキューに入れる
+    rep(i, h) {
+        rep(j, w) {
+            if (grid[i][j] == 'S') { // 始点条件
+                dist[i][j] = 0;
+                que.push({i, j});
+            }
         }
     }
 
+    // 通常のBFSループ ---
     while (!que.empty()) {
         auto [r, c] = que.front();
         que.pop();
-        for (int d = 0; d < 4; d++) {
-            int nr = r + dr[d], nc = c + dc[d];
-            if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue; // 先に範囲外を調べる
-            if (s[nr][nc] != '.') continue; // 壁、非常口、もう矢印を書いたマス
-            s[nr][nc] = arrow[d];
+
+        rep(d, 4) {
+            int nr = r + dr[d];
+            int nc = c + dc[d];
+
+            // 必ず先に範囲外チェック
+            if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;
+            // 障害物チェック
+            if (grid[nr][nc] == '#') continue;
+            // 訪問済みチェック
+            if (dist[nr][nc] != -1) continue;
+
+            // push する瞬間に距離を確定させる
+            dist[nr][nc] = dist[r][c] + 1;
             que.push({nr, nc});
         }
     }
 
-    for (auto &row : s) cout << row << "\n";
+    return 0;
 }
 ```
 
 ### 補足
-- 距離がほしい時は、ふつうのBFSと同じく `dist[nr][nc] = dist[r][c] + 1` とする。この例題では、矢印を書いたかどうかが訪問済みの印を兼ねている
+- 似た問題：[ABC405 D - Escape Route](https://atcoder.jp/contests/abc405/tasks/abc405_d)（非常口を全部、最初に `queue` に入れる）
