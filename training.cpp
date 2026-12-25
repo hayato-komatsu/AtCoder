@@ -4,60 +4,59 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
-using ull = unsigned long long;
-using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
-using vvvl = vector<vvl>;
-using vm = vector<mint>;
-using vvm = vector<vector<mint>>;
-using vvvm = vector<vector<vector<mint>>>;
-using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
+using vvvl = vector<vvl>;
+using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
+using mint = modint998244353;
 
-#define rep(i, n) for (ll i = 0; i < (n); ++i)
+#define rep(i,n) for(ll i=0;i<(n);++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) (v).begin(), (v).end()
-#define rall(v) (v).rbegin(), (v).rend()
+#define all(v) v.begin(), v.end()
+#define rall(v) v.rbegin(), v.rend()
 
-#define yes cout << "Yes" << "\n"
-#define no cout << "No" << "\n"
+#define yes cout << "Yes" << endl
+#define no cout << "No" << endl
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列 (上下左右、斜め)
+// 近傍配列
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(const vl &v) {
+void showvl(vl &v) {
     ll n = v.size();
+    cout << endl;
     rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
-void showvvl(const vvl &v) {
+void showvvl(vvl &v) {
     ll n = v.size();
+    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) {
+bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
+
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -71,30 +70,28 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n; cin >> n;
-    vector<tuple<ll, ll, ll>> v;
-    rep(i, n) {
-        ll a, c; cin >> a >> c;
-        v.push_back({c, a, i + 1});
+    // 愚直：クエリごとに毎回文字列操作
+    // 最後に一回しか見ない
+    // 最終的にその文字がどうなるかしか、興味ない
+    
+    ll n, q;
+    string s;
+    cin >> n >> s >> q;
+    vector<char> c(q), d(q);
+    rep(i, q) cin >> c[i] >> d[i];
+
+    map<char, char> mp;
+
+    rep(i, 26) mp[char('a' + i)] = char('a' + i);
+
+    repr(i, q) {
+        mp[c[i]] = mp[d[i]];
     }
 
-    sort(all(v));
-
-    ll M = -1; // 今まで出てきた最大の力
-    vl ans;
-
-    for(auto [c, a, id] : v) {
-        if(a > M) {
-            ans.push_back(id);
-            M = max(a, M);
-        }
-    }
-
-    sort(all(ans));
-
-    cout << ans.size() << endl;
-    for(ll id : ans) cout << id << " ";
-    cout << endl;
+    for(char c : s) {
+        if(mp.count(c)) cout << mp[c];
+        else cout << c;
+    }cout << endl;
 
     return 0;
 }
