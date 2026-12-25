@@ -72,10 +72,29 @@ ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
     ll n; cin >> n;
-    vl a(n);
-    rep(i, n) cin >> a[i];
+    vector<tuple<ll, ll, ll>> v;
+    rep(i, n) {
+        ll a, c; cin >> a >> c;
+        v.push_back({c, a, i + 1});
+    }
 
-    
+    sort(all(v));
+
+    ll M = -1; // 今まで出てきた最大の力
+    vl ans;
+
+    for(auto [c, a, id] : v) {
+        if(a > M) {
+            ans.push_back(id);
+            M = max(a, M);
+        }
+    }
+
+    sort(all(ans));
+
+    cout << ans.size() << endl;
+    for(ll id : ans) cout << id << " ";
+    cout << endl;
 
     return 0;
 }
