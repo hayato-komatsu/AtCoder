@@ -4,59 +4,60 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
+using ull = unsigned long long;
+using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vvvl = vector<vvl>;
+using vm = vector<mint>;
+using vvm = vector<vector<mint>>;
+using vvvm = vector<vector<vector<mint>>>;
+using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
-using vvvl = vector<vvl>;
-using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
-using mint = modint998244353;
 
-#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) v.begin(), v.end()
-#define rall(v) v.rbegin(), v.rend()
+#define all(v) (v).begin(), (v).end()
+#define rall(v) (v).rbegin(), (v).rend()
 
-#define yes cout << "Yes" << endl
-#define no cout << "No" << endl
+#define yes cout << "Yes" << "\n"
+#define no cout << "No" << "\n"
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列
+// 近傍配列 (上下左右、斜め)
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(vl &v) {
+void showvl(const vl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
-void showvvl(vvl &v) {
+void showvvl(const vvl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+bool inside(int r, int c, int H, int W) {
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
-
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -70,28 +71,31 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    // 愚直：クエリごとに毎回文字列操作
-    // 最後に一回しか見ない
-    // 最終的にその文字がどうなるかしか、興味ない
-    
-    ll n, q;
-    string s;
-    cin >> n >> s >> q;
-    vector<char> c(q), d(q);
-    rep(i, q) cin >> c[i] >> d[i];
+    ll n; cin >> n;
+    vl q(n), a(n), b(n);
+    rep(i, n) cin >> q[i];
+    rep(i, n) cin >> a[i];
+    rep(i, n) cin >> b[i];
 
-    map<char, char> mp;
+    ll ans = -1;
 
-    rep(i, 26) mp[char('a' + i)] = char('a' + i);
-
-    repr(i, q) {
-        mp[c[i]] = mp[d[i]];
+    rep(x, 1e6 + 1) {
+        // x は料理Aを作る数
+        ll cand = INF;
+        bool f = true;
+        rep(i, n) {
+            if(q[i] - x * a[i] < 0) {
+                f = false;
+                break;
+            }
+            if(b[i] == 0) continue;
+            cand = min(cand, (q[i] - x * a[i]) / b[i]);
+        }
+        if(!f) break;
+        ans = max(ans, x + cand);
     }
 
-    for(char c : s) {
-        if(mp.count(c)) cout << mp[c];
-        else cout << c;
-    }cout << endl;
+    cout << ans << endl;
 
     return 0;
 }
