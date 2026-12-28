@@ -4,59 +4,60 @@ using namespace std;
 using namespace atcoder;
 using ll = long long;
 using ld = long double;
+using ull = unsigned long long;
+using mint = modint998244353;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vvi = vector<vi>;
 using vl = vector<ll>;
 using vvl = vector<vl>;
+using vvvl = vector<vvl>;
+using vm = vector<mint>;
+using vvm = vector<vector<mint>>;
+using vvvm = vector<vector<vector<mint>>>;
+using vpll = vector<pll>;
 using vd = vector<double>;
 using vld = vector<ld>;
-using vvvl = vector<vvl>;
-using vpll = vector<pll>;
 using vb = vector<bool>;
 using vvb = vector<vb>;
 using vs = vector<string>;
-using mint = modint998244353;
 
-#define rep(i,n) for(ll i=0;i<(n);++i)
+#define rep(i, n) for (ll i = 0; i < (n); ++i)
 #define rep3(i, m, n) for (ll i = (ll)(m); i < (ll)(n); ++i)
 #define repr(i, n) for (ll i = (ll)(n) - 1; i >= 0; --i)
 
-#define all(v) v.begin(), v.end()
-#define rall(v) v.rbegin(), v.rend()
+#define all(v) (v).begin(), (v).end()
+#define rall(v) (v).rbegin(), (v).rend()
 
-#define yes cout << "Yes" << endl
-#define no cout << "No" << endl
+#define yes cout << "Yes" << "\n"
+#define no cout << "No" << "\n"
 
 // 無限大の値
 const ll INF = 1LL << 60;
 
-// 近傍配列
+// 近傍配列 (上下左右、斜め)
 const int dr[] = {-1, 1, 0, 0, -1, 1, 1, -1};
 const int dc[] = {0, 0, -1, 1, -1, 1, -1, 1};
 
-void showvl(vl &v) {
+void showvl(const vl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) cout << v[i] << " ";
     cout << endl;
 }
 
-void showvvl(vvl &v) {
+void showvvl(const vvl &v) {
     ll n = v.size();
-    cout << endl;
     rep(i, n) showvl(v[i]);
 }
 
-bool inside(int r, int c, int H, int W) { // グリッド範囲内判定関数
+bool inside(int r, int c, int H, int W) {
     return 0 <= r && r < H && 0 <= c && c < W;
 }
 
 void rotate(vector<string> &s) {
     int n = (int)s.size();
     vector<string> ans = s;
-
     rep(i, n) {
         rep(j, n) {
             ans[j][n - 1 - i] = s[i][j];
@@ -70,7 +71,32 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    
+    ll n; cin >> n;
+    vl l(n), r(n);
+    ll suml = 0, sumr = 0;
+
+    rep(i, n) {
+        cin >> l[i] >> r[i];
+        suml += l[i];
+        sumr += r[i];
+    }
+
+    if(suml <= 0 and 0 <= sumr) {
+        yes;
+        // 経路復元
+        // 先頭から見ていく
+        // 全部一番マイナスの場合からスタート
+        // 0にするために区間の中で最大限上げていく
+
+        ll t = - suml;
+
+        rep(i, n) {
+            cout << min(r[i], l[i] + t) << endl;
+            t -= min(r[i] - l[i], t);
+        }
+    }else {
+        no;
+    }
 
     return 0;
 }
