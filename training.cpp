@@ -71,27 +71,32 @@ ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
     ll n; cin >> n;
-    vvvl a(n, vvl(n, vl(n)));
-    rep(i, n) rep(j, n) rep(k, n) cin >> a[i][j][k];
+    vl a(n);
+    rep(i, n) cin >> a[i];
+    vvl dp(n+1, vl(2, -1));
+    dp[0][0] = 0;
 
-    vvvl sum(n+1, vvl(n+1, vl(n)));
-    rep(i, n) rep(j, n) rep(k, n) sum[i+1][j+1][k] = a[i][j][k];
-    rep(i, n+1) rep(j, n) rep(k, n) sum[i][j+1][k] += sum[i][j][k];
-    rep(i, n) rep(j, n+1) rep(k, n) sum[i+1][j][k] += sum[i][j][k];
+    rep(i, n) {
+        rep(j, 2) {
+            if(dp[i][j] == -1) continue;
 
-    ll q; cin >> q;
-    while(q--) {
-        ll lx, rx, ly, ry, lz, rz;
-        cin >> lx >> rx >> ly >> ry >> lz >> rz;
-        lz --;
-        rz --;
-        ll ans = 0;
-        rep3(k, lz, rz + 1) {
-            ans += sum[rx][ry][k] - sum[lx][ry][k] - sum[rx][ly][k] + sum[lx][ly][k];
+            // 倒さない場合
+            dp[i+1][j] = max(dp[i+1][j], dp[i][j]);
+
+            // 倒す場合
+            if(j == 0) {
+                dp[i+1][1] = max(dp[i+1][1], dp[i][j] + a[i]);
+            }else {
+                dp[i+1][0] = max(dp[i+1][0], dp[i][j] + 2 * a[i]);
+            }
         }
-        cout << ans << endl;
     }
 
+    ll ans = 0;
+
+    rep(j, 2) ans = max(dp[n][j], ans);
+
+    cout << ans << endl;
 
     return 0;
 }
