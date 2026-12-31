@@ -17,6 +17,7 @@ using vm = vector<mint>;
 using vvm = vector<vector<mint>>;
 using vvvm = vector<vector<vector<mint>>>;
 using vpll = vector<pll>;
+using vvpll = vector<vpll>;
 using vd = vector<double>;
 using vld = vector<ld>;
 using vb = vector<bool>;
@@ -71,8 +72,28 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll a, b, x, y; cin >> a >> b >> x >> y;
-    cout << a*x + b*y << endl;
+    ll n, s, sum = 0; cin >> n >> s;
+    vl a(2*n);
+    rep(i, n) {
+        cin >> a[i];
+        a[i+n] = a[i];
+        sum += a[i];
+    }
+    s %= sum;
+
+    ll r = 0;
+    ll t = 0;
+
+    rep(l, 2 * n) {
+        while(r < 2 * n) {
+            if(t + a[r] == s) {
+                if(l == 0 )
+            }else if(t + a[r] < s) {
+                t += a[r];
+                r ++;
+            }
+        }
+    }
 
     return 0;
 }

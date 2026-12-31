@@ -23,6 +23,7 @@
       "using vvm = vector<vector<mint>>;",
       "using vvvm = vector<vector<vector<mint>>>;",
       "using vpll = vector<pll>;",
+      "using vvpll = vector<vpll>;",
       "using vd = vector<double>;",
       "using vld = vector<ld>;",
       "using vb = vector<bool>;",
