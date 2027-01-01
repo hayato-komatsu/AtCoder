@@ -72,40 +72,21 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, s, sum = 0; cin >> n >> s;
-    vl a(2*n);
+    ll n; string s; cin >> n >> s;
+    vvl dp(n + 1, vl(3, -INF));
+    dp[0] = {0, 0, 0};
+
     rep(i, n) {
-        cin >> a[i];
-        a[i+n] = a[i];
-        sum += a[i];
-    }
-    s %= sum;
+        ll x = 0;              // R
+        if(s[i] == 'P') x = 1;
+        if(s[i] == 'S') x = 2;
 
-    if(s == 0) {
-        yes;
-        return 0;
-    }
-
-    ll r = 0;
-    ll t = 0;
-
-    rep(l, 2 * n) {
-        while(r < 2 * n) {
-            if(t + a[r] == s) {
-                yes;
-                return 0;
-            }else if(t + a[r] < s) {
-                t += a[r];
-                r ++;
-            }else {
-                break;
-            }
+        rep(p, 3) rep(h, 3) {  // p: 直前の手, h: 今回の手
+            if(p == h) continue;           // 同じ手は続けられない
+            if(h == (x + 2) % 3) continue; // 負ける手は出せない
+            ll win = (h == (x + 1) % 3);   // 勝ちなら 1
+            dp[i + 1][h] = max(dp[i + 1][h], dp[i][p] + win);
         }
-
-        if(l == r) r ++;
-        else t -= a[l];
     }
-    no;
-
-    return 0;
+    cout << *max_element(all(dp[n])) << endl;
 }

@@ -72,25 +72,22 @@ double normd(double a, double b) { return a * a + b * b; }
 ll normll(ll a, ll b) { return a * a + b * b; }
 
 int main() {
-    ll n, s, sum = 0; cin >> n >> s;
-    vl a(2*n);
+    ll n; cin >> n;
+    string s; cin >> s;
+
+    vvl dp(n+1, vl(3, -1));
+    string t = "RSP"; // t[i] は t[(i+1)%3] に強く、t[(i+2)%3] に弱い
+    rep(j, 3) dp[0][j] = 0;
+
     rep(i, n) {
-        cin >> a[i];
-        a[i+n] = a[i];
-        sum += a[i];
-    }
-    s %= sum;
+        rep(j, 3) {
+            // i が今の行
+            // t[j] が今見ている手
 
-    ll r = 0;
-    ll t = 0;
-
-    rep(l, 2 * n) {
-        while(r < 2 * n) {
-            if(t + a[r] == s) {
-                if(l == 0 )
-            }else if(t + a[r] < s) {
-                t += a[r];
-                r ++;
+            rep(nj, 3) {
+                // nj は次の遷移
+                if(j == nj) continue;
+                
             }
         }
     }
